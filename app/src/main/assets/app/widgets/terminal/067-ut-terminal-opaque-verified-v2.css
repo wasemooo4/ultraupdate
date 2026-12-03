@@ -1,0 +1,23 @@
+
+/* Terminal opaque mode: last CSS override, no transparency on face or its contents */
+#widgetGrid .terminal-widget[data-ut-terminal-opaque="1"] {
+  background:var(--ut-terminal-solid,#05090e)!important;
+  background-color:var(--ut-terminal-solid,#05090e)!important;
+  background-image:none!important; opacity:1!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#widgetGrid .terminal-widget[data-ut-terminal-opaque="1"] :is(.card-top,.terminal-screen,.terminal-tools,.terminal-compose){
+  background:var(--ut-terminal-solid,#05090e)!important;
+  background-image:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;opacity:1!important;
+}
+#widgetGrid .terminal-widget[data-ut-terminal-opaque="1"] .terminal-command{
+  background:var(--ut-terminal-input-solid,#0b1728)!important;
+  background-image:none!important;backdrop-filter:none!important;
+}
+/* Switch must be visible even on older Android webviews without :has() */
+#utTerminalThemeFields .ut-terminal-opaque-toggle{display:flex!important;position:relative!important;min-height:64px!important;opacity:1!important;visibility:visible!important}
+#utTerminalThemeFields .ut-terminal-opaque-track{display:block!important;opacity:1!important;visibility:visible!important}
+#utTerminalThemeFields #utTerminalOpaque:checked ~ .ut-terminal-opaque-track{background-color:#0fa88e!important;border-color:#70f5dd!important}
+#utTerminalThemeFields #utTerminalOpaque:checked ~ .ut-terminal-opaque-status:before{content:"مفعّل"!important}
+#utTerminalThemeFields #utTerminalOpaque:not(:checked) ~ .ut-terminal-opaque-status:before{content:"متوقف"!important}

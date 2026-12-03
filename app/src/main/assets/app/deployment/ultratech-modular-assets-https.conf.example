@@ -1,0 +1,35 @@
+# Include in the HTTPS server{} for new.ultratech-iot.com only.
+# Keep existing API, WebSocket, images, firmware and HTTP redirect locations unchanged.
+# Serve BOTH URL schemes, because deployments may load the app from / or /app/.
+location ^~ /core/ {
+    alias /opt/ULTRA-TECH-Platform-v1/design/app/core/;
+    autoindex off;
+    limit_except GET HEAD { deny all; }
+    add_header X-Content-Type-Options nosniff always;
+}
+location ^~ /widgets/ {
+    alias /opt/ULTRA-TECH-Platform-v1/design/app/widgets/;
+    autoindex off;
+    limit_except GET HEAD { deny all; }
+    add_header X-Content-Type-Options nosniff always;
+}
+location ^~ /app/core/ {
+    alias /opt/ULTRA-TECH-Platform-v1/design/app/core/;
+    autoindex off;
+    limit_except GET HEAD { deny all; }
+    add_header X-Content-Type-Options nosniff always;
+}
+location ^~ /app/widgets/ {
+    alias /opt/ULTRA-TECH-Platform-v1/design/app/widgets/;
+    autoindex off;
+    limit_except GET HEAD { deny all; }
+    add_header X-Content-Type-Options nosniff always;
+}
+location = /qr-vendor.js {
+    alias /opt/ULTRA-TECH-Platform-v1/design/app/qr-vendor.js;
+    limit_except GET HEAD { deny all; }
+}
+location = /app/qr-vendor.js {
+    alias /opt/ULTRA-TECH-Platform-v1/design/app/qr-vendor.js;
+    limit_except GET HEAD { deny all; }
+}

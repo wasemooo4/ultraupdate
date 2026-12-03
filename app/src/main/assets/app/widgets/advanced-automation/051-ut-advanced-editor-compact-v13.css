@@ -1,0 +1,15 @@
+
+/* Compact action buttons without changing the existing button handlers. */
+#utAdvDialog .adv-actions{gap:6px;margin:7px 0}
+#utAdvDialog .adv-actions button{min-height:39px;padding:6px 8px;font-size:13px;line-height:1.25;border-radius:8px}
+#utAdvDialog .ut-editor-heading{margin:7px 0 5px;gap:6px}
+#utAdvDialog .ut-editor-controls{align-items:center;gap:6px}
+#utAdvDialog .ut-editor-controls>button{min-height:36px;padding:6px 10px;font-size:12px}
+#utAdvDialog .ut-font-size-control{display:inline-flex;align-items:center;gap:5px;direction:rtl;white-space:nowrap}
+#utAdvDialog .ut-font-size-control label{font-size:12px;font-weight:700;white-space:nowrap;color:#c7f9f1}
+#utAdvDialog .ut-font-size-control input{width:57px;min-height:36px;height:36px;padding:3px 4px;font-size:14px;appearance:textfield;-moz-appearance:textfield}
+#utAdvDialog .ut-font-size-control input::-webkit-inner-spin-button,#utAdvDialog .ut-font-size-control input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#utAdvDialog .ut-font-size-steps{display:inline-flex;gap:3px;direction:rtl}
+#utAdvDialog .ut-editor-controls .ut-font-size-steps button{width:34px;min-width:34px;height:36px;min-height:36px;padding:0;display:inline-grid;place-items:center;font-size:19px;font-weight:700;line-height:1;border:1px solid #258f8b;border-radius:7px;background:#134551;color:#dafffa;cursor:pointer}
+#utAdvDialog .ut-editor-controls .ut-font-size-steps button:hover{background:#17675f;border-color:#42d6c8}
+@media(max-width:600px){#utAdvDialog .adv-actions{gap:6px;margin:6px 0}#utAdvDialog .adv-actions button{min-height:40px;padding:6px 5px;font-size:12px;line-height:1.25}#utAdvDialog .ut-editor-controls>button{min-height:36px;padding:6px 8px}#utAdvDialog .ut-font-size-control input{width:53px}}

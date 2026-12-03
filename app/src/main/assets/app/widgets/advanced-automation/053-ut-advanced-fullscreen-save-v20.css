@@ -1,0 +1,6 @@
+
+/* Fullscreen save uses the existing confirmed save/sync handler. */
+#utAdvDialog .ut-editor-controls #utAdvFullscreenSave[hidden]{display:none!important}
+#utAdvDialog.ut-editor-expanded .ut-editor-controls #utAdvFullscreenSave{display:inline-flex;align-items:center;justify-content:center;background:#159b83;border:1px solid #54e3c9;color:#fff;font-weight:750;white-space:nowrap}
+#utAdvDialog.ut-editor-expanded .ut-editor-controls #utAdvFullscreenSave:hover{background:#117e6d}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area #utAdvStatus:not(:empty){display:block;color:#fff;margin:0 0 5px;font-size:12px}

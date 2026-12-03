@@ -1,0 +1,91 @@
+
+/* v104: One consistent title font size across every widget type. */
+.widget-grid.grid-layout .widget-card .card-title,
+.widget-grid.grid-layout .widget-card .gauge-title{
+  font-size:11px !important;
+  line-height:1.15 !important;
+}
+
+
+body>header{gap:0!important}
+body>header>.ultra-topbar{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:9px!important;width:100%;min-width:0;min-height:54px;padding:5px 8px!important}
+body>header .brand-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1 1 auto;gap:1px}
+body>header .brand-copy h1{margin:0!important;white-space:nowrap;line-height:1.15!important}
+body>header .project-top-title{display:none;margin:0!important;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9feadd;font-size:12px!important;font-weight:750;line-height:1.2!important}
+body>header .topbar-project-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+body>header .section-head{min-height:0!important;margin:0 auto 2px!important;padding:0 8px 2px!important;justify-content:flex-end!important}
+body>header .section-head .head-actions{justify-content:flex-end!important}
+@media(max-width:430px){body>header>.ultra-topbar{min-height:49px;padding:3px 7px!important;gap:7px!important}body>header .brand-copy h1{font-size:15px!important}body>header .project-top-title{font-size:11px!important}body>header .logo{width:36px!important;height:36px!important;flex-basis:36px!important}}
+
+/* v105: modern unified top bar controls; project creation sits beside project layout. */
+body>header>.ultra-topbar{min-height:58px!important;padding:6px 9px!important;gap:12px!important}
+body>header .topbar-project-actions{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;flex:0 0 auto!important;white-space:nowrap}
+body>header .topbar-project-actions .sortbtn,
+body>header .topbar-project-actions .backbtn,
+body>header .topbar-project-actions .tools-trigger,
+body>header .topbar-project-actions .topbar-add-btn{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;border-radius:12px!important;display:inline-grid;place-items:center;box-shadow:0 3px 10px #0003,inset 0 1px #ffffff0d!important;transition:transform .15s ease,filter .15s ease,border-color .15s ease}
+body>header .topbar-project-actions .sortbtn{background:linear-gradient(145deg,#153f45,#12343f)!important;border-color:#286b68!important;color:#7ce9d9!important}
+body>header .topbar-project-actions .sortbtn[aria-label="إنهاء ترتيب المشاريع"]{background:linear-gradient(145deg,#176b48,#124638)!important;border-color:#2e9b68!important;color:#b7ffd2!important}
+body>header .topbar-project-actions .topbar-add-btn{position:relative!important;inset:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;width:40px!important;min-width:40px!important;height:40px!important;border:1px solid #286b68!important;border-radius:12px!important;background:linear-gradient(145deg,#153f45,#12343f)!important;color:#7ce9d9!important;font-size:22px!important;line-height:1!important;font-weight:700!important;padding:0!important;display:inline-grid!important;place-items:center!important;box-shadow:0 3px 10px #0003,inset 0 1px #ffffff0d!important;z-index:auto!important}
+body>header .topbar-project-actions .topbar-add-btn[hidden]{display:none!important}
+body>header .topbar-project-actions .topbar-add-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body>header .topbar-project-actions .tools-trigger{background:#1b2a40!important;border-color:#30415e!important;color:#e7f0ff!important;font-size:22px!important}
+body>header .topbar-project-actions .backbtn{background:#1b2a40!important;border-color:#30415e!important;color:#d9e4f5!important;padding:0!important}
+body>header .topbar-project-actions .backbtn svg{width:20px;height:20px}
+body>header .topbar-project-actions button:active{transform:scale(.94)!important;filter:brightness(1.15)}
+body>header .topbar-project-actions .header-tools{position:relative;display:flex;align-items:center}
+body>header .section-head{display:none!important}
+@media(max-width:430px){body>header>.ultra-topbar{min-height:52px!important;padding:4px 6px!important;gap:7px!important}body>header .topbar-project-actions{gap:5px!important}body>header .topbar-project-actions .sortbtn,body>header .topbar-project-actions .backbtn,body>header .topbar-project-actions .tools-trigger,body>header .topbar-project-actions .topbar-add-btn{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;border-radius:10px!important}body>header .topbar-project-actions .sortbtn svg{width:18px;height:18px}body>header .brand-copy h1{font-size:14px!important}}
+@media(max-width:360px){body>header .topbar-project-actions{gap:4px!important}body>header .topbar-project-actions .sortbtn,body>header .topbar-project-actions .backbtn,body>header .topbar-project-actions .tools-trigger,body>header .topbar-project-actions .topbar-add-btn{width:33px!important;min-width:33px!important;height:34px!important;min-height:34px!important}}
+
+/* v109 — add clear breathing room between Flower petals and center button */
+.flower-widget{box-sizing:border-box;min-width:0;min-height:0}
+.flower-widget .card-top{position:relative;z-index:5;min-width:0}
+.flower-stage{inset:32px 8px 8px;}
+/* Slightly smaller orbit leaves a safe perimeter inside compact cards. */
+.flower-orbit{width:92%;height:92%;max-width:100%;max-height:100%;}
+.flower-core{width:30%;height:30%;padding:2px;font-size:clamp(7px,calc(var(--flower-size,100px)*.027),12px);line-height:1.05;letter-spacing:-.2px;}
+/* Smaller petals + wider radial offset create a visible gap around the center button. */
+.flower-petal{width:24%;height:24%;padding:2px;gap:1px;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(var(--flower-size,100px)*-.40)) rotate(calc(-1 * var(--angle))) scale(.22);}
+.flower-widget.is-open .flower-petal{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(var(--flower-size,100px)*-.40)) rotate(calc(-1 * var(--angle))) scale(1);}
+.flower-petal strong{font-size:clamp(7px,calc(var(--flower-size,100px)*.060),13px);line-height:1.02;}
+.flower-petal small{font-size:clamp(6px,calc(var(--flower-size,100px)*.044),9px);line-height:1.02;}
+@media(max-width:480px){.flower-stage{inset:31px 6px 7px}.flower-petal{padding:1px}.flower-core{padding:1px}}
+
+
+
+/* v112: user-adjustable Flower layout; geometry is calculated from the real widget size. */
+.flower-widget{box-sizing:border-box;min-width:0;min-height:0;overflow:hidden}
+.flower-widget .card-top{position:relative;z-index:5;min-width:0}
+.flower-widget .flower-stage{position:absolute;inset:32px 8px 8px;display:grid;place-items:center;overflow:visible;pointer-events:none}
+.flower-widget .flower-orbit{position:relative;width:90%;height:90%;max-width:90%;max-height:90%;aspect-ratio:1/1;display:grid;place-items:center;flex:none;overflow:visible;pointer-events:none;contain:layout}
+.flower-widget .flower-core{z-index:5;width:20%;height:20%;max-width:100%;box-sizing:border-box;padding:2px;font-size:clamp(7px,calc(var(--flower-size,100px)*.030),12px);line-height:1.05;letter-spacing:-.2px;overflow:hidden;overflow-wrap:anywhere}
+.flower-widget .flower-petal,.flower-widget.is-open .flower-petal{position:absolute;left:50%;top:50%;width:var(--flower-petal-size,28%);height:var(--flower-petal-size,28%);min-width:0;min-height:0;box-sizing:border-box;padding:3px;gap:2px;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--flower-offset,-40px)) rotate(calc(-1 * var(--angle))) scale(1);opacity:1;pointer-events:auto;border-radius:44% 56% 52% 48%/52% 42% 58% 48%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.flower-widget:not(.is-open) .flower-petal{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--flower-offset,-40px)) rotate(calc(-1 * var(--angle))) scale(.18);opacity:0;pointer-events:none}
+.flower-widget.is-open .flower-petal{opacity:1;pointer-events:auto}
+.flower-widget .flower-petal strong{order:2;font-size:clamp(8px,calc(var(--flower-size,100px)*.060),14px);line-height:1.05;max-width:100%;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.flower-widget .flower-petal small{order:1;font-size:clamp(7px,calc(var(--flower-size,100px)*.045),10px);line-height:1.05;max-width:100%;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+@media(max-width:480px){.flower-widget .flower-stage{inset:31px 6px 7px}.flower-widget .flower-petal{padding:2px;gap:1px}}
+@media(prefers-reduced-motion:reduce){.flower-widget .flower-petal{transition:none}}
+
+
+/* v113: dimensions and radial offset are driven by saved per-widget controls. */
+.flower-widget .flower-orbit{overflow:visible;contain:layout;}
+.flower-widget .flower-petal,.flower-widget.is-open .flower-petal{width:var(--flower-petal-size,24%);height:var(--flower-petal-size,24%);transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--flower-offset,-34px)) rotate(calc(-1 * var(--angle))) scale(1);}
+.flower-widget:not(.is-open) .flower-petal{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--flower-offset,-34px)) rotate(calc(-1 * var(--angle))) scale(.18);}
+
+
+.flower-widget{position:relative;box-sizing:border-box;overflow:hidden;isolation:isolate;min-width:0;min-height:0}
+.flower-widget .card-top{position:relative;z-index:10}
+.flower-widget .flower-stage{position:absolute;inset:34px 7px 7px;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.flower-widget .flower-orbit{position:relative;flex:none;aspect-ratio:1/1;max-width:none;max-height:none;display:grid;place-items:center;overflow:visible;contain:layout style;pointer-events:none}
+.flower-widget .flower-core{position:absolute;left:50%;top:50%;z-index:5;width:var(--flower-core-size,19%);height:var(--flower-core-size,19%);transform:translate(-50%,-50%);box-sizing:border-box;display:grid;place-items:center;padding:2px;border-radius:50%;font-size:clamp(7px,calc(var(--flower-size,100px)*.035),12px);line-height:1.05;text-align:center;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;pointer-events:auto}
+.flower-widget .flower-petal,.flower-widget.is-open .flower-petal{position:absolute;left:50%;top:50%;z-index:2;width:var(--flower-petal-size,22%);height:var(--flower-petal-size,22%);box-sizing:border-box;min-width:0;min-height:0;padding:4px;gap:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translate(-50%,-50%) scale(1);transform-origin:center;border-radius:46% 54% 52% 48%/52% 44% 56% 48%;overflow:hidden;opacity:1;pointer-events:auto;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .25s;}
+.flower-widget:not(.is-open) .flower-petal{transform:translate(-50%,-50%) scale(.12);opacity:0;pointer-events:none}
+.flower-widget.is-open .flower-petal{opacity:1;pointer-events:auto}
+.flower-widget .flower-petal small{order:0;display:block;width:100%;max-width:100%;font-size:clamp(7px,calc(var(--flower-size,100px)*.052),11px);font-weight:750;line-height:1.05;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9f5ff}
+.flower-widget .flower-petal strong{order:1;display:block;width:100%;max-width:100%;font-size:clamp(8px,calc(var(--flower-size,100px)*.068),14px);font-weight:900;line-height:1.08;text-align:center;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){.flower-widget .flower-stage{inset:33px 5px 5px}.flower-widget .flower-petal{padding:2px;gap:2px}}
+@media(prefers-reduced-motion:reduce){.flower-widget .flower-petal{transition:none}}
+/* v115: center-button size is an independent saved control; orbit geometry preserves the safety gap. */
+.flower-widget .flower-core{width:var(--flower-core-size,19%);height:var(--flower-core-size,19%);}

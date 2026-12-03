@@ -1,0 +1,25 @@
+
+/* User-selected position of Value + unit. Keeps both together and inside the widget. */
+.value-widget-card.ut-value-text-positioned{position:relative!important}
+.widget-grid:not(.sort-mode) .value-widget-card.ut-value-text-positioned .value-line{
+ position:absolute!important;z-index:2!important;left:8px!important;right:8px!important;
+ width:auto!important;max-width:calc(100% - 16px)!important;height:auto!important;
+ min-height:0!important;flex:0 0 auto!important;margin:0!important;padding:0!important;
+ transform:translateY(-50%);top:52%;align-items:center!important;
+ overflow:hidden!important;pointer-events:none;
+}
+/* Anchor top row to the actual inner top edge instead of a percentage of card height. */
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position^="top-"] .value-line{top:5px!important;transform:none!important}
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position^="middle-"] .value-line{top:53%!important}
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position^="bottom-"] .value-line{top:78%!important}
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position$="-left"] .value-line{justify-content:flex-start!important}
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position$="-center"] .value-line{justify-content:center!important}
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position$="-right"] .value-line{justify-content:flex-end!important}
+.value-widget-card.ut-value-text-positioned .value-line .value,
+.value-widget-card.ut-value-text-positioned .value-line .unit{max-height:100%!important}
+#valueTextPosition{width:100%;border:1px solid #337c83;border-radius:10px;background:#142b38;color:#dbfff9;padding:9px;font:inherit}
+/* ULTRA TECH V5: Free the central drag handle while arranging Value widgets.
+   Hide only the visual reading and its unit; keep all data, controls and saved positioning. */
+#widgetGrid.sort-mode .value-widget-card > .value-line {
+  display:none!important;
+}

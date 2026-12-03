@@ -1,0 +1,28 @@
+
+/* External-only Blynk connectivity stripe, never on native UltraTech widgets. */
+.widget-card.gauge-widget:not(.ut-external-source)::before,
+.widget-card.value-widget-card:not(.ut-external-source)::before,
+.widget-card.flower-widget:not(.ut-external-source)::before{display:none!important;content:none!important}
+.widget-card.ut-external-source:is(.gauge-widget,.value-widget-card,.flower-widget)::before{
+ content:""!important;display:block!important;background:#ef4444!important;height:3px!important;
+ position:absolute;inset:0 0 auto!important;z-index:18!important;pointer-events:none!important;
+}
+.widget-card.ut-external-source.ut-status-online:is(.gauge-widget,.value-widget-card,.flower-widget)::before{background:#35d0ba!important}
+/* Give the entire numeric reading group priority over unused unit/name space. */
+.widget-card.value-widget-card .value-line{width:100%!important;max-width:100%!important;min-width:0!important;padding-inline:1px!important;overflow:visible!important}
+.widget-card.value-widget-card .value,.widget-card.value-widget-card .unit{
+ flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0!important;
+ overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;
+}
+.widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-reading-row{
+ width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important;
+}
+.widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-reading,
+.widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-unit{
+ flex:0 0 auto!important;max-width:none!important;min-width:0!important;
+ overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;
+}
+.widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-value-wrap{
+ padding-inline:2%!important;width:100%!important;max-width:100%!important;
+}
+.widget-card .water-ring-percent{white-space:nowrap!important;max-width:84%!important;overflow:visible!important;text-overflow:clip!important}

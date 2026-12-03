@@ -1,0 +1,15 @@
+
+/* Two independent, modern slider tracks without the native white thumb. */
+#layoutControls{grid-template-columns:repeat(2,minmax(0,1fr));}
+#layoutControls input[type="range"]{appearance:none!important;-webkit-appearance:none!important;height:8px!important;border:0!important;border-radius:999px!important;background:linear-gradient(90deg,#167e78,#35d0ba,#488df9)!important;outline:none!important;cursor:pointer;padding:0!important;}
+#layoutControls input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none!important;appearance:none!important;width:23px!important;height:23px!important;border-radius:50%!important;background:linear-gradient(135deg,#54f4d3,#2ab8aa)!important;border:3px solid #102738!important;box-shadow:0 0 0 2px #36d2be80,0 3px 10px #0008!important;}
+#layoutControls input[type="range"]::-moz-range-thumb{width:18px!important;height:18px!important;border-radius:50%!important;background:#35d0ba!important;border:3px solid #102738!important;box-shadow:0 0 0 2px #36d2be80,0 3px 10px #0008!important;}
+.terminal-widget .terminal-screen,.terminal-widget .terminal-output{width:100%;max-width:100%;min-width:0;box-sizing:border-box;}
+.terminal-widget .terminal-output,.terminal-widget .terminal-line{white-space:pre-wrap;overflow-wrap:normal;word-break:normal;}
+/* Mixed Arabic/English Terminal text: use each line's own base direction. */
+/* Keep each terminal line in its detected base direction; LTR measurements stay isolated. */
+.terminal-widget .terminal-line{unicode-bidi:isolate!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;}
+.terminal-widget .terminal-line[dir="rtl"]{direction:rtl!important;text-align:right!important;}
+.terminal-widget .terminal-line[dir="ltr"]{direction:ltr!important;text-align:left!important;}
+.terminal-widget .ut-terminal-ltr{direction:ltr!important;unicode-bidi:isolate!important;white-space:pre-wrap;}
+@media(max-width:430px){#layoutControls{grid-template-columns:1fr;}}

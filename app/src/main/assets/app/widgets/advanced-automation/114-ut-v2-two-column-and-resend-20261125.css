@@ -1,0 +1,27 @@
+
+/* Compact two-column V2 automation list and single-row actions. */
+#utAdvDialog .ut-v2-quickbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+#utAdvDialog .ut-v2-quickbar .ut-board-global{flex:0 1 auto;min-width:0;margin:0!important;padding:5px 9px!important}
+#utAdvDialog .ut-v2-quickbar #utAdvAdd{flex:0 0 auto;min-height:36px!important;white-space:nowrap}
+#utAdvDialog .ut-overview-header{margin-top:0;gap:10px}
+#utAdvDialog #utAdvSendAll{background:#12645f!important;border-color:#24b6a7!important;color:#e9fff9!important;font-size:12px!important;padding:7px 11px!important;min-height:36px!important;white-space:nowrap}
+#utAdvDialog #utAdvSendAll:disabled{opacity:.55;cursor:wait}
+#utAdvDialog .ut-automation-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch}
+#utAdvDialog .ut-auto-rule-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:7px!important;min-width:0!important;padding:9px!important;flex-wrap:nowrap!important}
+#utAdvDialog .ut-auto-rule-label{min-width:0!important;width:100%;display:block!important}
+#utAdvDialog .ut-auto-rule-label strong{display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:12px!important}
+#utAdvDialog .ut-auto-rule-actions{display:grid!important;grid-template-columns:1.16fr .9fr .72fr;gap:4px!important;width:100%!important;min-width:0!important}
+#utAdvDialog .ut-auto-rule-actions button{width:100%!important;min-width:0!important;padding:6px 3px!important;font-size:10px!important;min-height:32px!important}
+#utAdvDialog .ut-automation-empty{grid-column:1/-1}
+#utAdvDialog #utV2MonitorWarning:empty{display:none!important}
+@media(max-width:370px){
+ #utAdvDialog .adv-body{padding:7px!important}
+ #utAdvDialog .ut-automation-list{gap:5px!important}
+ #utAdvDialog .ut-auto-rule-card{padding:6px!important}
+ #utAdvDialog .ut-auto-rule-actions{gap:2px!important}
+ #utAdvDialog .ut-auto-rule-actions button{font-size:9px!important;padding:5px 1px!important}
+ #utAdvDialog .ut-v2-quickbar{gap:5px}
+ #utAdvDialog .ut-v2-quickbar .ut-board-global{gap:5px!important;padding:4px!important}
+ #utAdvDialog .ut-v2-quickbar .ut-board-global select{max-width:112px!important;font-size:11px!important}
+ #utAdvDialog #utAdvSendAll{font-size:10px!important;padding:5px 7px!important}
+}

@@ -1,0 +1,10 @@
+function utSaveGaugeWidget(ctx){
+const {p,id,old,type,titleValue,token,virtualNumber,sourceSettings,targetSlot,gpioControl,gpioNumber}=ctx;
+ if(["gauge","donutGauge","donutGaugeAlt","waterRing","temperatureDial"].includes(type)){
+  const minRaw=document.getElementById("gaugeMin").value.trim(),maxRaw=document.getElementById("gaugeMax").value.trim(),minValue=minRaw===""?(type==="temperatureDial"?-20:0):Number(minRaw),maxValue=maxRaw===""?(type==="temperatureDial"?60:100):Number(maxRaw),gaugeFontSize=Math.max(12,Math.min(46,Number(document.getElementById("gaugeFontSize").value)||20)),gaugeColorMode=document.getElementById("gaugeColorMode").value,precision=Math.max(0,Math.min(3,Number(document.getElementById("gaugePrecision").value)||0)),interval=Math.max(2,Math.min(86400,Number(document.getElementById("gaugeInterval").value)||5));
+  if(!Number.isFinite(minValue)||!Number.isFinite(maxValue)||maxValue<=minValue){showToast("يجب أن تكون قيمة Max أكبر من Min");return;}
+  const remote=old&&Number.isFinite(Number(old.value))?Number(old.value):minValue,item={id:id||("gauge"+Date.now()),type,slot:targetSlot,title:titleValue,token,virtualNumber,minValue,maxValue,precision,unit:document.getElementById("gaugeUnit").value.trim(),gaugeColor:document.getElementById("gaugeColor").value,gaugeFontSize,gaugeColorMode,gaugeLowColor:document.getElementById("gaugeLowColor").value,gaugeMidColor:document.getElementById("gaugeMidColor").value,gaugeHighColor:document.getElementById("gaugeHighColor").value,interval,value:remote,connected:old?.connected??null,updated:old?.updated??"بانتظار القراءة"};
+  Object.assign(item,sourceSettings);preserveGridGeometry(item,old,p);if(old?.utMultiValues)item.utMultiValues=JSON.parse(JSON.stringify(old.utMultiValues));if(old){item.ultraHidden=old.ultraHidden;item.ultraColor=old.ultraColor;}if(old){p.widgets=p.widgets.map(w=>w.id===id?item:w);clearTimeout(refreshTimers[id]);delete refreshTimers[id]}else p.widgets.push(item);save();widgetEditor.close();render();return;
+ }
+
+}

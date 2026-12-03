@@ -1,0 +1,28 @@
+
+/* Viewing only is an access state, not an alteration to persisted widget designs. */
+body.ut-project-view-only #widgetGrid .widget-card:not(.ut-folder-widget),
+body.ut-project-view-only .ut-folder-panel .widget-card {position:relative!important;}
+body.ut-project-view-only #widgetGrid .widget-card:not(.ut-folder-widget)::after,
+body.ut-project-view-only .ut-folder-panel .widget-card::after {
+ content:"";position:absolute;inset:0;z-index:150;cursor:default;
+ background:transparent;pointer-events:auto;border-radius:inherit;
+}
+body.ut-project-view-only #sortModeBtn,body.ut-project-view-only #addBtn {display:none!important;}
+/* A single owner hit target for BOTH entering and leaving view-only mode.
+   Fixed positioning avoids the existing header/topbar stacking contexts. */
+#ut-viewmode-unlock-target {
+ display:none;position:fixed;z-index:2147480000;
+ padding:0;margin:0;border:0;border-radius:12px;background:transparent;
+ cursor:pointer;touch-action:none!important;
+ -webkit-user-select:none!important;user-select:none!important;
+ -webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent!important;
+}
+body.ut-viewmode-owner #ut-viewmode-unlock-target {display:block;}
+
+body:has(#widgetGrid:not([hidden]))>header .brand>.logo,
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn{touch-action:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;}
+#ut-project-view-message{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483600;
+ background:linear-gradient(135deg,#102b3a,#193f48);color:#e7fff6;border:1px solid #57dbc0;
+ box-shadow:0 14px 45px #000b;border-radius:15px;padding:18px 22px;text-align:center;
+ font-size:16px;font-weight:750;min-width:min(280px,80vw);pointer-events:none;display:none;direction:rtl;}
+body.ut-project-view-only .ut-folder-panel .ut-folder-items {pointer-events:auto;}

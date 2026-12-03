@@ -1,0 +1,1514 @@
+{
+  "version": "v5-modular-stage4-20261128",
+  "original_html_bytes": 1272151,
+  "new_html_bytes": 99365,
+  "js_files": [
+    {
+      "index": 0,
+      "path": "core/scripts/legacy-00.js",
+      "bytes": 1228,
+      "group": "core"
+    },
+    {
+      "index": 1,
+      "path": "core/scripts/legacy-01.js",
+      "bytes": 29174,
+      "group": "core"
+    },
+    {
+      "index": 2,
+      "path": "core/scripts/legacy-02.js",
+      "bytes": 307005,
+      "group": "core"
+    },
+    {
+      "index": 3,
+      "path": "core/scripts/legacy-03.js",
+      "bytes": 14897,
+      "group": "core"
+    },
+    {
+      "index": 4,
+      "path": "core/scripts/legacy-04.js",
+      "bytes": 529,
+      "group": "core"
+    },
+    {
+      "index": 5,
+      "path": "widgets/flower/flower-05.js",
+      "bytes": 111836,
+      "group": "flower"
+    },
+    {
+      "index": 6,
+      "path": "core/scripts/legacy-06.js",
+      "bytes": 1030,
+      "group": "core"
+    },
+    {
+      "index": 7,
+      "path": "core/scripts/legacy-07.js",
+      "bytes": 4693,
+      "group": "core"
+    },
+    {
+      "index": 8,
+      "path": "core/scripts/legacy-08.js",
+      "bytes": 4020,
+      "group": "core"
+    },
+    {
+      "index": 9,
+      "path": "core/scripts/legacy-09.js",
+      "bytes": 4588,
+      "group": "core"
+    },
+    {
+      "index": 10,
+      "path": "core/scripts/legacy-10.js",
+      "bytes": 6868,
+      "group": "core"
+    },
+    {
+      "index": 11,
+      "path": "core/scripts/legacy-11.js",
+      "bytes": 2849,
+      "group": "core"
+    },
+    {
+      "index": 12,
+      "path": "core/scripts/legacy-12.js",
+      "bytes": 17595,
+      "group": "core"
+    },
+    {
+      "index": 13,
+      "path": "widgets/multi-values/multi-values-13.js",
+      "bytes": 4723,
+      "group": "multi-values"
+    },
+    {
+      "index": 14,
+      "path": "widgets/whatsapp/whatsapp-14.js",
+      "bytes": 22202,
+      "group": "whatsapp"
+    },
+    {
+      "index": 15,
+      "path": "widgets/relay-automation/relay-automation-15.js",
+      "bytes": 15534,
+      "group": "relay-automation"
+    },
+    {
+      "index": 16,
+      "path": "widgets/notification-automation/notification-automation-16.js",
+      "bytes": 7445,
+      "group": "notification-automation"
+    },
+    {
+      "index": 17,
+      "path": "widgets/gpio/gpio-17.js",
+      "bytes": 12616,
+      "group": "gpio"
+    },
+    {
+      "index": 18,
+      "path": "widgets/gpio/gpio-18.js",
+      "bytes": 2226,
+      "group": "gpio"
+    },
+    {
+      "index": 19,
+      "path": "core/scripts/legacy-19.js",
+      "bytes": 2479,
+      "group": "core"
+    },
+    {
+      "index": 20,
+      "path": "core/scripts/legacy-20.js",
+      "bytes": 1415,
+      "group": "core"
+    },
+    {
+      "index": 21,
+      "path": "widgets/relay-automation/relay-automation-21.js",
+      "bytes": 35604,
+      "group": "relay-automation"
+    },
+    {
+      "index": 22,
+      "path": "widgets/advanced-automation/advanced-automation-22.js",
+      "bytes": 1112,
+      "group": "advanced-automation"
+    },
+    {
+      "index": 23,
+      "path": "core/scripts/legacy-23.js",
+      "bytes": 16665,
+      "group": "core"
+    },
+    {
+      "index": 24,
+      "path": "widgets/clone/clone-24.js",
+      "bytes": 25404,
+      "group": "clone"
+    },
+    {
+      "index": 25,
+      "path": "widgets/parent/parent-25.js",
+      "bytes": 6783,
+      "group": "parent"
+    },
+    {
+      "index": 26,
+      "path": "core/scripts/legacy-26.js",
+      "bytes": 12996,
+      "group": "core"
+    },
+    {
+      "index": 27,
+      "path": "widgets/ai/ai-27.js",
+      "bytes": 1648,
+      "group": "ai"
+    },
+    {
+      "index": 28,
+      "path": "widgets/advanced-automation/advanced-automation-28.js",
+      "bytes": 2218,
+      "group": "advanced-automation"
+    }
+  ],
+  "css_sources": [
+    {
+      "index": 0,
+      "path": "core/styles/000-ut-boot-paint.css",
+      "bytes": 16755,
+      "group": "core",
+      "id": "ut-boot-paint"
+    },
+    {
+      "index": 1,
+      "path": "widgets/gpio/001-ut-v060-styles.css",
+      "bytes": 4195,
+      "group": "gpio",
+      "id": "ut-v060-styles"
+    },
+    {
+      "index": 2,
+      "path": "widgets/notification-automation/002-ut-telegram-styles.css",
+      "bytes": 1656,
+      "group": "notification-automation",
+      "id": "ut-telegram-styles"
+    },
+    {
+      "index": 3,
+      "path": "core/styles/003-section.css",
+      "bytes": 97839,
+      "group": "core",
+      "id": null
+    },
+    {
+      "index": 4,
+      "path": "core/styles/004-section.css",
+      "bytes": 85575,
+      "group": "core",
+      "id": null
+    },
+    {
+      "index": 5,
+      "path": "widgets/value/005-value-unit-alignment-fix.css",
+      "bytes": 1024,
+      "group": "value",
+      "id": "value-unit-alignment-fix"
+    },
+    {
+      "index": 6,
+      "path": "core/styles/006-header-icon-controls-fix.css",
+      "bytes": 11190,
+      "group": "core",
+      "id": "header-icon-controls-fix"
+    },
+    {
+      "index": 7,
+      "path": "core/styles/007-ultratech-qr-transfer-styles.css",
+      "bytes": 1848,
+      "group": "core",
+      "id": "ultratech-qr-transfer-styles"
+    },
+    {
+      "index": 8,
+      "path": "core/styles/008-v105-project-name-visibility.css",
+      "bytes": 409,
+      "group": "core",
+      "id": "v105-project-name-visibility"
+    },
+    {
+      "index": 9,
+      "path": "core/styles/009-project-resize-handles-longpress-only.css",
+      "bytes": 765,
+      "group": "core",
+      "id": "project-resize-handles-longpress-only"
+    },
+    {
+      "index": 10,
+      "path": "core/styles/010-project-layout-guide-style.css",
+      "bytes": 839,
+      "group": "core",
+      "id": "project-layout-guide-style"
+    },
+    {
+      "index": 11,
+      "path": "core/styles/011-project-guide-visibility-v2.css",
+      "bytes": 379,
+      "group": "core",
+      "id": "project-guide-visibility-v2"
+    },
+    {
+      "index": 12,
+      "path": "core/styles/012-project-value-sort-visibility-fix.css",
+      "bytes": 493,
+      "group": "core",
+      "id": "project-value-sort-visibility-fix"
+    },
+    {
+      "index": 13,
+      "path": "core/styles/013-project-value-centered-and-sort-scroll-fix.css",
+      "bytes": 1312,
+      "group": "core",
+      "id": "project-value-centered-and-sort-scroll-fix"
+    },
+    {
+      "index": 14,
+      "path": "core/styles/014-ultratech-brand-logo.css",
+      "bytes": 592,
+      "group": "core",
+      "id": "ultratech-brand-logo"
+    },
+    {
+      "index": 15,
+      "path": "core/styles/015-original-logo-image-fix.css",
+      "bytes": 375,
+      "group": "core",
+      "id": "original-logo-image-fix"
+    },
+    {
+      "index": 16,
+      "path": "core/styles/016-logo-rounded-and-grid-edge-fix.css",
+      "bytes": 388,
+      "group": "core",
+      "id": "logo-rounded-and-grid-edge-fix"
+    },
+    {
+      "index": 17,
+      "path": "widgets/flower/017-flower-v112-custom-layout.css",
+      "bytes": 2308,
+      "group": "flower",
+      "id": "flower-v112-custom-layout"
+    },
+    {
+      "index": 18,
+      "path": "widgets/flower/018-flower-v118-minimal-margins.css",
+      "bytes": 777,
+      "group": "flower",
+      "id": "flower-v118-minimal-margins"
+    },
+    {
+      "index": 19,
+      "path": "core/styles/019-ut-sharing-v2-hide-legacy.css",
+      "bytes": 195,
+      "group": "core",
+      "id": "ut-sharing-v2-hide-legacy"
+    },
+    {
+      "index": 20,
+      "path": "core/styles/020-ut-guest-restrict.css",
+      "bytes": 260,
+      "group": "core",
+      "id": "ut-guest-restrict"
+    },
+    {
+      "index": 21,
+      "path": "core/styles/021-ultratech-widget-topbar-order-v2.css",
+      "bytes": 1864,
+      "group": "core",
+      "id": "ultratech-widget-topbar-order-v2"
+    },
+    {
+      "index": 22,
+      "path": "core/styles/022-ut-confirm-v2-style.css",
+      "bytes": 1524,
+      "group": "core",
+      "id": "ut-confirm-v2-style"
+    },
+    {
+      "index": 23,
+      "path": "core/styles/023-ut-tab-keep-mounted-v2.css",
+      "bytes": 67,
+      "group": "core",
+      "id": "ut-tab-keep-mounted-v2"
+    },
+    {
+      "index": 24,
+      "path": "core/styles/024-ut-tab-dialog-and-cache-v1.css",
+      "bytes": 1706,
+      "group": "core",
+      "id": "ut-tab-dialog-and-cache-v1"
+    },
+    {
+      "index": 25,
+      "path": "core/styles/025-ut-loading-responsive-gauges-v3.css",
+      "bytes": 1596,
+      "group": "core",
+      "id": "ut-loading-responsive-gauges-v3"
+    },
+    {
+      "index": 26,
+      "path": "widgets/flower/026-ut-value-fit-and-external-status-v1.css",
+      "bytes": 2025,
+      "group": "flower",
+      "id": "ut-value-fit-and-external-status-v1"
+    },
+    {
+      "index": 27,
+      "path": "core/styles/027-ut-20261104-layout-actions.css",
+      "bytes": 2160,
+      "group": "core",
+      "id": "ut-20261104-layout-actions"
+    },
+    {
+      "index": 28,
+      "path": "core/styles/028-ut-20261104-final-widget-controls.css",
+      "bytes": 3165,
+      "group": "core",
+      "id": "ut-20261104-final-widget-controls"
+    },
+    {
+      "index": 29,
+      "path": "widgets/flower/029-ut-20261104-all-widget-external-status.css",
+      "bytes": 1532,
+      "group": "flower",
+      "id": "ut-20261104-all-widget-external-status"
+    },
+    {
+      "index": 30,
+      "path": "core/styles/030-ut-20261104-gauge-value-fit-refinement.css",
+      "bytes": 506,
+      "group": "core",
+      "id": "ut-20261104-gauge-value-fit-refinement"
+    },
+    {
+      "index": 31,
+      "path": "core/styles/031-ut-20261104-targeted-stability.css",
+      "bytes": 1960,
+      "group": "core",
+      "id": "ut-20261104-targeted-stability"
+    },
+    {
+      "index": 32,
+      "path": "widgets/value/032-ut-six-plans-styles.css",
+      "bytes": 2990,
+      "group": "value",
+      "id": "ut-six-plans-styles"
+    },
+    {
+      "index": 33,
+      "path": "widgets/terminal/033-ut-project-multi-v2.css",
+      "bytes": 4864,
+      "group": "terminal",
+      "id": "ut-project-multi-v2"
+    },
+    {
+      "index": 34,
+      "path": "widgets/flower/034-ut-nine-plan-css.css",
+      "bytes": 4603,
+      "group": "flower",
+      "id": "ut-nine-plan-css"
+    },
+    {
+      "index": 35,
+      "path": "core/styles/035-ut-registered-shared-card-actions.css",
+      "bytes": 1315,
+      "group": "core",
+      "id": "ut-registered-shared-card-actions"
+    },
+    {
+      "index": 36,
+      "path": "core/styles/036-ut-plan2-confirm-over-project-dialog.css",
+      "bytes": 164,
+      "group": "core",
+      "id": "ut-plan2-confirm-over-project-dialog"
+    },
+    {
+      "index": 37,
+      "path": "widgets/value/037-ut-plan2-project-metrics-layout.css",
+      "bytes": 1269,
+      "group": "value",
+      "id": "ut-plan2-project-metrics-layout"
+    },
+    {
+      "index": 38,
+      "path": "core/styles/038-ut-v064-widget-fixes.css",
+      "bytes": 4371,
+      "group": "core",
+      "id": "ut-v064-widget-fixes"
+    },
+    {
+      "index": 39,
+      "path": "core/styles/039-ut-20261111-qa-patch.css",
+      "bytes": 518,
+      "group": "core",
+      "id": "ut-20261111-qa-patch"
+    },
+    {
+      "index": 40,
+      "path": "widgets/relay-automation/040-ut-visual-consistency-20261111.css",
+      "bytes": 1369,
+      "group": "relay-automation",
+      "id": "ut-visual-consistency-20261111"
+    },
+    {
+      "index": 41,
+      "path": "core/styles/041-ut-20261111-followup-layout.css",
+      "bytes": 2027,
+      "group": "core",
+      "id": "ut-20261111-followup-layout"
+    },
+    {
+      "index": 42,
+      "path": "core/styles/042-ut-visual-consistency-20261111.css",
+      "bytes": 2738,
+      "group": "core",
+      "id": "ut-visual-consistency-20261111"
+    },
+    {
+      "index": 43,
+      "path": "core/styles/043-ut-20261111-completion.css",
+      "bytes": 2763,
+      "group": "core",
+      "id": "ut-20261111-completion"
+    },
+    {
+      "index": 44,
+      "path": "core/styles/044-ut-ui-refinements-20261111.css",
+      "bytes": 3271,
+      "group": "core",
+      "id": "ut-ui-refinements-20261111"
+    },
+    {
+      "index": 45,
+      "path": "core/styles/045-ut-tabs-integrated-topbar-20261112.css",
+      "bytes": 3630,
+      "group": "core",
+      "id": "ut-tabs-integrated-topbar-20261112"
+    },
+    {
+      "index": 46,
+      "path": "core/styles/046-ut-tabs-seamless-topbar-20261112.css",
+      "bytes": 1859,
+      "group": "core",
+      "id": "ut-tabs-seamless-topbar-20261112"
+    },
+    {
+      "index": 47,
+      "path": "core/styles/047-ultratech-sort-integrated-logo-20261112.css",
+      "bytes": 2176,
+      "group": "core",
+      "id": "ultratech-sort-integrated-logo-20261112"
+    },
+    {
+      "index": 48,
+      "path": "core/styles/048-ultratech-clean-logo-sort-20261112.css",
+      "bytes": 1100,
+      "group": "core",
+      "id": "ultratech-clean-logo-sort-20261112"
+    },
+    {
+      "index": 49,
+      "path": "widgets/value/049-ut-project-advanced-value-vertical-v2.css",
+      "bytes": 1261,
+      "group": "value",
+      "id": "ut-project-advanced-value-vertical-v2"
+    },
+    {
+      "index": 50,
+      "path": "widgets/value/050-ut-project-metric-suffix-css.css",
+      "bytes": 591,
+      "group": "value",
+      "id": "ut-project-metric-suffix-css"
+    },
+    {
+      "index": 51,
+      "path": "widgets/advanced-automation/051-ut-advanced-editor-compact-v13.css",
+      "bytes": 1777,
+      "group": "advanced-automation",
+      "id": "ut-advanced-editor-compact-v13"
+    },
+    {
+      "index": 52,
+      "path": "widgets/advanced-automation/052-section.css",
+      "bytes": 2427,
+      "group": "advanced-automation",
+      "id": null
+    },
+    {
+      "index": 53,
+      "path": "widgets/advanced-automation/053-ut-advanced-fullscreen-save-v20.css",
+      "bytes": 639,
+      "group": "advanced-automation",
+      "id": "ut-advanced-fullscreen-save-v20"
+    },
+    {
+      "index": 54,
+      "path": "widgets/button/054-ut-button-title-inside-v6.css",
+      "bytes": 1285,
+      "group": "button",
+      "id": "ut-button-title-inside-v6"
+    },
+    {
+      "index": 55,
+      "path": "core/styles/055-ut-quick-settings-no-virtual-pin.css",
+      "bytes": 717,
+      "group": "core",
+      "id": "ut-quick-settings-no-virtual-pin"
+    },
+    {
+      "index": 56,
+      "path": "core/styles/056-ut-widget-hold-no-text-select.css",
+      "bytes": 729,
+      "group": "core",
+      "id": "ut-widget-hold-no-text-select"
+    },
+    {
+      "index": 57,
+      "path": "core/styles/057-section.css",
+      "bytes": 590,
+      "group": "core",
+      "id": null
+    },
+    {
+      "index": 58,
+      "path": "core/styles/058-ut-project-card-actions-20261120.css",
+      "bytes": 1591,
+      "group": "core",
+      "id": "ut-project-card-actions-20261120"
+    },
+    {
+      "index": 59,
+      "path": "core/styles/059-ut-project-editor-details-token-hotfix.css",
+      "bytes": 1456,
+      "group": "core",
+      "id": "ut-project-editor-details-token-hotfix"
+    },
+    {
+      "index": 60,
+      "path": "widgets/relay-automation/060-ut-automation-widget-names-20261125.css",
+      "bytes": 1812,
+      "group": "relay-automation",
+      "id": "ut-automation-widget-names-20261125"
+    },
+    {
+      "index": 61,
+      "path": "widgets/value/061-ut-value-text-position-style.css",
+      "bytes": 2026,
+      "group": "value",
+      "id": "ut-value-text-position-style"
+    },
+    {
+      "index": 62,
+      "path": "core/styles/062-ut-widget-compact-options-css.css",
+      "bytes": 2628,
+      "group": "core",
+      "id": "ut-widget-compact-options-css"
+    },
+    {
+      "index": 63,
+      "path": "widgets/value/063-ut-v5-value-arrange-controls-layer-fix.css",
+      "bytes": 1179,
+      "group": "value",
+      "id": "ut-v5-value-arrange-controls-layer-fix"
+    },
+    {
+      "index": 64,
+      "path": "core/styles/064-ut-v5-value-controls-final-20261127.css",
+      "bytes": 4248,
+      "group": "core",
+      "id": "ut-v5-value-controls-final-20261127"
+    },
+    {
+      "index": 65,
+      "path": "widgets/dropdown/065-ut-v5-menu-inline-popover-and-title-fix-20261127.css",
+      "bytes": 1396,
+      "group": "dropdown",
+      "id": "ut-v5-menu-inline-popover-and-title-fix-20261127"
+    },
+    {
+      "index": 66,
+      "path": "widgets/terminal/066-ut-terminal-opaque-real-fix.css",
+      "bytes": 3785,
+      "group": "terminal",
+      "id": "ut-terminal-opaque-real-fix"
+    },
+    {
+      "index": 67,
+      "path": "widgets/terminal/067-ut-terminal-opaque-verified-v2.css",
+      "bytes": 1678,
+      "group": "terminal",
+      "id": "ut-terminal-opaque-verified-v2"
+    },
+    {
+      "index": 68,
+      "path": "widgets/terminal/068-ut-terminal-blend-with-dashboard-20261128.css",
+      "bytes": 2101,
+      "group": "terminal",
+      "id": "ut-terminal-blend-with-dashboard-20261128"
+    },
+    {
+      "index": 69,
+      "path": "core/styles/069-unified-widget-title-size-v104.css",
+      "bytes": 235,
+      "group": "core",
+      "id": "unified-widget-title-size-v104"
+    },
+    {
+      "index": 70,
+      "path": "core/styles/070-v105-project-topbar-layout.css",
+      "bytes": 6396,
+      "group": "core",
+      "id": "v105-project-topbar-layout"
+    },
+    {
+      "index": 71,
+      "path": "widgets/flower/071-flower-v112-custom-layout-final.css",
+      "bytes": 2308,
+      "group": "flower",
+      "id": "flower-v112-custom-layout-final"
+    },
+    {
+      "index": 72,
+      "path": "widgets/flower/072-flower-v113-controls-fix.css",
+      "bytes": 596,
+      "group": "flower",
+      "id": "flower-v113-controls-fix"
+    },
+    {
+      "index": 73,
+      "path": "widgets/flower/073-flower-v114-rebuilt.css",
+      "bytes": 2614,
+      "group": "flower",
+      "id": "flower-v114-rebuilt"
+    },
+    {
+      "index": 74,
+      "path": "widgets/flower/074-flower-v116-independent-typography-controls.css",
+      "bytes": 653,
+      "group": "flower",
+      "id": "flower-v116-independent-typography-controls"
+    },
+    {
+      "index": 75,
+      "path": "widgets/flower/075-flower-v117-center-text-control.css",
+      "bytes": 303,
+      "group": "flower",
+      "id": "flower-v117-center-text-control"
+    },
+    {
+      "index": 76,
+      "path": "widgets/flower/076-flower-hardware-status-style.css",
+      "bytes": 413,
+      "group": "flower",
+      "id": "flower-hardware-status-style"
+    },
+    {
+      "index": 77,
+      "path": "core/styles/077-ultra-push-styles.css",
+      "bytes": 369,
+      "group": "core",
+      "id": "ultra-push-styles"
+    },
+    {
+      "index": 78,
+      "path": "widgets/multi-values/078-ut-multi-values-style.css",
+      "bytes": 15333,
+      "group": "multi-values",
+      "id": "ut-multi-values-style"
+    },
+    {
+      "index": 79,
+      "path": "widgets/whatsapp/079-ut-wa-style.css",
+      "bytes": 2226,
+      "group": "whatsapp",
+      "id": "ut-wa-style"
+    },
+    {
+      "index": 80,
+      "path": "widgets/relay-automation/080-ut-relay-styles.css",
+      "bytes": 8839,
+      "group": "relay-automation",
+      "id": "ut-relay-styles"
+    },
+    {
+      "index": 81,
+      "path": "widgets/relay-automation/081-ut-relay-ui-refinement-20261112.css",
+      "bytes": 2659,
+      "group": "relay-automation",
+      "id": "ut-relay-ui-refinement-20261112"
+    },
+    {
+      "index": 82,
+      "path": "widgets/relay-automation/082-ut-relay-wheel-and-align-20261112.css",
+      "bytes": 3522,
+      "group": "relay-automation",
+      "id": "ut-relay-wheel-and-align-20261112"
+    },
+    {
+      "index": 83,
+      "path": "widgets/relay-automation/083-ut-relay-attachment-state.css",
+      "bytes": 672,
+      "group": "relay-automation",
+      "id": "ut-relay-attachment-state"
+    },
+    {
+      "index": 84,
+      "path": "widgets/notification-automation/084-ut-automation-styles.css",
+      "bytes": 12834,
+      "group": "notification-automation",
+      "id": "ut-automation-styles"
+    },
+    {
+      "index": 85,
+      "path": "core/styles/085-ut-shared-permission-controls.css",
+      "bytes": 421,
+      "group": "core",
+      "id": "ut-shared-permission-controls"
+    },
+    {
+      "index": 86,
+      "path": "widgets/gpio/086-ut-gpio-ui-css.css",
+      "bytes": 2733,
+      "group": "gpio",
+      "id": "ut-gpio-ui-css"
+    },
+    {
+      "index": 87,
+      "path": "widgets/gpio/087-ut-input-automation-css.css",
+      "bytes": 2065,
+      "group": "gpio",
+      "id": "ut-input-automation-css"
+    },
+    {
+      "index": 88,
+      "path": "widgets/relay-automation/088-ut-unified-automation-design-20261111.css",
+      "bytes": 5197,
+      "group": "relay-automation",
+      "id": "ut-unified-automation-design-20261111"
+    },
+    {
+      "index": 89,
+      "path": "widgets/gpio/089-ut-input-gpio-ultra-theme.css",
+      "bytes": 1700,
+      "group": "gpio",
+      "id": "ut-input-gpio-ultra-theme"
+    },
+    {
+      "index": 90,
+      "path": "widgets/notification-automation/090-ut-gpio-definition-layout-reference-20261111.css",
+      "bytes": 6108,
+      "group": "notification-automation",
+      "id": "ut-gpio-definition-layout-reference-20261111"
+    },
+    {
+      "index": 91,
+      "path": "core/styles/091-ut-unified-modal-theme.css",
+      "bytes": 2430,
+      "group": "core",
+      "id": "ut-unified-modal-theme"
+    },
+    {
+      "index": 92,
+      "path": "widgets/relay-automation/092-ut-relay-collapsible-patch.css",
+      "bytes": 1327,
+      "group": "relay-automation",
+      "id": "ut-relay-collapsible-patch"
+    },
+    {
+      "index": 93,
+      "path": "widgets/relay-automation/093-ut-relay-brand-iconless-20261112.css",
+      "bytes": 4753,
+      "group": "relay-automation",
+      "id": "ut-relay-brand-iconless-20261112"
+    },
+    {
+      "index": 94,
+      "path": "widgets/relay-automation/094-ut-relay-fold-extra-refinement-20261112.css",
+      "bytes": 2752,
+      "group": "relay-automation",
+      "id": "ut-relay-fold-extra-refinement-20261112"
+    },
+    {
+      "index": 95,
+      "path": "widgets/relay-automation/095-ut-relay-matched-notification-choice-style-20261112.css",
+      "bytes": 3358,
+      "group": "relay-automation",
+      "id": "ut-relay-matched-notification-choice-style-20261112"
+    },
+    {
+      "index": 96,
+      "path": "widgets/relay-automation/096-ut-relay-saved-rules-one-line-20261112.css",
+      "bytes": 2389,
+      "group": "relay-automation",
+      "id": "ut-relay-saved-rules-one-line-20261112"
+    },
+    {
+      "index": 97,
+      "path": "widgets/advanced-automation/097-ut-advanced-automation-css.css",
+      "bytes": 2809,
+      "group": "advanced-automation",
+      "id": "ut-advanced-automation-css"
+    },
+    {
+      "index": 98,
+      "path": "widgets/advanced-automation/098-ut-advanced-confirm-v12.css",
+      "bytes": 1531,
+      "group": "advanced-automation",
+      "id": "ut-advanced-confirm-v12"
+    },
+    {
+      "index": 99,
+      "path": "widgets/advanced-automation/099-ut-advanced-code-editor-v2-css.css",
+      "bytes": 3337,
+      "group": "advanced-automation",
+      "id": "ut-advanced-code-editor-v2-css"
+    },
+    {
+      "index": 100,
+      "path": "widgets/advanced-automation/100-ut-advanced-automation-visible-button-fix.css",
+      "bytes": 123,
+      "group": "advanced-automation",
+      "id": "ut-advanced-automation-visible-button-fix"
+    },
+    {
+      "index": 101,
+      "path": "widgets/advanced-automation/101-ut-advanced-editor-layout-v9.css",
+      "bytes": 2996,
+      "group": "advanced-automation",
+      "id": "ut-advanced-editor-layout-v9"
+    },
+    {
+      "index": 102,
+      "path": "widgets/advanced-automation/102-ut-advanced-overview-v10.css",
+      "bytes": 2210,
+      "group": "advanced-automation",
+      "id": "ut-advanced-overview-v10"
+    },
+    {
+      "index": 103,
+      "path": "widgets/advanced-automation/103-ut-v2-resource-monitor-style.css",
+      "bytes": 1014,
+      "group": "advanced-automation",
+      "id": "ut-v2-resource-monitor-style"
+    },
+    {
+      "index": 104,
+      "path": "widgets/advanced-automation/104-ut-advanced-visual-v11.css",
+      "bytes": 4712,
+      "group": "advanced-automation",
+      "id": "ut-advanced-visual-v11"
+    },
+    {
+      "index": 105,
+      "path": "core/styles/105-ut-project-logo-arrange-20261118.css",
+      "bytes": 296,
+      "group": "core",
+      "id": "ut-project-logo-arrange-20261118"
+    },
+    {
+      "index": 106,
+      "path": "widgets/clone/106-ut-clone-template-style.css",
+      "bytes": 3788,
+      "group": "clone",
+      "id": "ut-clone-template-style"
+    },
+    {
+      "index": 107,
+      "path": "core/styles/107-ut-popup-visual-identity-v2.css",
+      "bytes": 1154,
+      "group": "core",
+      "id": "ut-popup-visual-identity-v2"
+    },
+    {
+      "index": 108,
+      "path": "widgets/parent/108-ut-parent-visual.css",
+      "bytes": 8745,
+      "group": "parent",
+      "id": "ut-parent-visual"
+    },
+    {
+      "index": 109,
+      "path": "widgets/folder/109-ut-folder-widget-style.css",
+      "bytes": 8566,
+      "group": "folder",
+      "id": "ut-folder-widget-style"
+    },
+    {
+      "index": 110,
+      "path": "widgets/folder/110-ut-project-view-mode-style.css",
+      "bytes": 1918,
+      "group": "folder",
+      "id": "ut-project-view-mode-style"
+    },
+    {
+      "index": 111,
+      "path": "widgets/ai/111-ut-ai-draft-style.css",
+      "bytes": 3430,
+      "group": "ai",
+      "id": "ut-ai-draft-style"
+    },
+    {
+      "index": 112,
+      "path": "widgets/advanced-automation/112-ut-v2-compact-ui-20261125.css",
+      "bytes": 3747,
+      "group": "advanced-automation",
+      "id": "ut-v2-compact-ui-20261125"
+    },
+    {
+      "index": 113,
+      "path": "widgets/advanced-automation/113-ut-v2-compact-widget-face-20261125.css",
+      "bytes": 330,
+      "group": "advanced-automation",
+      "id": "ut-v2-compact-widget-face-20261125"
+    },
+    {
+      "index": 114,
+      "path": "widgets/advanced-automation/114-ut-v2-two-column-and-resend-20261125.css",
+      "bytes": 2475,
+      "group": "advanced-automation",
+      "id": "ut-v2-two-column-and-resend-20261125"
+    },
+    {
+      "index": 115,
+      "path": "widgets/advanced-automation/115-ut-v2-ultra-device-actions-20261125.css",
+      "bytes": 3759,
+      "group": "advanced-automation",
+      "id": "ut-v2-ultra-device-actions-20261125"
+    },
+    {
+      "index": 116,
+      "path": "widgets/dropdown/116-ut-v2-board-custom-menu-20261125.css",
+      "bytes": 2934,
+      "group": "dropdown",
+      "id": "ut-v2-board-custom-menu-20261125"
+    },
+    {
+      "index": 117,
+      "path": "widgets/relay-automation/117-ut-automation-unified-v2-20261125.css",
+      "bytes": 6775,
+      "group": "relay-automation",
+      "id": "ut-automation-unified-v2-20261125"
+    },
+    {
+      "index": 118,
+      "path": "widgets/dropdown/118-ut-v5-menu-title-and-card-bounds-20261127.css",
+      "bytes": 2334,
+      "group": "dropdown",
+      "id": "ut-v5-menu-title-and-card-bounds-20261127"
+    },
+    {
+      "index": 119,
+      "path": "core/styles/119-ut-unified-input-controls-and-private-widget-titles-20261125.css",
+      "bytes": 3099,
+      "group": "core",
+      "id": "ut-unified-input-controls-and-private-widget-titles-20261125"
+    },
+    {
+      "index": 120,
+      "path": "widgets/relay-automation/120-ut-relay-input-vivid-20261125.css",
+      "bytes": 2848,
+      "group": "relay-automation",
+      "id": "ut-relay-input-vivid-20261125"
+    }
+  ],
+  "css_bundles": [
+    {
+      "path": "core/styles-bundles/ultra-styles-00.css",
+      "sources": [
+        "core/styles/000-ut-boot-paint.css",
+        "widgets/gpio/001-ut-v060-styles.css",
+        "widgets/notification-automation/002-ut-telegram-styles.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-01.css",
+      "sources": [
+        "core/styles/003-section.css",
+        "core/styles/004-section.css",
+        "widgets/value/005-value-unit-alignment-fix.css",
+        "core/styles/006-header-icon-controls-fix.css",
+        "core/styles/007-ultratech-qr-transfer-styles.css",
+        "core/styles/008-v105-project-name-visibility.css",
+        "core/styles/009-project-resize-handles-longpress-only.css",
+        "core/styles/010-project-layout-guide-style.css",
+        "core/styles/011-project-guide-visibility-v2.css",
+        "core/styles/012-project-value-sort-visibility-fix.css",
+        "core/styles/013-project-value-centered-and-sort-scroll-fix.css",
+        "core/styles/014-ultratech-brand-logo.css",
+        "core/styles/015-original-logo-image-fix.css",
+        "core/styles/016-logo-rounded-and-grid-edge-fix.css",
+        "widgets/flower/017-flower-v112-custom-layout.css",
+        "widgets/flower/018-flower-v118-minimal-margins.css",
+        "core/styles/019-ut-sharing-v2-hide-legacy.css",
+        "core/styles/020-ut-guest-restrict.css",
+        "core/styles/021-ultratech-widget-topbar-order-v2.css",
+        "core/styles/022-ut-confirm-v2-style.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-02.css",
+      "sources": [
+        "core/styles/023-ut-tab-keep-mounted-v2.css",
+        "core/styles/024-ut-tab-dialog-and-cache-v1.css",
+        "core/styles/025-ut-loading-responsive-gauges-v3.css",
+        "widgets/flower/026-ut-value-fit-and-external-status-v1.css",
+        "core/styles/027-ut-20261104-layout-actions.css",
+        "core/styles/028-ut-20261104-final-widget-controls.css",
+        "widgets/flower/029-ut-20261104-all-widget-external-status.css",
+        "core/styles/030-ut-20261104-gauge-value-fit-refinement.css",
+        "core/styles/031-ut-20261104-targeted-stability.css",
+        "widgets/value/032-ut-six-plans-styles.css",
+        "widgets/terminal/033-ut-project-multi-v2.css",
+        "widgets/flower/034-ut-nine-plan-css.css",
+        "core/styles/035-ut-registered-shared-card-actions.css",
+        "core/styles/036-ut-plan2-confirm-over-project-dialog.css",
+        "widgets/value/037-ut-plan2-project-metrics-layout.css",
+        "core/styles/038-ut-v064-widget-fixes.css",
+        "core/styles/039-ut-20261111-qa-patch.css",
+        "widgets/relay-automation/040-ut-visual-consistency-20261111.css",
+        "core/styles/041-ut-20261111-followup-layout.css",
+        "core/styles/042-ut-visual-consistency-20261111.css",
+        "core/styles/043-ut-20261111-completion.css",
+        "core/styles/044-ut-ui-refinements-20261111.css",
+        "core/styles/045-ut-tabs-integrated-topbar-20261112.css",
+        "core/styles/046-ut-tabs-seamless-topbar-20261112.css",
+        "core/styles/047-ultratech-sort-integrated-logo-20261112.css",
+        "core/styles/048-ultratech-clean-logo-sort-20261112.css",
+        "widgets/value/049-ut-project-advanced-value-vertical-v2.css",
+        "widgets/value/050-ut-project-metric-suffix-css.css",
+        "widgets/advanced-automation/051-ut-advanced-editor-compact-v13.css",
+        "widgets/advanced-automation/052-section.css",
+        "widgets/advanced-automation/053-ut-advanced-fullscreen-save-v20.css",
+        "widgets/button/054-ut-button-title-inside-v6.css",
+        "core/styles/055-ut-quick-settings-no-virtual-pin.css",
+        "core/styles/056-ut-widget-hold-no-text-select.css",
+        "core/styles/057-section.css",
+        "core/styles/058-ut-project-card-actions-20261120.css",
+        "core/styles/059-ut-project-editor-details-token-hotfix.css",
+        "widgets/relay-automation/060-ut-automation-widget-names-20261125.css",
+        "widgets/value/061-ut-value-text-position-style.css",
+        "core/styles/062-ut-widget-compact-options-css.css",
+        "widgets/value/063-ut-v5-value-arrange-controls-layer-fix.css",
+        "core/styles/064-ut-v5-value-controls-final-20261127.css",
+        "widgets/dropdown/065-ut-v5-menu-inline-popover-and-title-fix-20261127.css",
+        "widgets/terminal/066-ut-terminal-opaque-real-fix.css",
+        "widgets/terminal/067-ut-terminal-opaque-verified-v2.css",
+        "widgets/terminal/068-ut-terminal-blend-with-dashboard-20261128.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-03.css",
+      "sources": [
+        "core/styles/069-unified-widget-title-size-v104.css",
+        "core/styles/070-v105-project-topbar-layout.css",
+        "widgets/flower/071-flower-v112-custom-layout-final.css",
+        "widgets/flower/072-flower-v113-controls-fix.css",
+        "widgets/flower/073-flower-v114-rebuilt.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-04.css",
+      "sources": [
+        "widgets/flower/074-flower-v116-independent-typography-controls.css",
+        "widgets/flower/075-flower-v117-center-text-control.css",
+        "widgets/flower/076-flower-hardware-status-style.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-05.css",
+      "sources": [
+        "core/styles/077-ultra-push-styles.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-06.css",
+      "sources": [
+        "widgets/multi-values/078-ut-multi-values-style.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-07.css",
+      "sources": [
+        "widgets/whatsapp/079-ut-wa-style.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-08.css",
+      "sources": [
+        "widgets/relay-automation/080-ut-relay-styles.css",
+        "widgets/relay-automation/081-ut-relay-ui-refinement-20261112.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-09.css",
+      "sources": [
+        "widgets/relay-automation/082-ut-relay-wheel-and-align-20261112.css",
+        "widgets/relay-automation/083-ut-relay-attachment-state.css",
+        "widgets/notification-automation/084-ut-automation-styles.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-10.css",
+      "sources": [
+        "core/styles/085-ut-shared-permission-controls.css",
+        "widgets/gpio/086-ut-gpio-ui-css.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-11.css",
+      "sources": [
+        "widgets/gpio/087-ut-input-automation-css.css",
+        "widgets/relay-automation/088-ut-unified-automation-design-20261111.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-12.css",
+      "sources": [
+        "widgets/gpio/089-ut-input-gpio-ultra-theme.css",
+        "widgets/notification-automation/090-ut-gpio-definition-layout-reference-20261111.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-13.css",
+      "sources": [
+        "core/styles/091-ut-unified-modal-theme.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-14.css",
+      "sources": [
+        "widgets/relay-automation/092-ut-relay-collapsible-patch.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-15.css",
+      "sources": [
+        "widgets/relay-automation/093-ut-relay-brand-iconless-20261112.css",
+        "widgets/relay-automation/094-ut-relay-fold-extra-refinement-20261112.css",
+        "widgets/relay-automation/095-ut-relay-matched-notification-choice-style-20261112.css",
+        "widgets/relay-automation/096-ut-relay-saved-rules-one-line-20261112.css",
+        "widgets/advanced-automation/097-ut-advanced-automation-css.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-16.css",
+      "sources": [
+        "widgets/advanced-automation/098-ut-advanced-confirm-v12.css",
+        "widgets/advanced-automation/099-ut-advanced-code-editor-v2-css.css",
+        "widgets/advanced-automation/100-ut-advanced-automation-visible-button-fix.css",
+        "widgets/advanced-automation/101-ut-advanced-editor-layout-v9.css",
+        "widgets/advanced-automation/102-ut-advanced-overview-v10.css",
+        "widgets/advanced-automation/103-ut-v2-resource-monitor-style.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-17.css",
+      "sources": [
+        "widgets/advanced-automation/104-ut-advanced-visual-v11.css",
+        "core/styles/105-ut-project-logo-arrange-20261118.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-18.css",
+      "sources": [
+        "widgets/clone/106-ut-clone-template-style.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-19.css",
+      "sources": [
+        "core/styles/107-ut-popup-visual-identity-v2.css",
+        "widgets/parent/108-ut-parent-visual.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-20.css",
+      "sources": [
+        "widgets/folder/109-ut-folder-widget-style.css",
+        "widgets/folder/110-ut-project-view-mode-style.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-21.css",
+      "sources": [
+        "widgets/ai/111-ut-ai-draft-style.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-22.css",
+      "sources": [
+        "widgets/advanced-automation/112-ut-v2-compact-ui-20261125.css",
+        "widgets/advanced-automation/113-ut-v2-compact-widget-face-20261125.css",
+        "widgets/advanced-automation/114-ut-v2-two-column-and-resend-20261125.css",
+        "widgets/advanced-automation/115-ut-v2-ultra-device-actions-20261125.css",
+        "widgets/dropdown/116-ut-v2-board-custom-menu-20261125.css"
+      ]
+    },
+    {
+      "path": "core/styles-bundles/ultra-styles-23.css",
+      "sources": [
+        "widgets/relay-automation/117-ut-automation-unified-v2-20261125.css",
+        "widgets/dropdown/118-ut-v5-menu-title-and-card-bounds-20261127.css",
+        "core/styles/119-ut-unified-input-controls-and-private-widget-titles-20261125.css",
+        "widgets/relay-automation/120-ut-relay-input-vivid-20261125.css"
+      ]
+    }
+  ],
+  "unmigrated": "Widget settings, event handlers, shared state and saves remain central. Script loading is not yet lazy; renderer markup separated by widget type.",
+  "renderers": [
+    {
+      "renderer": "folder",
+      "types": [
+        "folder"
+      ],
+      "file": "widgets/folder/folder-renderer.js",
+      "bytes": 1444
+    },
+    {
+      "renderer": "gpioDefinition",
+      "types": [
+        "gpioDefinition"
+      ],
+      "file": "widgets/gpioDefinition/gpioDefinition-renderer.js",
+      "bytes": 1136
+    },
+    {
+      "renderer": "inputAutomation",
+      "types": [
+        "inputAutomation"
+      ],
+      "file": "widgets/inputAutomation/inputAutomation-renderer.js",
+      "bytes": 813
+    },
+    {
+      "renderer": "aiAutomation",
+      "types": [
+        "aiAutomation"
+      ],
+      "file": "widgets/aiAutomation/aiAutomation-renderer.js",
+      "bytes": 758
+    },
+    {
+      "renderer": "advancedAutomation",
+      "types": [
+        "advancedAutomation"
+      ],
+      "file": "widgets/advancedAutomation/advancedAutomation-renderer.js",
+      "bytes": 929
+    },
+    {
+      "renderer": "relayAutomation",
+      "types": [
+        "relayAutomation"
+      ],
+      "file": "widgets/relayAutomation/relayAutomation-renderer.js",
+      "bytes": 1056
+    },
+    {
+      "renderer": "automation",
+      "types": [
+        "automation"
+      ],
+      "file": "widgets/automation/automation-renderer.js",
+      "bytes": 984
+    },
+    {
+      "renderer": "system",
+      "types": [
+        "system"
+      ],
+      "file": "widgets/system/system-renderer.js",
+      "bytes": 1159
+    },
+    {
+      "renderer": "ota",
+      "types": [
+        "ota"
+      ],
+      "file": "widgets/ota/ota-renderer.js",
+      "bytes": 850
+    },
+    {
+      "renderer": "whatsapp",
+      "types": [
+        "whatsapp"
+      ],
+      "file": "widgets/whatsapp/whatsapp-renderer.js",
+      "bytes": 1133
+    },
+    {
+      "renderer": "telegram",
+      "types": [
+        "telegram"
+      ],
+      "file": "widgets/telegram/telegram-renderer.js",
+      "bytes": 925
+    },
+    {
+      "renderer": "button",
+      "types": [
+        "button"
+      ],
+      "file": "widgets/button/button-renderer.js",
+      "bytes": 1193
+    },
+    {
+      "renderer": "numericInput",
+      "types": [
+        "numericInput"
+      ],
+      "file": "widgets/numericInput/numericInput-renderer.js",
+      "bytes": 1561
+    },
+    {
+      "renderer": "dropdown",
+      "types": [
+        "dropdown"
+      ],
+      "file": "widgets/dropdown/dropdown-renderer.js",
+      "bytes": 1298
+    },
+    {
+      "renderer": "textInput",
+      "types": [
+        "textInput"
+      ],
+      "file": "widgets/textInput/textInput-renderer.js",
+      "bytes": 1043
+    },
+    {
+      "renderer": "gauge",
+      "types": [
+        "gauge",
+        "donutGauge",
+        "donutGaugeAlt",
+        "waterRing",
+        "temperatureDial"
+      ],
+      "file": "widgets/gauge/gauge-renderer.js",
+      "bytes": 6118
+    },
+    {
+      "renderer": "flower",
+      "types": [
+        "flower"
+      ],
+      "file": "widgets/flower/flower-renderer.js",
+      "bytes": 2118
+    },
+    {
+      "renderer": "terminal",
+      "types": [
+        "terminal"
+      ],
+      "file": "widgets/terminal/terminal-renderer.js",
+      "bytes": 1484
+    },
+    {
+      "renderer": "value",
+      "types": [
+        "value",
+        "default"
+      ],
+      "file": "widgets/value/value-renderer.js",
+      "bytes": 2127
+    }
+  ],
+  "renderer_bundle": "widgets/renderer-bundle.js",
+  "asset_fingerprints": {},
+  "original_legacy_renderer_bytes": 307005,
+  "new_legacy_renderer_bytes": 286886,
+  "tab_state_module": "core/tab-state.js",
+  "stage3_fix": "Prevent deleted tab active widget list overwriting surviving tabs; includes best-effort local recovery backup.",
+  "stage4_relocated_event_modules": [
+    {
+      "from": "core/scripts/legacy-04.js",
+      "to": "widgets/flower/flower-events.js",
+      "sha256": "a98f3b3054c0",
+      "bytes": 529
+    },
+    {
+      "from": "core/scripts/legacy-06.js",
+      "to": "core/project-loading.js",
+      "sha256": "71b031db7912",
+      "bytes": 1030
+    },
+    {
+      "from": "core/scripts/legacy-07.js",
+      "to": "core/widget-text-fit.js",
+      "sha256": "d69b871bf42f",
+      "bytes": 4693
+    },
+    {
+      "from": "core/scripts/legacy-08.js",
+      "to": "widgets/value/value-scale-events.js",
+      "sha256": "e96ca29256b0",
+      "bytes": 4020
+    },
+    {
+      "from": "core/scripts/legacy-09.js",
+      "to": "core/push-notification-client.js",
+      "sha256": "51c77b607ea1",
+      "bytes": 4588
+    },
+    {
+      "from": "core/scripts/legacy-10.js",
+      "to": "widgets/ota/ota-events.js",
+      "sha256": "3ecedf3fd08e",
+      "bytes": 6868
+    },
+    {
+      "from": "core/scripts/legacy-11.js",
+      "to": "core/header-height.js",
+      "sha256": "84d0c616bb82",
+      "bytes": 2849
+    },
+    {
+      "from": "core/scripts/legacy-12.js",
+      "to": "widgets/terminal/terminal-history-overlay.js",
+      "sha256": "d97d76696896",
+      "bytes": 17595
+    },
+    {
+      "from": "core/scripts/legacy-19.js",
+      "to": "core/select-touch-compat.js",
+      "sha256": "a0c2f7319e80",
+      "bytes": 2479
+    },
+    {
+      "from": "core/scripts/legacy-20.js",
+      "to": "widgets/relay-automation/relay-editor-folds.js",
+      "sha256": "69206b27fe59",
+      "bytes": 1415
+    },
+    {
+      "from": "core/scripts/legacy-23.js",
+      "to": "core/project-clone-dialog.js",
+      "sha256": "c62b2f236161",
+      "bytes": 16665
+    },
+    {
+      "from": "core/scripts/legacy-26.js",
+      "to": "widgets/ai/ai-dialog-events.js",
+      "sha256": "705b7e4a3f08",
+      "bytes": 12996
+    }
+  ],
+  "still_pending": "Live pin data/event core handlers and per-widget editor logic remain coupled to legacy-02.js. Per-tab lazy-loading of scripts not enabled; renderer bundle is only 28 KB. Browser and live server regression testing required."
+}

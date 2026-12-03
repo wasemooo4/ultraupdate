@@ -1,0 +1,11 @@
+
+#projectGrid.project-actions-visible .project-card .actions{grid-template-columns:repeat(4,minmax(0,1fr));}
+#projectGrid .project-card .project-duplicate-btn{background:#153d3c;color:#8df2df;border:1px solid #2d827b;font-size:18px;grid-column:auto;grid-row:auto;}
+#projectGrid:not(.project-actions-visible) .project-card[data-ut-shared="true"] .project-meta .actions{display:none!important;}
+#projectGrid.project-actions-visible .project-card[data-ut-shared="true"] .project-meta .actions{display:flex!important;justify-content:flex-end;align-items:center;}
+#projectGrid.project-actions-visible .project-card[data-ut-shared="true"] .project-meta .actions>button:not(.project-delete-btn){display:none!important;}
+#projectGrid.project-actions-visible .project-card[data-ut-shared="true"] .project-meta .project-delete-btn{display:grid!important;grid-column:auto!important;grid-row:auto!important;place-items:center;}
+@container (max-width:125px){#projectGrid.project-actions-visible .project-card .actions{grid-template-columns:repeat(3,minmax(0,1fr));}}
+/* All project metrics remain visible within their allocated grid cells. */
+#projectGrid .ut-project-values{min-height:26px;grid-auto-rows:minmax(0,1fr);overflow:visible!important;}
+#projectGrid .ut-project-value-item{height:100%;min-height:0;overflow:hidden;}

@@ -1,0 +1,55 @@
+
+/* The existing sort control is positioned directly over the centered ULTRA TECH mark.
+   Keep its id, click handlers and hidden state unchanged. */
+body:has(#widgetGrid:not([hidden]))>header>.ultra-topbar .topbar-project-actions #sortModeBtn:not([hidden]){
+ position:absolute!important;
+ top:50%!important;
+ left:50%!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ width:51px!important;
+ min-width:51px!important;
+ max-width:51px!important;
+ height:51px!important;
+ min-height:51px!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:12px!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ display:grid!important;
+ place-items:center!important;
+ z-index:8!important;
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+}
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn:not([hidden]) svg{
+ width:25px!important;
+ height:25px!important;
+ padding:4px!important;
+ border:1px solid rgba(118,239,222,.62)!important;
+ border-radius:9px!important;
+ background:rgba(11,27,42,.87)!important;
+ color:#a5fff0!important;
+ stroke:currentColor!important;
+ stroke-width:2!important;
+ box-shadow:0 3px 10px #0008!important;
+ box-sizing:border-box!important;
+ pointer-events:none;
+}
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn[aria-label="إنهاء الترتيب"] svg{
+ background:rgba(13,78,62,.95)!important;
+ border-color:#5de8bb!important;
+ color:#e1fff3!important;
+}
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn:focus-visible{outline:2px solid #72eee0!important;outline-offset:3px!important}
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn:not([hidden]):active{transform:translate(-50%,-50%) scale(.95)!important}
+@media(max-width:430px){
+ body:has(#widgetGrid:not([hidden]))>header>.ultra-topbar .topbar-project-actions #sortModeBtn:not([hidden]){
+ width:43px!important;min-width:43px!important;max-width:43px!important;height:43px!important;min-height:43px!important;
+ }
+ body:has(#widgetGrid:not([hidden]))>header #sortModeBtn:not([hidden]) svg{width:23px!important;height:23px!important}
+}

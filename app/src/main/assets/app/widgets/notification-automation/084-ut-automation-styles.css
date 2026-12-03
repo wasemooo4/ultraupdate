@@ -1,0 +1,107 @@
+
+.ut-automation-face{width:100%;height:calc(100% - 44px);min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:#70dfcf;cursor:pointer;font:700 15px system-ui,Tahoma,sans-serif}
+.ut-automation-face span{font-size:clamp(30px,5vw,54px);filter:drop-shadow(0 0 14px #35d0ba55)}
+.ut-automation-face small{font-size:11px;color:#a5b9ca}
+#utAutomationDialog{width:min(540px,calc(100vw - 20px));max-height:88dvh;overflow:auto;border:1px solid #34546b;border-radius:18px;background:#152638;color:#eef5ff;padding:17px;box-shadow:0 24px 70px #000b}
+#utAutomationDialog::backdrop{background:#000a}
+#utAutomationDialog .ut-auto-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#utAutomationDialog .ut-auto-header h3{margin:0;font-size:19px}
+#utAutomationDialog .ut-auto-field{display:flex;flex-direction:column;gap:5px;margin:8px 0}
+#utAutomationDialog label{font-size:12px;color:#b9cfdf;font-weight:650}
+#utAutomationDialog input:not([type=checkbox]),#utAutomationDialog select,#utAutomationDialog textarea{width:100%;box-sizing:border-box;border:1px solid #37536a;background:#0e1f31;color:#fff;border-radius:9px;padding:10px;min-height:41px;font:14px system-ui,Tahoma,sans-serif}
+#utAutomationDialog .ut-auto-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#utAutomationDialog .ut-auto-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#utAutomationDialog button{border:1px solid #396272;border-radius:9px;background:#21455a;color:#e1fcf7;padding:9px 12px;font-weight:700;cursor:pointer}
+#utAutomationDialog button.ut-auto-primary{background:#17695e;border-color:#35d0ba}
+#utAutomationDialog button.ut-auto-danger{background:#56303c;border-color:#8d4c60}
+#utAutomationDialog .ut-auto-rule{border:1px solid #385467;border-radius:11px;padding:10px;margin:7px 0;background:#102338;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#utAutomationDialog .ut-auto-rule small{display:block;color:#a5becf;margin-top:5px}
+#utAutomationDialog .ut-auto-checks{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#utAutomationDialog .ut-auto-checks label{display:flex;align-items:center;gap:6px}
+#utAutomationDialog #utAutoStatus{font-size:12px;color:#8de2cd;min-height:17px;white-space:pre-wrap}
+
+/* ULTRA TECH — automation form refinement (isolated to this dialog). */
+#utAutomationDialog{width:min(640px,calc(100vw - 24px));padding:0;max-height:min(90dvh,920px);overflow:auto;border:1px solid #31576b;border-radius:22px;background:linear-gradient(165deg,#172f42 0%,#101e30 75%);box-shadow:0 28px 90px #000b;color:#f0f9fc;scrollbar-width:thin}
+#utAutomationDialog .ut-auto-header{position:sticky;top:0;z-index:3;padding:18px 20px 16px;margin:0;background:linear-gradient(110deg,#193f4b,#122638);border-bottom:1px solid #2f5965}
+#utAutomationDialog .ut-auto-header h3{font-size:18px;letter-spacing:.1px}
+#utAutomationDialog .ut-auto-header .ut-auto-subtitle{display:block;margin-top:3px;font-size:11px;font-weight:500;color:#a7c4d0}
+#utAutomationDialog .ut-auto-header #utAutoClose{width:36px;height:36px;padding:0;border-radius:11px;background:#ffffff10}
+#utAutomationDialog .ut-auto-content{padding:18px 20px 22px}
+#utAutomationDialog .ut-auto-section{padding:15px 15px 13px;border:1px solid #294b61;background:#12283b;border-radius:16px;margin:0 0 14px}
+#utAutomationDialog .ut-auto-section-title{font-size:13px;font-weight:800;color:#c9f5ef;margin:0 0 5px}
+#utAutomationDialog .ut-auto-help{font-size:11px;color:#91afc1;line-height:1.65;margin:0 0 12px}
+#utAutomationDialog .ut-auto-field{margin:8px 0}
+#utAutomationDialog .ut-auto-field label{font-size:12px;margin-bottom:3px}
+#utAutomationDialog input:not([type=checkbox]):focus,#utAutomationDialog textarea:focus{outline:2px solid #2ad8bb;outline-offset:1px;border-color:#29bda9}
+#utAutomationDialog .ut-auto-kind,#utAutomationDialog .ut-auto-channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+#utAutomationDialog .ut-auto-kind-option,#utAutomationDialog .ut-auto-channel-option{position:relative;min-width:0;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 12px;border:1px solid #36556b;background:#0c2033;border-radius:13px;transition:border-color .15s,background .15s,box-shadow .15s}
+#utAutomationDialog .ut-auto-kind-option input,#utAutomationDialog .ut-auto-channel-option input{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;margin:0!important;cursor:pointer;z-index:1;appearance:none!important}
+#utAutomationDialog .ut-auto-kind-option:has(input:checked),#utAutomationDialog .ut-auto-channel-option:has(input:checked){border-color:#34d9bb;background:linear-gradient(125deg,#13524e,#123b4c);box-shadow:inset 0 0 0 1px #34d9bb55}
+#utAutomationDialog .ut-auto-kind-option:focus-within,#utAutomationDialog .ut-auto-channel-option:focus-within{outline:2px solid #5de6d0;outline-offset:2px}
+#utAutomationDialog .ut-auto-kind-icon,#utAutomationDialog .ut-auto-channel-icon{height:38px;width:38px;flex:0 0 38px;display:grid;place-items:center;background:#ffffff0b;border:1px solid #ffffff1b;border-radius:11px;font-size:20px}
+#utAutomationDialog .ut-auto-option-name{display:block;font-size:13px;color:#f0fbff;font-weight:800}
+#utAutomationDialog .ut-auto-option-note{display:block;font-size:10px;margin-top:4px;color:#aac5d3;font-weight:500;line-height:1.5}
+#utAutomationDialog .ut-auto-choice-check{margin-inline-start:auto;flex:0 0 18px;height:18px;border:1.5px solid #6c8998;border-radius:6px;display:grid;place-items:center;color:transparent;font-size:13px}
+#utAutomationDialog .ut-auto-channel-option:has(input:checked) .ut-auto-choice-check{background:#24cfae;border-color:#24cfae;color:#062d30}
+#utAutomationDialog .ut-auto-channels-state{padding-top:10px;font-size:11px;line-height:1.6;color:#bed9e3;min-height:27px}
+#utAutomationDialog .ut-auto-enabled-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;margin:0 0 15px;border:1px solid #315268;border-radius:12px;background:#11283a;cursor:pointer}
+#utAutomationDialog .ut-auto-enabled-row input[type=checkbox]{width:20px;height:20px;accent-color:#24cfae;flex:none}
+#utAutomationDialog .ut-auto-enabled-row strong{display:block;font-size:12px}
+#utAutomationDialog .ut-auto-enabled-row small{display:block;color:#9dbaca;font-size:10px;margin-top:3px}
+#utAutomationDialog .ut-auto-actions{margin:6px 0 12px}
+#utAutomationDialog .ut-auto-actions button{min-height:42px}
+#utAutomationDialog .ut-auto-actions .ut-auto-primary{background:linear-gradient(120deg,#13a98e,#167d78);border-color:#36ddc0;color:#fff;flex:2}
+#utAutomationDialog .ut-auto-actions #utAutoNew{flex:1}
+#utAutomationDialog .ut-auto-rule{flex-wrap:wrap;gap:10px}
+#utAutomationDialog .ut-auto-rule>div:first-child{flex:1;min-width:170px}
+#utAutomationDialog .ut-auto-rule>div:last-child{display:flex;gap:7px}
+#utAutomationDialog #utAutoStatus{padding:2px 0;font-size:12px}
+@media(max-width:480px){#utAutomationDialog .ut-auto-header{padding:14px}#utAutomationDialog .ut-auto-content{padding:12px}#utAutomationDialog .ut-auto-section{padding:12px}#utAutomationDialog .ut-auto-kind,#utAutomationDialog .ut-auto-channel-grid{gap:7px}#utAutomationDialog .ut-auto-kind-option,#utAutomationDialog .ut-auto-channel-option{padding:10px 8px;gap:7px}#utAutomationDialog .ut-auto-kind-icon,#utAutomationDialog .ut-auto-channel-icon{height:31px;width:31px;flex-basis:31px;font-size:17px}#utAutomationDialog .ut-auto-choice-check{height:15px;flex-basis:15px}#utAutomationDialog .ut-auto-option-name{font-size:12px}}
+
+/* ULTRA TECH automation v2: clear separate list and editor */
+#utAutomationDialog .ut-auto-head-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#utAutomationDialog .ut-auto-head-actions h4{margin:0}
+#utAutomationDialog #utAutoNew{background:linear-gradient(120deg,#118d85,#166e78);border:1px solid #39d7be;color:#fff;min-height:39px}
+#utAutomationDialog #utAutoForm[hidden]{display:none!important}
+#utAutomationDialog .ut-auto-form-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+#utAutomationDialog .ut-auto-form-head strong{font-size:14px;color:#d5f7f3}
+#utAutomationDialog #utAutoCancel{background:#193448;color:#bdd8e3}
+#utAutomationDialog .ut-auto-rule{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;padding:11px 12px}
+#utAutomationDialog .ut-auto-rule>div:first-child{min-width:0;flex:1;overflow:hidden}
+#utAutomationDialog .ut-auto-rule strong{display:block;overflow-wrap:anywhere;font-size:13px}
+#utAutomationDialog .ut-auto-rule>div:last-child{display:flex;gap:7px;flex:none}
+#utAutomationDialog .ut-auto-rule button{padding:7px 10px;min-height:34px;font-size:12px}
+#utAutomationDialog .ut-auto-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;margin:0 0 13px;border:1px solid #315268;border-radius:13px;background:#10293a}
+#utAutomationDialog .ut-auto-switch-row strong{display:block;color:#e9fcf8;font-size:12px}
+#utAutomationDialog .ut-auto-switch-row small{display:block;color:#98bac7;font-size:11px;margin-top:4px}
+#utAutomationDialog .ut-auto-switch{position:relative;width:52px;height:30px;min-width:52px;padding:0;border-radius:99px;background:#435266;border:1px solid #678096;transition:background .2s}
+#utAutomationDialog .ut-auto-switch:before{content:"";position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:white;transition:transform .2s}
+#utAutomationDialog .ut-auto-switch[aria-checked="true"]{background:#159983;border-color:#39e6c7}
+#utAutomationDialog .ut-auto-switch[aria-checked="true"]:before{transform:translateX(-22px)}
+#utAutomationDialog .ut-auto-switch:focus-visible{outline:2px solid #77edd9;outline-offset:3px}
+#utAutomationDialog #utAutoIncludeValue{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#utAutomationDialog .ut-auto-attachment-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+#utAutomationDialog .ut-auto-attachment-row{min-width:0;margin:0;padding:11px 12px;gap:8px}
+#utAutomationDialog .ut-auto-attachment-row>span{min-width:0;flex:1}
+#utAutomationDialog .ut-auto-attachment-row .ut-auto-switch{flex:none;width:56px;min-width:56px;height:32px;border-width:2px;cursor:pointer}
+#utAutomationDialog .ut-auto-attachment-row .ut-auto-switch:before{top:4px;right:4px}
+#utAutomationDialog .ut-auto-attachment-row .ut-auto-switch[aria-checked="true"]{background:#087e70;border-color:#45f0d0}
+#utAutomationDialog .ut-auto-attachment-row small{line-height:1.55}
+#utAutomationDialog .ut-auto-attachment-row input[hidden]{display:none!important}
+@media(max-width:540px){#utAutomationDialog .ut-auto-attachment-options{grid-template-columns:1fr}}
+
+#utAutomationDialog #utAutoStatus{padding:4px 0}
+#utAutomationDialog #utAutoTest{background:#173c55;border-color:#49bad3;color:#e3f8ff;flex:1;min-width:145px}
+#utAutomationDialog #utAutoTest:disabled{opacity:.6;cursor:wait}
+/* Ultra Tech custom manual notification-test confirmation. */
+#utAutomationDialog .ut-auto-test-overlay[hidden]{display:none!important}
+#utAutomationDialog .ut-auto-test-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#030d18c9;backdrop-filter:blur(5px)}
+#utAutomationDialog .ut-auto-test-panel{width:min(400px,100%);border:1px solid #348f91;border-radius:20px;background:linear-gradient(155deg,#153b4c,#0b2034 85%);box-shadow:0 24px 60px #000a;padding:22px;text-align:center;color:#eefeff;direction:rtl}
+#utAutomationDialog .ut-auto-test-icon{width:56px;height:56px;margin:0 auto 12px;display:grid;place-items:center;border-radius:16px;background:#26cba91a;border:1px solid #33e2be77;color:#5debd4;font-size:28px}
+#utAutomationDialog .ut-auto-test-panel h4{margin:0 0 10px;font-size:18px;color:#f0fffe}
+#utAutomationDialog .ut-auto-test-panel p{margin:0 0 18px;color:#a9cbd5;font-size:12px;line-height:1.85}
+#utAutomationDialog .ut-auto-test-options{display:flex;gap:10px;justify-content:center}
+#utAutomationDialog .ut-auto-test-options button{flex:1;min-height:43px;border-radius:12px;border:1px solid #45667c;background:#18374a;color:#e4f6fa;font-weight:700}
+#utAutomationDialog .ut-auto-test-options #utAutoTestConfirm{background:linear-gradient(125deg,#14ae9a,#147e83);color:white;border-color:#39e1c3}
+#utAutomationDialog .ut-auto-test-options button:focus-visible{outline:2px solid #81f9df;outline-offset:2px}
+@media(max-width:420px){#utAutomationDialog .ut-auto-rule{gap:6px;padding:9px}#utAutomationDialog .ut-auto-rule button{padding:7px 8px}}

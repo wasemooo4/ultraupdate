@@ -1,0 +1,47 @@
+
+/* Button hardware connection: dot centered INSIDE its own coloured surface. */
+#widgetGrid .widget-card.control-widget.ut-external-source:not(.gauge-widget):not(.value-widget-card):not(.flower-widget)::after,
+#widgetGrid .widget-card.control-widget.ut-external-source.ut-status-online:not(.gauge-widget):not(.value-widget-card):not(.flower-widget)::after,
+#widgetGrid .widget-card.control-widget.ut-external-source.ut-status-offline:not(.gauge-widget):not(.value-widget-card):not(.flower-widget)::after{display:none!important;content:none!important}
+#widgetGrid .control-widget .control-toggle{position:relative!important;color:#fff!important;isolation:isolate}
+#widgetGrid .control-widget.ut-external-source.ut-status-online .control-toggle::before,
+#widgetGrid .control-widget.ut-external-source.ut-status-offline .control-toggle::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#ef4444;box-shadow:0 0 6px #ef444480;pointer-events:none}
+#widgetGrid .control-widget.ut-external-source.ut-status-online .control-toggle::before{background:#35d0ba;box-shadow:0 0 6px #35d0ba80}
+/* Drag and size handles: only after explicit long press. */
+#widgetGrid.sort-mode .widget-card:not(.resize-active) .drag-handle{display:none!important}
+#widgetGrid.sort-mode .widget-card:not(.resize-active) .grid-resize-left,
+#widgetGrid.sort-mode .widget-card:not(.resize-active) .grid-resize-right,
+#widgetGrid.sort-mode .widget-card:not(.resize-active) .grid-resize-top,
+#widgetGrid.sort-mode .widget-card:not(.resize-active) .grid-resize-bottom{display:none!important;pointer-events:none!important}
+#widgetGrid.sort-mode .widget-card.resize-active .grid-resize-left,
+#widgetGrid.sort-mode .widget-card.resize-active .grid-resize-right,
+#widgetGrid.sort-mode .widget-card.resize-active .grid-resize-top,
+#widgetGrid.sort-mode .widget-card.resize-active .grid-resize-bottom{display:grid!important;pointer-events:auto!important}
+/* Grid cell dimensions are available in the model but never written over a widget. */
+#widgetGrid.sort-mode .widget-card::after{display:none!important;content:none!important}
+#widgetGrid.sort-mode .widget-card.resize-active .drag-handle{display:grid!important}
+#widgetGrid .widget-card.grid-dragging{opacity:.24!important}
+.ut-moving-widget-ghost{box-shadow:0 16px 48px #0009!important;filter:brightness(1.12);border:1px dashed #35d0ba!important;transition:none!important}
+.ut-transfer-notice{color:#ffacb0;border:1px solid #b64557;background:#52212c70;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.8;margin:8px 0}
+.ut-tab-rename-dialog{max-width:390px!important;width:calc(100vw - 32px)!important;border-color:#2d6d76!important;background:linear-gradient(145deg,#18283c,#101b2c)!important}
+.ut-tab-rename-dialog .ut-tab-rename-header{padding:22px 21px 12px;text-align:center}
+.ut-tab-rename-dialog .ut-tab-rename-icon{width:49px;height:49px;border-radius:15px;margin:0 auto 12px;display:grid;place-items:center;background:#144e50;color:#67efd5;font-size:24px;border:1px solid #30867e}
+.ut-tab-rename-dialog h3{font-size:17px;margin:0 0 7px;color:#edf8ff}
+.ut-tab-rename-dialog p{font-size:12px;color:#91a8bd;margin:0;line-height:1.7}
+.ut-tab-rename-dialog form{padding:15px 20px 20px}
+.ut-tab-rename-dialog input{width:100%;direction:auto;text-align:center;font-size:15px;padding:13px;border-radius:12px;border:1px solid #326074;background:#0c1829;color:#fff;outline:none}
+.ut-tab-rename-dialog input:focus{border-color:#35d0ba;box-shadow:0 0 0 3px #35d0ba20}
+.ut-tab-rename-dialog .form-actions{margin-top:17px}
+/* Preserve original ON/OFF configuration fields, with modern palette in each field. */
+#buttonFields .ut-color-group{margin-top:7px}
+#buttonFields input[type=color]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#buttonFields .ut-color-custom-picker{position:relative;z-index:2}
+body.ut-shared-design-readonly #widgetGrid .edit-widget-btn,
+body.ut-shared-design-readonly #widgetGrid .delete-widget-btn,
+body.ut-shared-design-readonly #widgetGrid .duplicate-widget-btn,
+body.ut-shared-design-readonly #projectTabs .tab-delete-btn,
+body.ut-shared-design-readonly #projectTabs .project-tab-add,
+body.ut-shared-design-readonly #projectTabs .project-tabs-widget-delete{display:none!important}
+/* Prevent project value cells from disappearing when two or more are present. */
+#projectGrid .ut-project-values{min-height:26px;grid-auto-rows:minmax(0,1fr);overflow:visible!important}
+#projectGrid .ut-project-value-item{height:100%;min-height:0;overflow:hidden}

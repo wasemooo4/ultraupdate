@@ -1,0 +1,24 @@
+
+/* Center the live value block in the project card without participating in layout flow. */
+#projectGrid.grid-layout .project-card .project-value-display{
+  position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+  margin:0!important;width:max-content;max-width:calc(100% - 20px)!important;z-index:3!important;
+}
+/* Keep the project symbol visible above the centered value. */
+#projectGrid.grid-layout .project-card:has(.project-value-display) .project-icon{
+  position:absolute!important;top:25px!important;left:50%!important;transform:translateX(-50%)!important;
+  margin:0!important;font-size:18px!important;line-height:1!important;z-index:2!important;
+}
+/* Sorting must not lock page scrolling: only actual drag/resize handles disable touch scrolling. */
+#projectGrid.grid-layout.sort-mode{
+  touch-action:pan-y pinch-zoom!important;overscroll-behavior-y:auto!important;
+}
+#projectGrid.grid-layout.sort-mode .project-card,
+#projectGrid.grid-layout.sort-mode .project-card *,
+#projectGrid.grid-layout.sort-mode .project-card .card-top{
+  touch-action:pan-y pinch-zoom!important;
+}
+#projectGrid.grid-layout.sort-mode .project-card .project-drag-handle,
+#projectGrid.grid-layout.sort-mode .project-card [data-project-resize]{
+  touch-action:none!important;
+}

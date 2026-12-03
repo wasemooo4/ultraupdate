@@ -1,0 +1,26 @@
+
+/* Project status is a separate reserved footer lane; never overlay numerical metrics. */
+#projectGrid .project-card{position:relative;min-width:0;overflow:hidden;box-sizing:border-box}
+#projectGrid .project-card>div:first-child{min-width:0;min-height:0;flex:1 1 auto;overflow:hidden}
+#projectGrid .project-card .ut-project-offline-at{position:static!important;display:block;flex:0 0 auto;box-sizing:border-box;margin:3px 0 2px;padding:0 3px;max-width:100%;width:100%;font-size:clamp(10px,1.5vw,12px)!important;line-height:1.35!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:right;pointer-events:none}
+#projectGrid .project-card .ut-project-offline-at[hidden]{display:none!important}
+#projectGrid .project-card .project-meta{flex:0 0 auto;min-width:0}
+#projectGrid .project-card .card-title,#projectGrid .project-card .project-meta{overflow-wrap:anywhere}
+/* Unified vector icon family in system widgets and the widget chooser. */
+.ut-unified-icon{width:30px;height:30px;display:block;flex-shrink:0;stroke:currentColor;fill:none}
+#widgetGrid .ut-system-widget .ut-unified-icon{width:clamp(27px,4.7vw,40px)!important;height:clamp(27px,4.7vw,40px)!important}
+.widget-type-icon .ut-unified-icon{width:24px;height:24px;margin:auto}
+#widgetGrid .ut-system-face{min-width:0;max-width:100%;box-sizing:border-box}
+#widgetGrid .ut-system-value{max-width:100%;overflow-wrap:anywhere;text-align:center}
+/* Header and tabs: seamless joined surfaces without negative margins or altered click handlers. */
+body:has(#projectTabs:not([hidden]))>header{margin-bottom:0!important;border-bottom:0!important}
+#projectTabs:not([hidden]){margin-top:0!important;margin-bottom:10px!important;border-top:1px solid #294359!important;background:linear-gradient(180deg,#112338,#123144)!important;box-shadow:none!important}
+/* GPIO editor follows the same card system as notifications. */
+#utInputRows .ut-input-row-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important;gap:8px!important}
+#utInputRows .ut-input-row-head strong{grid-column:1;min-width:0;text-align:right}
+#utInputRows .ut-input-row-head button{min-height:38px!important;border-radius:11px!important;white-space:nowrap}
+#utInputRows .ut-input-columns{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#utInputRows .ut-input-columns>*{min-width:0;max-width:100%;box-sizing:border-box}
+#utInputRows .ut-input-columns> :last-child:nth-child(odd){grid-column:1/-1}
+#utInputRows .ut-input-summary{overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:390px){#utInputRows .ut-input-row-head{gap:5px!important}#utInputRows .ut-input-row-head button{padding:6px!important;font-size:11px!important}}

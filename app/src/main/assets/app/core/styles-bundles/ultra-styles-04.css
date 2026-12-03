@@ -1,0 +1,18 @@
+
+.flower-control-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.flower-control-row .field{min-width:0;}
+.flower-control-row input[type=number]{width:100%;box-sizing:border-box;direction:ltr;text-align:center;font-variant-numeric:tabular-nums;}
+.flower-widget .flower-petal strong{font-size:var(--flower-value-font-size,14px)!important;line-height:1.05!important;}
+.flower-widget .flower-petal small{order:0!important;font-size:var(--flower-name-font-size,11px)!important;line-height:1.05!important;}
+.flower-widget .flower-petal strong{order:1!important;}
+@media(max-width:380px){.flower-control-row{grid-template-columns:1fr 1fr;gap:7px;}}
+
+
+/* v117: independent numeric control for the center button label. */
+.flower-widget .flower-core{font-size:var(--flower-core-font-size,12px)!important;line-height:1.12!important;white-space:normal;overflow-wrap:anywhere;text-align:center;}
+.flower-widget .card-top .card-title{display:none!important;}
+
+
+.flower-hardware-status-dot{position:absolute;top:5px;right:5px;z-index:20;width:10px;height:10px;min-width:10px;border-radius:50%;background:var(--flower-status-color,transparent)!important;box-shadow:0 0 0 2px rgba(8,18,31,.78),0 0 7px var(--flower-status-color,transparent);pointer-events:none;}
+.flower-hardware-status-dot[hidden]{display:none!important;}
+#flowerHardwareStatusEnabled{accent-color:#22c55e;}

@@ -1,0 +1,21 @@
+
+/* Visible logo only: transparent, keyboard-accessible sort hit target remains. */
+body:has(#widgetGrid:not([hidden]))>header .brand>.logo{
+ width:57px!important;height:57px!important;max-width:57px!important;flex-basis:57px!important;
+}
+body:has(#widgetGrid:not([hidden]))>header>.ultra-topbar .topbar-project-actions #sortModeBtn:not([hidden]){
+ width:57px!important;min-width:57px!important;max-width:57px!important;
+ height:57px!important;min-height:57px!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn:not([hidden]) svg{
+ visibility:hidden!important;opacity:0!important;
+}
+@media(max-width:430px){
+ body:has(#widgetGrid:not([hidden]))>header .brand>.logo{
+  width:49px!important;height:49px!important;max-width:49px!important;flex-basis:49px!important;
+ }
+ body:has(#widgetGrid:not([hidden]))>header>.ultra-topbar .topbar-project-actions #sortModeBtn:not([hidden]){
+  width:49px!important;min-width:49px!important;max-width:49px!important;height:49px!important;min-height:49px!important;
+ }
+}

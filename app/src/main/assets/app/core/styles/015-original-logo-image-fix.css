@@ -1,0 +1,12 @@
+
+body>header .logo{
+  flex:0 0 68px !important;
+  width:68px !important;
+  height:68px !important;
+  display:block !important;
+  object-fit:contain !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+@media(max-width:600px){body>header .logo{flex-basis:64px !important;width:64px !important;height:64px !important}}

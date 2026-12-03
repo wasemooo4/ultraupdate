@@ -1,0 +1,32 @@
+
+/* The grid size label overlaps the edit/delete controls. Remove only the label. */
+#widgetGrid.sort-mode .widget-card::after,
+#widgetGrid.grid-layout.sort-mode .widget-card::after{display:none!important;content:none!important}
+/* Make the actions visible and independently tappable in arrangement mode. */
+#widgetGrid.sort-mode .widget-card{position:relative!important}
+#widgetGrid.sort-mode .widget-card .card-top,
+#widgetGrid.sort-mode .widget-card .gauge-tools{position:static!important}
+#widgetGrid.sort-mode .widget-card .actions{
+ position:absolute!important;top:auto!important;bottom:5px!important;left:5px!important;right:5px!important;
+ display:contents!important;pointer-events:none!important;
+}
+#widgetGrid.sort-mode .widget-card .edit-widget-btn,
+#widgetGrid.sort-mode .widget-card .delete-widget-btn{
+ position:absolute!important;display:grid!important;place-items:center!important;
+ width:30px!important;height:30px!important;min-width:30px!important;
+ top:auto!important;bottom:5px!important;z-index:45!important;
+ border-radius:9px!important;font-size:19px!important;line-height:1!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+#widgetGrid.sort-mode .widget-card .edit-widget-btn{right:5px!important;left:auto!important}
+#widgetGrid.sort-mode .widget-card .delete-widget-btn{left:5px!important;right:auto!important}
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .edit-widget-btn,
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .delete-widget-btn{
+ top:5px!important;bottom:auto!important;
+}
+#widgetGrid:not(.sort-mode) .widget-card .edit-widget-btn,
+#widgetGrid:not(.sort-mode) .widget-card .delete-widget-btn{display:none!important}
+/* Text input hint is a real placeholder, not a transmitted value. */
+.text-input-field::placeholder{color:#8498b2!important;opacity:1!important}
+/* Make values adaptable to the available space, while keeping the geometry intact. */
+.widget-card .value-line,.widget-card .gauge-reading-row,.widget-card .thermal-reading-line{min-width:0!important;max-width:100%!important}

@@ -1,0 +1,40 @@
+
+/* Identical choice palette, title/note hierarchy, borders and selection gradients to utAutomationDialog. */
+#utRelayDialog .ut-r-options .ut-r-option,
+#utRelayDialog .ut-relay-inline-choices>label,
+#utRelayDialog .ut-relay-attach-flags>label,
+#utRelayDialog .ut-r-extra .ut-r-extra-comparison{
+  border:1px solid #36556b!important;
+  background:#0c2033!important;
+  color:#f0fbff!important;
+  border-radius:13px!important;
+  box-shadow:none;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+#utRelayDialog .ut-r-options .ut-r-option:has(input:checked),
+#utRelayDialog .ut-relay-inline-choices>label:has(input:checked),
+#utRelayDialog .ut-relay-attach-flags>label:has(input:checked),
+#utRelayDialog .ut-r-extra .ut-r-extra-comparison[aria-pressed="true"]{
+  border-color:#34d9bb!important;
+  background:linear-gradient(125deg,#13524e,#123b4c)!important;
+  color:#f0fbff!important;
+  box-shadow:inset 0 0 0 1px #34d9bb55!important;
+}
+#utRelayDialog .ut-r-options .ut-r-option,
+#utRelayDialog .ut-relay-inline-choices>label{min-height:66px;align-items:center!important;justify-content:center!important;padding:10px 7px!important}
+#utRelayDialog .ut-relay-choice-copy{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0;flex:1 1 auto;text-align:center!important;padding:0!important}
+#utRelayDialog .ut-relay-choice-name{display:block;width:100%;font-size:13px;font-weight:800;color:#f0fbff;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+#utRelayDialog .ut-relay-choice-note{display:block;width:100%;margin-top:1px;font-size:10px;font-weight:500;color:#aac5d3;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+#utRelayDialog .ut-r-options .ut-r-option:has(input:checked) .ut-relay-choice-note,
+#utRelayDialog .ut-relay-inline-choices>label:has(input:checked) .ut-relay-choice-note{color:#c7e8e5}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:first-child,
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:last-child{border-color:#36556b!important;background:#0c2033!important}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:first-child:has(input:checked),
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:last-child:has(input:checked){border-color:#34d9bb!important;background:linear-gradient(125deg,#13524e,#123b4c)!important;box-shadow:inset 0 0 0 1px #34d9bb55!important}
+#utRelayDialog .ut-relay-inline-choices label>span.ut-relay-choice-copy{display:flex!important;flex-direction:column!important;width:100%;padding:0!important}
+#utRelayDialog #utRelayCommandGroup .ut-relay-inline-choices>label>span.ut-relay-choice-copy{display:flex!important;flex-direction:column!important;padding:0!important}
+#utRelayDialog .ut-relay-attach-flags>label{min-height:48px}
+#utRelayDialog .ut-r-extra .ut-r-extra-comparison{min-height:43px;font-weight:700}
+#utRelayDialog .ut-r-help{font-size:11px;color:#91afc1;line-height:1.65}
+#utRelayDialog .ut-r-extra .ut-r-extra-remove{background:linear-gradient(145deg,#85313f,#5b202e)!important;border-color:#f16e7b!important;color:#fff0f1!important}
+@media(max-width:440px){#utRelayDialog .ut-relay-choice-name{font-size:12px}#utRelayDialog .ut-relay-choice-note{font-size:9px}#utRelayDialog .ut-r-options .ut-r-option,#utRelayDialog .ut-relay-inline-choices>label{padding:9px 5px!important}}

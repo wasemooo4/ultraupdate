@@ -1,0 +1,3 @@
+
+#widgetGrid .ut-advanced-widget-face{gap:0!important;min-height:0!important;align-items:center!important;justify-content:center!important;padding:4px!important}
+#widgetGrid .ut-advanced-widget-face .ut-face-symbol{font-size:clamp(25px,4vw,36px)!important;line-height:1!important;filter:drop-shadow(0 0 7px rgba(48,221,193,.22))}

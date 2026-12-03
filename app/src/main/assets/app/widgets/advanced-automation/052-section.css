@@ -1,0 +1,20 @@
+
+/* V19: Copy exactly the visible compiler errors without duplicating diagnostics. */
+#utAdvDialog .ut-test-result-wrap{min-width:0;position:relative}
+#utAdvDialog .ut-test-result-wrap:has(#utAdvDevResult[hidden]){display:none}
+#utAdvDialog .ut-copy-errors{display:inline-flex;align-items:center;justify-content:center;min-height:31px;margin:0 0 6px;padding:5px 12px;border:1px solid #5bbfb6;border-radius:8px;background:#174f55;color:#f4ffff;font-size:12px;font-weight:700;cursor:pointer}
+#utAdvDialog .ut-copy-errors[hidden]{display:none!important}
+#utAdvDialog .ut-copy-errors:focus-visible{outline:2px solid #a2ffea;outline-offset:2px}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area #utAdvDevResult{max-height:calc(38dvh - 58px)}
+@media(max-width:600px){#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area #utAdvDevResult{max-height:calc(45dvh - 58px)}}
+/* V17: Show compiler feedback only once; preserve inline lint and error-line marks. */
+#utAdvDialog .ut-code-diagnostics:empty{display:none}
+/* V16: Fullscreen diagnostic toggle; no changes to save or sync paths. */
+#utAdvDialog .ut-editor-controls #utAdvFullscreenTest[hidden]{display:none!important}
+#utAdvDialog.ut-editor-expanded .ut-editor-controls #utAdvFullscreenTest{border-color:#28b9ae;background:#15595a;color:#eafffa}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-editor-controls #utAdvFullscreenTest{background:#23515d;border-color:#69c8c1}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area{position:fixed;z-index:1006;inset:auto 0 0 0;display:block;background:#102e3c;border-top:1px solid #36b8b3;padding:8px 12px;max-height:38dvh;overflow:auto;box-sizing:border-box}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area #utAdvStatus{display:none}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area #utAdvDevResult{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:calc(38dvh - 20px);overflow:auto;margin:0;font-size:12px;line-height:1.6}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-code-shell{height:calc(62dvh - 43px);bottom:38dvh}
+@media(max-width:600px){#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area{max-height:45dvh}#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-code-shell{height:calc(55dvh - 43px);bottom:45dvh}}

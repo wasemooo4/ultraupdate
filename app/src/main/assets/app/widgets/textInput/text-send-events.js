@@ -1,0 +1,2 @@
+async function sendTextInputValue(w,value){try{const accepted=await utWriteWidget(w,w.virtualNumber,value);if(accepted&&w.dataSource!=='other')showToast('تم إرسال النص');else if(!accepted){const input=widgetGrid.querySelector(`[data-text-input="${CSS.escape(w.id)}"]`);if(input)input.value=String(w.value??'');}}catch(err){showToast('تعذر إرسال النص؛ تحقق من الاتصال');}}
+// Text Input Enter is handled by the same capture-phase keyboard-send handler.

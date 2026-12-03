@@ -1,0 +1,11 @@
+
+#utInputAutomationDialog .ut-input-row{background:linear-gradient(145deg,#102d40,#091c2e);border:1px solid #286c78;border-radius:16px;padding:12px;margin-bottom:11px;box-shadow:0 5px 18px #00111b55}
+#utInputAutomationDialog .ut-input-row-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#utInputAutomationDialog .ut-input-row-head strong{color:#8ff5df;margin-inline-end:auto}
+#utInputAutomationDialog .ut-input-row button,#utInputAddRow{background:linear-gradient(130deg,#14515a,#103b50);color:#e8fffb;border:1px solid #3eaba5;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}
+#utInputAutomationDialog .ut-input-row .ut-input-row-delete{background:#432633;color:#ffc5cd;border-color:#a8556c}
+#utInputAutomationDialog .ut-input-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:12px;padding:12px}
+#utInputAutomationDialog .ut-input-columns[hidden],#utInputAutomationDialog [data-input-mode-wrap][hidden],#utInputAutomationDialog [data-output-mode-wrap][hidden]{display:none!important}
+#utInputAutomationDialog select{width:100%;max-width:100%;min-height:43px;cursor:pointer}
+#utInputAutomationDialog select:focus-visible,#utInputAutomationDialog button:focus-visible{outline:2px solid #67f7df;outline-offset:2px}
+#utInputAutomationDialog .ut-input-toggle{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #2f9d91;border-radius:10px;background:#103e48;color:#b9ffec;cursor:pointer}#utInputAutomationDialog .ut-input-toggle input{accent-color:#27d3b3;width:17px;height:17px}#utInputAutomationDialog .ut-input-summary{font-size:12px;color:#a7cbd3;margin-top:8px;direction:ltr;text-align:right}

@@ -1,0 +1,14 @@
+
+/* Only on initial project opening: hide the whole project until the first layout is ready. */
+#ut-project-loading{position:fixed;inset:0;z-index:2147482100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:17px;background:radial-gradient(ellipse at top,#162744 0%,#0b1120 65%);color:#dce9fa;font-size:14px;font-weight:700;pointer-events:all}
+#ut-project-loading.ut-visible{display:flex}
+#ut-project-loading .ut-project-spin{width:44px;height:44px;border:3px solid #31516a;border-top-color:#35d0ba;border-radius:50%;animation:utProjectSpin .8s linear infinite}
+@keyframes utProjectSpin{to{transform:rotate(360deg)}}
+/* Flexible circular indicators grow with the card's available space, with a safe edge gap. */
+.widget-grid.grid-layout .widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-face>svg{width:100%!important;height:100%!important;min-width:0;min-height:0;padding:clamp(3px,1.2%,8px)!important;object-fit:contain}
+.widget-grid.grid-layout .widget-card.gauge-widget.water-ring-widget .water-ring-svg{padding:clamp(3px,1.2%,8px)!important}
+.widget-grid.grid-layout .widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-value-wrap{padding-inline:clamp(4px,2%,10px)}
+.widget-card .card-title:empty,.widget-card .gauge-title:empty,.widget-card .gauge-unit:empty,.widget-card .unit:empty{display:none!important}
+.widget-card .card-top:has(>.card-title:empty){min-height:0}
+.widget-card .gauge-reading:only-child{max-width:100%}
+@media(prefers-reduced-motion:reduce){#ut-project-loading .ut-project-spin{animation:none;border-color:#35d0ba}}

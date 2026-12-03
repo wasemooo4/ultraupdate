@@ -1,0 +1,6 @@
+
+/* أثناء ترتيب المشاريع أخفِ اسم القيمة ورقمها حتى تبقى أيقونة المشروع وأزراره في مواضعها. */
+#projectGrid.grid-layout.sort-mode .project-card .project-value-display{display:none!important;}
+/* إضافة مسافة واضحة بين منطقة المشاريع وتعليمات التخطيط. */
+#projectLayoutControls.visible{margin-top:18px!important;}
+#projectLayoutControls .project-layout-guide{margin-top:4px;}

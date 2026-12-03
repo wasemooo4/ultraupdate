@@ -1,0 +1,122 @@
+#utCustomDialog{width:min(1100px,96vw);max-width:96vw;height:min(94vh,960px);max-height:94vh;border:1px solid #285d64;border-radius:16px;background:#101b28;color:#e5f7f5;padding:0}#utCustomDialog::backdrop{background:#000b}.ut-custom-shell{display:flex;flex-direction:column;height:100%}.ut-custom-header,.ut-custom-footer{display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1px solid #31515c;flex-wrap:wrap}.ut-custom-footer{border-top:1px solid #31515c;border-bottom:0}.ut-custom-header input,.ut-custom-header select,.ut-custom-shell textarea,.ut-custom-shell input,.ut-custom-shell select{background:#162b38;color:#e9ffff;border:1px solid #3c6670;border-radius:8px;padding:8px}.ut-custom-shell button{border:1px solid #367e82;background:#194450;color:white;border-radius:8px;padding:8px 12px;cursor:pointer}.ut-custom-shell button.primary{background:#008f86}.ut-custom-tabs{display:flex;gap:6px;padding:8px;overflow-x:auto}.ut-custom-tabs button.active{background:#007c77}.ut-custom-pane{flex:1;min-height:0;padding:8px}.ut-custom-pane textarea{width:100%;height:100%;resize:none;font:13px/1.6 monospace;direction:ltr;tab-size:2}.ut-custom-pane[hidden]{display:none}.ut-custom-preview{width:100%;height:100%;background:#0b1521;border:1px solid #456;border-radius:10px}.ut-custom-card .ut-custom-host{min-height:0;flex:1;overflow:hidden}.ut-custom-host iframe{display:block;width:100%;height:100%;border:0}.ut-custom-binding-row{display:flex;gap:8px;margin:6px 0}.ut-custom-binding-row input{min-width:0;flex:1}.ut-custom-binding-row input[type=number]{max-width:100px}.ut-custom-library{display:flex;flex-wrap:wrap;gap:8px}.ut-custom-library button{max-width:100%}@media(max-width:600px){#utCustomDialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.ut-custom-header input{max-width:45vw}}
+
+/* Custom Code only: transparent outer widget shell, like Terminal.
+   The HTML/CSS inside its sandboxed iframe keeps its own chosen design. */
+article.card.widget-card.ut-custom-card {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+}
+article.card.widget-card.ut-custom-card::before,
+article.card.widget-card.ut-custom-card::after {
+  content: none !important;
+  display: none !important;
+}
+article.card.widget-card.ut-custom-card > .card-top,
+article.card.widget-card.ut-custom-card > .ut-custom-host {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+article.card.widget-card.ut-custom-card .ut-custom-host iframe {
+  background: transparent;
+}
+
+/* In arrange mode the sandboxed iframe must not capture the hold gesture.
+   Pointer events reach the existing grid long-press/resize logic. */
+#widgetGrid.sort-mode .ut-custom-card .ut-custom-host,
+#widgetGrid.sort-mode .ut-custom-card .ut-custom-host iframe {
+  pointer-events: none !important;
+}
+#widgetGrid.sort-mode .ut-custom-card,
+#widgetGrid.sort-mode .ut-custom-card * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+#widgetGrid.sort-mode .ut-custom-card {
+  touch-action: pan-y;
+}
+
+.ut-visual-pane{display:flex;flex-direction:column;gap:8px}
+.ut-visual-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ut-visual-work{display:flex;flex:1;min-height:0;gap:10px}
+.ut-visual-work iframe{flex:1;min-width:0;background:transparent}
+.ut-visual-properties{width:210px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.ut-visual-properties label{display:flex;flex-direction:column;font-size:12px;gap:4px}
+.ut-visual-properties input{width:100%}
+.ut-visual-properties p{font-size:11px;opacity:.7}
+@media(max-width:650px){.ut-visual-work{flex-direction:column}.ut-visual-work iframe{min-height:210px}.ut-visual-properties{width:100%;max-height:230px}}
+
+/* Respect the active tab: a hidden visual editor must not cover the preview. */
+.ut-custom-pane[hidden], .ut-visual-pane[hidden]{display:none!important}
+
+.ut-visual-work iframe{touch-action:none}
+
+/* 1:1 visual editing canvas: match the real widget iframe's measured content area. */
+.ut-visual-stage-scroll{flex:1;min-width:0;min-height:0;overflow:auto;display:flex;align-items:flex-start;justify-content:flex-start;padding:12px;background:#0a1521;border:1px solid #35505c;border-radius:10px}
+.ut-visual-stage{position:relative;flex:none;box-sizing:border-box;background:transparent;outline:1px dashed #17b8aa}
+.ut-visual-stage iframe.ut-custom-preview{display:block;width:100%;height:100%;box-sizing:border-box;border:0;border-radius:0;background:transparent}
+.ut-visual-stage::after{content:attr(data-size);position:absolute;bottom:-19px;left:0;color:#93b2b9;font:10px Arial;pointer-events:none}
+@media(max-width:650px){.ut-visual-stage-scroll{min-height:220px;max-height:48vh}.ut-visual-work{min-height:0}}
+
+/* Responsive full-size visual editing surface; replaces fixed-size miniature. */
+#utCustomDialog .ut-visual-work{display:flex;flex:1;min-height:0;min-width:0;gap:10px}
+#utCustomDialog .ut-visual-stage-scroll{display:flex;flex:1 1 auto;min-width:0;min-height:220px;overflow:hidden;padding:0;align-items:stretch;justify-content:stretch}
+#utCustomDialog .ut-visual-stage{display:block;flex:1 1 auto;min-width:0;min-height:0;width:100%!important;height:100%!important;outline:1px dashed #17b8aa}
+#utCustomDialog .ut-visual-stage iframe.ut-custom-preview{display:block;width:100%!important;height:100%!important;min-height:0;min-width:0;flex:none;object-fit:fill;border:0}
+#utCustomDialog .ut-visual-stage::after{display:none}
+@media(max-width:650px){#utCustomDialog .ut-visual-work{flex-direction:column}#utCustomDialog .ut-visual-stage-scroll{flex:1 1 auto;min-height:260px;max-height:none}#utCustomDialog .ut-visual-properties{flex:0 0 auto;width:100%;max-height:170px}}
+
+/* Visual editor v2: stage uses full available canvas and is never thumbnail-sized */
+.ut-visual-pane[hidden], .ut-custom-pane[hidden]{display:none!important}
+.ut-visual-pane:not([hidden]){display:flex!important;flex-direction:column;min-height:0}
+.ut-visual-work{display:flex;flex:1;min-height:260px;gap:12px}
+.ut-visual-stage-scroll{flex:1;min-width:0;min-height:260px;overflow:hidden}
+.ut-visual-stage{position:relative;width:100%!important;height:100%!important;min-height:260px}
+.ut-visual-stage iframe{display:block;width:100%!important;height:100%!important;min-height:260px;border:0;background:transparent;touch-action:none}
+.ut-visual-properties{flex:0 0 205px;overflow:auto}
+@media(max-width:650px){
+ .ut-visual-work{flex-direction:column}
+ .ut-visual-stage-scroll{flex:1 0 260px;min-height:260px}
+ .ut-visual-properties{flex:0 0 auto;width:100%;max-height:220px}
+}
+
+/* V3 parent-owned drag layer */
+#utcVisualStage{position:relative!important}
+#utcVisualDragHandle{pointer-events:auto;touch-action:none}
+#utcVisualFrame{position:relative;z-index:1}
+
+/* V5: true widget-size canvas, zoomed to fit; avoid responsive reflow differences. */
+#utCustomDialog .ut-visual-stage-scroll{overflow:auto!important;align-items:flex-start!important;justify-content:flex-start!important;min-height:180px}
+#utCustomDialog #utcVisualStage{display:block!important;flex:none!important;min-height:0!important;max-width:none!important;max-height:none!important}
+#utCustomDialog #utcVisualFrame{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important}
+
+/* V6: overlay shares the zoomed stage coordinate system. */
+#utCustomDialog #utcVisualDragHandle{z-index:30!important;pointer-events:auto!important;touch-action:none!important;cursor:move!important}
+
+#utCustomDialog .ut-visual-properties select{width:100%;min-height:36px}
+#utCustomDialog .ut-visual-properties{padding-bottom:20px}
+
+#utcAddTextBeside{background:#007e78;border-color:#2acbbb;font-weight:600}
+
+/* Independent Free Designer — scoped to new tab, legacy editor unchanged */
+#utCustomDialog .ut-designer-pane:not([hidden]){display:flex;flex-direction:column;min-height:0;gap:8px}
+.ut-designer-toolbar{display:flex;gap:6px;flex-wrap:wrap}
+.ut-designer-main{display:flex;gap:10px;flex:1;min-height:0}
+.ut-designer-scroll{flex:1;min-width:0;min-height:240px;overflow:auto;background:#081523;border:1px solid #325764;border-radius:10px;padding:10px}
+.ut-designer-canvas{position:relative;background:#102536;outline:1px dashed #19c7b4;flex:none;overflow:hidden}
+.utd-item{position:absolute;display:flex;justify-content:center;align-items:center;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;touch-action:none;cursor:move;user-select:none;box-sizing:border-box}
+.utd-item.is-selected{outline:2px solid #2de9d1;outline-offset:-2px}
+.utd-item img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ut-designer-props{width:210px;flex:none;display:flex;flex-direction:column;gap:7px;overflow:auto}
+.ut-designer-props label{font-size:12px;display:flex;flex-direction:column;gap:3px}
+.ut-designer-props input,.ut-designer-props select{width:100%;min-width:0}
+@media(max-width:650px){.ut-designer-main{flex-direction:column}.ut-designer-props{width:100%;max-height:180px}.ut-designer-scroll{min-height:260px}}
+
+/* V10: integrated visual design tab */
+#utCustomDialog .ut-designer-pane[data-pane="visual"]:not([hidden]){display:flex;flex-direction:column;min-height:0}
+#utCustomDialog .ut-visual-pane[data-pane="visual-legacy"][hidden]{display:none!important}

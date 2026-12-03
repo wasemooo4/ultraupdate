@@ -1,0 +1,6 @@
+
+/* Project arrangement guide must never remain visible outside arrangement mode. */
+#projectLayoutControls{display:none!important}
+body:has(#projectGrid:not([hidden])) #projectGrid.sort-mode ~ #projectLayoutControls{display:none!important}
+#projectLayoutControls.visible{display:grid!important}
+body:has(#widgetGrid:not([hidden])) #projectLayoutControls{display:none!important}

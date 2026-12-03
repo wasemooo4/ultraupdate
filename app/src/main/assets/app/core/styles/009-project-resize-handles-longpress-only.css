@@ -1,0 +1,10 @@
+
+/* Project resize rails stay hidden until the user long-presses a project card. */
+#projectGrid.grid-layout.sort-mode .project-resize-left,
+#projectGrid.grid-layout.sort-mode .project-resize-right,
+#projectGrid.grid-layout.sort-mode .project-resize-top,
+#projectGrid.grid-layout.sort-mode .project-resize-bottom{display:none!important;pointer-events:none!important;}
+#projectGrid.grid-layout.sort-mode .project-card.resize-active .project-resize-left,
+#projectGrid.grid-layout.sort-mode .project-card.resize-active .project-resize-right,
+#projectGrid.grid-layout.sort-mode .project-card.resize-active .project-resize-top,
+#projectGrid.grid-layout.sort-mode .project-card.resize-active .project-resize-bottom{display:block!important;pointer-events:auto!important;}

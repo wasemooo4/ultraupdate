@@ -1,0 +1,20 @@
+
+/* Changes scoped ONLY to the Menu widget. */
+#widgetGrid .ut-menu-widget::before,
+.widget-grid .ut-menu-widget::before { content:none!important;display:none!important; }
+#widgetGrid .ut-menu-widget .card-top > .card-title,
+.widget-grid .ut-menu-widget .card-top > .card-title {
+  display:block!important;visibility:visible!important;opacity:1!important;
+  color:#d5f8f3!important;font-weight:750!important;font-size:clamp(11px,calc(13px*var(--grid-scale,1)),16px)!important;
+  line-height:1.35!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#widgetGrid .ut-menu-widget .card-top {min-height:17px;flex-shrink:0;}
+/* Portal popup is positioned against its own trigger, never a bottom sheet. */
+.ut-menu-overlay.ut-menu-popover{position:fixed!important;inset:0!important;display:block!important;background:rgba(2,12,19,.38)!important;animation:none!important;z-index:2147482000!important;}
+.ut-menu-overlay.ut-menu-popover>.ut-menu-panel{
+  position:fixed!important;box-sizing:border-box!important;margin:0!important;
+  max-width:none!important;min-width:0!important;max-height:none!important;
+  border-radius:14px!important;animation:none!important;box-shadow:0 12px 40px rgba(0,0,0,.7)!important;
+}
+.ut-menu-overlay.ut-menu-popover .ut-menu-panel-head{padding:9px 12px 8px;}
+.ut-menu-overlay.ut-menu-popover .ut-menu-panel-list{min-height:0;padding:8px;overflow-y:auto;}

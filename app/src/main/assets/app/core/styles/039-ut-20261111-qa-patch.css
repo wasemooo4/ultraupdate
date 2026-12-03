@@ -1,0 +1,5 @@
+
+#projectGrid .ut-project-offline-at{direction:rtl;text-align:right;align-self:stretch;color:#ff8694;font:600 clamp(10px,1.5vw,13px)/1.45 system-ui,Tahoma,sans-serif;padding:2px 3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#projectGrid .ut-project-offline-at[hidden]{display:none!important}
+.ut-pin-option .ut-pin-used{max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:normal;font-size:11px}
+.ut-pin-option{justify-content:space-between!important}

@@ -1,0 +1,20 @@
+
+body>header .brand>.logo{
+  display:block !important;
+  flex:0 0 46px !important;
+  width:46px !important;
+  height:46px !important;
+  max-width:46px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+body>header .brand-copy{min-width:0}
+@media(max-width:390px){
+  body>header .brand>.logo{flex-basis:40px !important;width:40px !important;height:40px !important;max-width:40px !important}
+}

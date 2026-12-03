@@ -1,0 +1,118 @@
+/* ULTRA TECH V12: project editor scroll area and fixed in-dialog save footer. */
+#projectEditor[open] {
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(96vw, 1080px) !important;
+  max-width: min(96vw, 1080px) !important;
+  height: min(760px, 90dvh) !important;
+  max-height: 90dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  /* Do not change the native dialog's positioning or transform. */
+}
+#projectEditor > .modal-head { flex: 0 0 auto !important; }
+#projectEditor #projectForm {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+#projectEditor #utProjectFormScroll {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  padding: 10px 12px 16px !important;
+  box-sizing: border-box !important;
+}
+#projectEditor #projectForm > .form-actions {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  order: 2 !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 5px max(10px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)) !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: var(--panel, var(--card-bg, #15232c)) !important;
+  border-top: 1px solid rgba(128,128,128,.22) !important;
+}
+#projectEditor #cancelProject { display: none !important; }
+#projectEditor #projectForm > .form-actions button[type="submit"] {
+  width: 100% !important;
+  min-height: 38px !important;
+  padding-block: 7px !important;
+}
+@media(max-width:600px) {
+  #projectEditor[open] { width: 98vw !important; max-width: 98vw !important; height: 90dvh !important; }
+  #projectEditor #utProjectFormScroll { padding-inline: 9px !important; }
+}
+
+/* V15: remove the empty area below the actual save button.
+   The editor's earlier mobile rule adds 12px padding !important to the dialog. */
+#projectEditor[open] { padding-bottom: 0 !important; }
+#projectEditor[open] #projectForm > .form-actions {
+  padding-top: 3px !important;
+  padding-bottom: max(2px, env(safe-area-inset-bottom)) !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+  gap: 0 !important;
+}
+#projectEditor[open] #projectForm > .form-actions > button[type="submit"] {
+  margin: 0 !important;
+}
+
+/* V16: use the available viewport height and eliminate dialog/footer dead space.
+   Preserve native dialog centering and the V13 original submit-button relocation. */
+#projectEditor[open] {
+  height: calc(100dvh - 12px) !important;
+  max-height: calc(100dvh - 12px) !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin-block: auto !important;
+}
+#projectEditor[open] > .modal-head { margin: 0 !important; flex-shrink: 0 !important; }
+#projectEditor[open] #projectForm {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+#projectEditor[open] #projectForm > .form-actions {
+  margin: 0 !important;
+  padding: 3px 8px max(2px, env(safe-area-inset-bottom)) !important;
+  min-height: 0 !important;
+  flex-shrink: 0 !important;
+  align-self: stretch !important;
+}
+#projectEditor[open] #projectForm > .form-actions > button[type="submit"] {
+  margin: 0 !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 5px 8px !important;
+}
+@supports not (height: 100dvh) {
+  #projectEditor[open] { height: calc(100vh - 12px) !important; max-height: calc(100vh - 12px) !important; }
+}
+
+/* V17: center field contents throughout the project editor, without altering
+   labels, checkbox alignment, layout, or the original submit action. */
+#projectEditor[open] #projectForm input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+#projectEditor[open] #projectForm select,
+#projectEditor[open] #projectForm textarea,
+#projectEditor[open] #projectForm .field > button,
+#projectEditor[open] #projectForm button[data-pin-picker] {
+  text-align: center !important;
+  text-align-last: center;
+}
+#projectEditor[open] #projectForm input[dir="auto"],
+#projectEditor[open] #projectForm textarea[dir="auto"] {
+  unicode-bidi: plaintext;
+}

@@ -1,0 +1,23 @@
+/* ULTRA TECH: project editor only. Loaded last to override widget/049 and bundled CSS. */
+#projectEditor #projectForm {display:flex!important;flex-direction:column!important;min-width:0!important;}
+#projectEditor #projectForm > .ut-project-global-size {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:12px 0!important;width:100%!important;visibility:visible!important;}
+#projectEditor #projectForm > .ut-project-global-size > .field {display:flex!important;flex-direction:column!important;min-width:0!important;visibility:visible!important;}
+#projectEditor #projectForm > .ut-project-global-size input {width:100%!important;min-width:0!important;box-sizing:border-box!important;}
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields {display:grid!important;flex-direction:unset!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,1.2fr) minmax(0,.75fr)!important;gap:8px!important;overflow:visible!important;align-items:stretch!important;min-width:0!important;width:100%!important;max-width:100%!important;}
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .ut-metric-name {grid-column:1!important;grid-row:1!important;}
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .ut-metric-source {grid-column:2!important;grid-row:1!important;}
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .ut-metric-pin {grid-column:3!important;grid-row:1!important;}
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .ut-metric-suffix {grid-column:4!important;grid-row:1!important;}
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .ut-metric-precision {grid-column:5!important;grid-row:1!important;}
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .ut-metric-other-fields {grid-column:1/-1!important;grid-row:2!important;}
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .field {display:flex!important;flex-direction:column!important;justify-content:flex-end!important;gap:5px!important;min-width:0!important;max-width:100%!important;width:auto!important;}
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .field > label {display:flex!important;align-items:flex-end!important;min-height:2.8em!important;margin:0!important;padding:0 1px!important;font-size:11px!important;line-height:1.25!important;font-weight:600!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .field > input:not([type=hidden]),
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .field > select,
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .field > button {width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;height:38px!important;min-height:38px!important;}
+#projectEditor #projectExtraMetrics .ut-metric-suffix > label {font-size:0!important;}
+#projectEditor #projectExtraMetrics .ut-metric-suffix > label::after {content:'نص القيمة';font-size:11px!important;}
+#projectEditor #projectForm > .form-actions {position:static!important;inset:auto!important;order:9999!important;display:flex!important;visibility:visible!important;opacity:1!important;margin-top:20px!important;padding:12px 0 4px!important;}
+#projectEditor #projectForm > .form-actions #cancelProject {display:none!important;}
+#projectEditor #projectForm > .form-actions button[type=submit] {width:100%!important;min-height:44px!important;display:flex!important;justify-content:center!important;}
+@media(max-width:600px){#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields {gap:4px!important;}#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields > .field > label {font-size:9px!important;}#projectEditor #projectExtraMetrics .ut-metric-suffix > label::after {font-size:9px!important;}}

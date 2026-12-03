@@ -1,0 +1,26 @@
+
+/* Six-plans / 1: concise metric configuration, responsive centered values. */
+.ut-project-metric-fields{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(0,.9fr);gap:7px;align-items:end}
+.ut-project-metric-fields .field{min-width:0;margin:0}
+.ut-project-metric-fields label{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ut-project-metric-fields input,.ut-project-metric-fields select{min-width:0;padding:9px 5px;text-align:center}
+.ut-project-values{display:grid!important;grid-template-columns:repeat(var(--ut-project-value-cols,1),minmax(0,1fr));width:100%;min-height:0;flex:1 1 auto;align-items:center;justify-items:center;align-content:center;justify-content:center;margin:auto;gap:4px}
+.ut-project-values[data-count="1"]{--ut-project-value-cols:1}
+.ut-project-values[data-count="2"]{--ut-project-value-cols:2}
+.ut-project-values[data-count="3"]{--ut-project-value-cols:3!important}
+.ut-project-values[data-count="4"]{--ut-project-value-cols:2!important}
+.ut-project-values .ut-project-value-item{width:100%;min-width:0;min-height:0;overflow:hidden;justify-self:center}
+@container (max-width: 170px){.ut-project-values[data-count="3"]{--ut-project-value-cols:2!important}.ut-project-values[data-count="4"]{--ut-project-value-cols:2!important}.ut-project-metric-fields{gap:4px}}
+@container (max-width: 115px){.ut-project-values[data-count="2"],.ut-project-values[data-count="3"],.ut-project-values[data-count="4"]{--ut-project-value-cols:1!important}}
+@media(max-width:360px){.ut-project-metric-fields{gap:4px}.ut-project-metric-fields label{font-size:9px}}
+/* Only the modern swatch controls are visible; native color fields remain for saved data and JS. */
+#gaugeFields .field:has(> #gaugeColor),#gaugeMultiColors{display:none!important}
+.ut-color-custom-picker{padding:12px;border:1px solid #356177;border-radius:14px;background:#0c1d30;margin:8px 0;display:grid;gap:10px}
+.ut-color-sv{height:145px;border-radius:11px;border:1px solid #6b8b9f;touch-action:none;position:relative;cursor:crosshair;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),hsl(var(--picker-hue,175),100%,50%)}
+.ut-color-sv-dot{position:absolute;left:var(--sx,80%);top:var(--sy,20%);width:15px;height:15px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #0008;transform:translate(-50%,-50%);pointer-events:none}
+.ut-color-picker-hue{width:100%;height:21px;accent-color:#35d0ba;cursor:pointer}
+.ut-color-picker-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ut-color-preview{width:32px;height:32px;border-radius:9px;border:1px solid #fff5;background:var(--preview,#35d0ba)}
+.ut-color-my-swatches{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.ut-color-my-swatches button{width:29px;height:29px;border-radius:9px;border:1px solid #fff6;cursor:pointer;background:var(--swatch)}
+.ut-color-custom-trigger{background:linear-gradient(115deg,#153848,#285570);border-color:#39847c}

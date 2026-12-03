@@ -1,0 +1,22 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const app=path.resolve(__dirname,'..');
+const paths=['widgets/flower/flower-live-update.js','widgets/inputs/input-live-update.js','widgets/terminal/terminal-live-update.js','widgets/gauge/gauge-live-update.js','widgets/button/button-live-update.js'];
+const files=paths.map(p=>fs.readFileSync(path.join(app,p),'utf8'));
+const src=fs.readFileSync(path.join(app,'core/runtime-sources/widget-data-runtime.js'),'utf8');
+const fn=src.slice(src.indexOf('function updateCard(w){'),src.indexOf('function extractRemoteControlValue(data){'));
+const elements=new Map(),calls={terminal:0,dropdown:0,fit:0};
+function el(key){if(!elements.has(key))elements.set(key,{textContent:'',value:'',style:{values:{},setProperty(k,v){this.values[k]=v}},classList:{set:new Set(),toggle(k,v){if(v)this.set.add(k);else this.set.delete(k)}},attrs:{},setAttribute(k,v){this.attrs[k]=v},querySelector(q){return el(key+' '+q)},querySelectorAll(q){return q==='[data-flower-petal]'?[Object.assign(el(key+' petal'),{dataset:{flowerIndex:'0'}})]:[]}});return elements.get(key)}
+const ctx={document:{activeElement:null,getElementById:el,querySelector:el},CSS:{escape:s=>s},activePushId:null,gaugeColorFor:()=> '#abc',widgetStatusColor:()=> '#def',utSyncMenuTrigger:()=>calls.dropdown++,refreshTerminalScreen:()=>calls.terminal++,utScheduleWidgetValueFit:()=>calls.fit++,console};
+vm.createContext(ctx);vm.runInContext(files.join('\n')+fn,ctx);
+const update=w=>ctx.updateCard(Object.assign({id:'x',updated:'now',connected:true,virtualNumber:1},w));
+update({type:'dropdown',value:2});assert.equal(calls.dropdown,1);
+update({type:'terminal',value:'message'});assert.equal(calls.terminal,1);
+update({type:'numericInput',value:14.5,precision:1});assert.equal(el('[data-numeric-value="x"]').value,'14.5');
+update({type:'textInput',value:'مرحبا 30A',maxLength:120});assert.equal(el('[data-text-input="x"]').value,'مرحبا 30A');
+update({type:'flower',metrics:[{label:'الأمبير',value:30,unit:'A'}]});assert.equal(el('[data-widget-id="x"] petal strong').textContent,'30 A');
+update({type:'button',buttonState:true,onLabel:'ON',onColor:'#00ff00'});assert.equal(el('[data-control-id="x"]').attrs['aria-pressed'],'true');
+update({type:'gauge',value:50,minValue:0,maxValue:100,precision:1});assert.equal(el('[data-widget-id="x"] .gauge-progress').attrs['stroke-dasharray'],'37.50 100');
+update({type:'temperatureDial',value:21,minValue:0,maxValue:100});assert.equal(el('thermal-state-x').textContent,'باردة');
+update({type:'waterRing',value:50,minValue:0,maxValue:100});assert.equal(el('water-fill-x').attrs.y,'50.00');
+assert.equal(el('[data-widget-id="x"]').style.values['--c'],'#def');
+console.log('PASS live widget paths: dropdown, terminal, numeric/text input, flower, button, gauge, dial, water ring, shared status');

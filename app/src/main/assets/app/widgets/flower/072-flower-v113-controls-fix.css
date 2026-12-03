@@ -1,0 +1,5 @@
+
+/* v113: dimensions and radial offset are driven by saved per-widget controls. */
+.flower-widget .flower-orbit{overflow:visible;contain:layout;}
+.flower-widget .flower-petal,.flower-widget.is-open .flower-petal{width:var(--flower-petal-size,24%);height:var(--flower-petal-size,24%);transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--flower-offset,-34px)) rotate(calc(-1 * var(--angle))) scale(1);}
+.flower-widget:not(.is-open) .flower-petal{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--flower-offset,-34px)) rotate(calc(-1 * var(--angle))) scale(.18);}

@@ -1,0 +1,20 @@
+
+/* Plan 2: fixed user-selected values per row; number of rows grows/shrinks automatically.
+   Center each row (including incomplete last row) and center the entire metric group
+   vertically in the usable card area, without changing the title or action footer. */
+#projectGrid .project-card:has(.ut-project-values)>div:first-child{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
+#projectGrid .project-card .ut-project-values{
+  display:flex!important;flex-flow:row wrap!important;
+  justify-content:center!important;align-content:center!important;align-items:center!important;
+  flex:0 1 auto!important;min-height:0!important;min-width:0!important;
+  width:100%;max-width:100%;height:auto!important;
+  margin:auto 0!important;gap:3px 5px;
+  overflow:hidden!important;
+}
+#projectGrid .project-card .ut-project-values .ut-project-value-item{
+  flex:0 0 calc((100% - (var(--ut-metrics-cols, 2) - 1) * 5px) / var(--ut-metrics-cols, 2));
+  width:calc((100% - (var(--ut-metrics-cols, 2) - 1) * 5px) / var(--ut-metrics-cols, 2));
+  max-width:100%;height:auto!important;min-width:0;min-height:0;
+}
+#projectGrid .project-card .ut-project-values .project-value-name,
+#projectGrid .project-card .ut-project-values .project-value-number{max-width:100%}

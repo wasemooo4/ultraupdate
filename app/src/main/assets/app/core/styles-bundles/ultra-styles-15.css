@@ -1,0 +1,170 @@
+
+/* ULTRA TECH: consistent, icon-free relay automation choice buttons. */
+#utRelayDialog{--ut-relay-accent:#35d0ba;--ut-relay-edge:#3c6476;--ut-relay-neutral:#132a3c}
+#utRelayDialog .ut-auto-header{border-bottom:2px solid #35d0ba66;background:linear-gradient(115deg,#164b4e,#142b41 76%)}
+#utRelayDialog .ut-auto-header h3{letter-spacing:.15px}
+#utRelayDialog .ut-relay-body>section,#utRelayDialog .ut-relay-fold{box-shadow:inset 0 1px #ffffff0a,0 5px 18px #0002}
+#utRelayDialog button{display:inline-flex;align-items:center;justify-content:center;text-align:center!important;line-height:1.4;white-space:normal;overflow-wrap:anywhere;gap:0}
+#utRelayDialog #utRelayClose{width:auto!important;min-width:56px!important;padding:7px 10px!important;font-size:12px}
+#utRelayDialog .ut-r-option,
+#utRelayDialog .ut-relay-inline-choices label,
+#utRelayDialog .ut-relay-attach-flags label{position:relative;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;box-sizing:border-box;min-width:0;min-height:48px;width:100%;padding:10px 7px!important;border:1px solid var(--ut-relay-edge);border-radius:12px;background:linear-gradient(150deg,#19374a,#102738);color:#d8eaf2!important;font-weight:750;line-height:1.45;white-space:normal;overflow-wrap:anywhere;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s}
+#utRelayDialog .ut-r-option:has(input:checked),
+#utRelayDialog .ut-relay-inline-choices label:has(input:checked),
+#utRelayDialog .ut-relay-attach-flags label:has(input:checked){border-color:#35d0ba!important;color:#e8fffa!important;background:linear-gradient(120deg,#126257,#16434b)!important;box-shadow:inset 0 0 0 1px #35d0ba66,0 3px 14px #35d0ba16}
+/* Selection state is conveyed by color and border rather than symbols. Preserve real inputs. */
+#utRelayDialog .ut-r-option:has(input[type=radio])>input,
+#utRelayDialog .ut-r-option:has(input[type=checkbox])>input,
+#utRelayDialog .ut-relay-inline-choices label>input,
+#utRelayDialog .ut-relay-attach-flags label>input{position:absolute!important;width:1px!important;height:1px!important;min-width:1px!important;min-height:1px!important;opacity:0!important;pointer-events:none!important;padding:0!important;margin:0!important;inset:auto!important}
+#utRelayDialog .ut-r-option:has(input:focus-visible),
+#utRelayDialog .ut-relay-inline-choices label:has(input:focus-visible),
+#utRelayDialog .ut-relay-attach-flags label:has(input:focus-visible){outline:2px solid #80ffe5;outline-offset:3px}
+#utRelayDialog .ut-r-option:has(input:checked)::after{content:none!important;display:none!important}
+#utRelayDialog .ut-relay-inline-choices label>span,
+#utRelayDialog .ut-relay-attach-flags label>span{display:block!important;flex:1 1 auto!important;width:100%!important;text-align:center!important;padding:0!important;line-height:1.45;overflow-wrap:anywhere}
+#utRelayDialog .ut-relay-direction-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option{min-height:58px;font-size:13px!important}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:first-child{border-color:#3d908a;background:linear-gradient(140deg,#153c43,#10303d)}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:last-child{border-color:#5a77a1;background:linear-gradient(140deg,#1b344e,#102b40)}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:first-child:has(input:checked){background:linear-gradient(125deg,#147a68,#11584f)!important;border-color:#51f0ce!important}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:last-child:has(input:checked){background:linear-gradient(125deg,#265c91,#174c76)!important;border-color:#84c6fa!important;box-shadow:inset 0 0 0 1px #84c6fa66,0 3px 14px #4098e922}
+#utRelayDialog .ut-relay-inline-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#utRelayDialog .ut-relay-attach-flags{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}
+#utRelayDialog .ut-r-extra select{text-align:center!important;direction:rtl}
+#utRelayDialog .ut-r-extra>button{min-width:0}
+#utRelayDialog .ut-r-actions button,#utRelayDialog .ut-r-rule button{justify-content:center;text-align:center}
+#utRelayDialog button.ut-r-primary{background:linear-gradient(120deg,#11a794,#126e7c);border-color:#54e3ce;color:#f4fffd;box-shadow:0 4px 14px #13b8a625}
+#utRelayDialog .ut-relay-terminal-choice:has(#utRelayTerminal:checked)>.ut-r-option{width:calc((100% - 8px)/2)}
+@media(max-width:430px){#utRelayDialog .ut-relay-direction-options>.ut-r-option{font-size:12px!important;padding:10px 5px!important}#utRelayDialog .ut-relay-attach-flags>label{font-size:10px!important;padding:8px 3px!important}}
+
+
+/* Identify the currently expanded group at its upper edge, without changing accordion behavior. */
+#utRelayForm > details.ut-relay-fold{position:relative;transition:border-color .18s,box-shadow .18s}
+#utRelayForm > details.ut-relay-fold[open]{border-color:#3b9d9b!important;box-shadow:inset 0 0 0 1px #35d0ba1e,0 9px 24px #0003!important;background:linear-gradient(180deg,#153c48 0%,#12283b 85px)!important}
+#utRelayForm > details.ut-relay-fold[open]::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#388aff,#35d0ba 48%,#77f5db);border-radius:14px 14px 0 0;pointer-events:none;z-index:1}
+#utRelayForm > details.ut-relay-fold[open] > summary{padding-top:17px;color:#f2fffc;background:linear-gradient(90deg,#1a4c59,#19404c);border-bottom:1px solid #35d0ba44}
+/* Extra conditions: compact paired comparison buttons, stable hidden select for serialization. */
+#utRelayDialog .ut-r-extra{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(65px,.7fr) 38px!important;gap:7px!important;align-items:center!important}
+#utRelayDialog .ut-r-extra .ut-r-extra-direction-source{display:none!important}
+#utRelayDialog .ut-r-extra .ut-r-extra-direction{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;min-width:0}
+#utRelayDialog .ut-r-extra .ut-r-extra-comparison{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;min-height:43px;padding:7px 3px!important;border:1px solid #477087;border-radius:10px;background:linear-gradient(135deg,#193749,#102637);color:#d8edf5;text-align:center!important;font-size:clamp(9px,2.4vw,12px);line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+#utRelayDialog .ut-r-extra .ut-r-extra-comparison[aria-pressed="true"]{background:linear-gradient(130deg,#137366,#164c57);border-color:#48e3c5;color:#f2fffa;box-shadow:inset 0 0 0 1px #35d0ba55}
+#utRelayDialog .ut-r-extra .ut-r-extra-remove{display:grid!important;place-items:center!important;width:38px;min-width:38px;min-height:43px;padding:0!important;border:1px solid #f16e7b!important;border-radius:10px;background:linear-gradient(145deg,#85313f,#5b202e)!important;color:#fff0f1!important;font-size:27px!important;font-weight:700;line-height:1;cursor:pointer}
+#utRelayDialog .ut-r-extra .ut-r-extra-remove:hover{background:#a13248!important;border-color:#ff9ca7!important}
+@media(max-width:440px){#utRelayDialog .ut-r-extra{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(54px,.65fr) 32px!important;gap:4px!important}#utRelayDialog .ut-r-extra .ut-r-extra-remove{width:32px;min-width:32px;min-height:42px;font-size:24px!important}#utRelayDialog .ut-r-extra .ut-r-extra-comparison{padding:6px 2px!important;font-size:10px}}
+
+
+/* Identical choice palette, title/note hierarchy, borders and selection gradients to utAutomationDialog. */
+#utRelayDialog .ut-r-options .ut-r-option,
+#utRelayDialog .ut-relay-inline-choices>label,
+#utRelayDialog .ut-relay-attach-flags>label,
+#utRelayDialog .ut-r-extra .ut-r-extra-comparison{
+  border:1px solid #36556b!important;
+  background:#0c2033!important;
+  color:#f0fbff!important;
+  border-radius:13px!important;
+  box-shadow:none;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+#utRelayDialog .ut-r-options .ut-r-option:has(input:checked),
+#utRelayDialog .ut-relay-inline-choices>label:has(input:checked),
+#utRelayDialog .ut-relay-attach-flags>label:has(input:checked),
+#utRelayDialog .ut-r-extra .ut-r-extra-comparison[aria-pressed="true"]{
+  border-color:#34d9bb!important;
+  background:linear-gradient(125deg,#13524e,#123b4c)!important;
+  color:#f0fbff!important;
+  box-shadow:inset 0 0 0 1px #34d9bb55!important;
+}
+#utRelayDialog .ut-r-options .ut-r-option,
+#utRelayDialog .ut-relay-inline-choices>label{min-height:66px;align-items:center!important;justify-content:center!important;padding:10px 7px!important}
+#utRelayDialog .ut-relay-choice-copy{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0;flex:1 1 auto;text-align:center!important;padding:0!important}
+#utRelayDialog .ut-relay-choice-name{display:block;width:100%;font-size:13px;font-weight:800;color:#f0fbff;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+#utRelayDialog .ut-relay-choice-note{display:block;width:100%;margin-top:1px;font-size:10px;font-weight:500;color:#aac5d3;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+#utRelayDialog .ut-r-options .ut-r-option:has(input:checked) .ut-relay-choice-note,
+#utRelayDialog .ut-relay-inline-choices>label:has(input:checked) .ut-relay-choice-note{color:#c7e8e5}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:first-child,
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:last-child{border-color:#36556b!important;background:#0c2033!important}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:first-child:has(input:checked),
+#utRelayDialog .ut-relay-direction-options>.ut-r-option:last-child:has(input:checked){border-color:#34d9bb!important;background:linear-gradient(125deg,#13524e,#123b4c)!important;box-shadow:inset 0 0 0 1px #34d9bb55!important}
+#utRelayDialog .ut-relay-inline-choices label>span.ut-relay-choice-copy{display:flex!important;flex-direction:column!important;width:100%;padding:0!important}
+#utRelayDialog #utRelayCommandGroup .ut-relay-inline-choices>label>span.ut-relay-choice-copy{display:flex!important;flex-direction:column!important;padding:0!important}
+#utRelayDialog .ut-relay-attach-flags>label{min-height:48px}
+#utRelayDialog .ut-r-extra .ut-r-extra-comparison{min-height:43px;font-weight:700}
+#utRelayDialog .ut-r-help{font-size:11px;color:#91afc1;line-height:1.65}
+#utRelayDialog .ut-r-extra .ut-r-extra-remove{background:linear-gradient(145deg,#85313f,#5b202e)!important;border-color:#f16e7b!important;color:#fff0f1!important}
+@media(max-width:440px){#utRelayDialog .ut-relay-choice-name{font-size:12px}#utRelayDialog .ut-relay-choice-note{font-size:9px}#utRelayDialog .ut-r-options .ut-r-option,#utRelayDialog .ut-relay-inline-choices>label{padding:9px 5px!important}}
+
+
+/* Match notification automation's saved-rule action styling; keep name and actions on one line. */
+#utRelayDialog #utRelayRules .ut-r-rule{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;padding:10px 9px!important;min-width:0!important;
+ background:#102338!important;border:1px solid #385467!important;border-radius:11px!important;
+}
+#utRelayDialog #utRelayRules .ut-r-rule>strong{
+ flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;
+ text-overflow:ellipsis!important;white-space:nowrap!important;
+ font-size:13px!important;color:#e5f8f6!important;
+}
+#utRelayDialog #utRelayRules .ut-r-rule>div{
+ flex:0 0 auto!important;display:flex!important;flex-wrap:nowrap!important;
+ align-items:center!important;width:auto!important;min-width:0!important;gap:5px!important;
+}
+#utRelayDialog #utRelayRules .ut-r-rule button{
+ flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;min-height:34px!important;
+ border:1px solid #396272!important;border-radius:9px!important;
+ background:#21455a!important;color:#e1fcf7!important;
+ padding:7px 9px!important;font-size:12px!important;font-weight:700!important;
+ line-height:1.2!important;white-space:nowrap!important;text-align:center!important;
+ box-shadow:none!important;
+}
+#utRelayDialog #utRelayRules .ut-r-rule button[aria-pressed=true]{
+ background:#17695e!important;border-color:#35d0ba!important;color:#e8fff9!important;
+}
+#utRelayDialog #utRelayRules .ut-r-rule button[aria-pressed=false]{
+ background:#3b2837!important;border-color:#a07484!important;color:#ffd5da!important;
+}
+#utRelayDialog #utRelayRules .ut-r-rule button.ut-r-danger{
+ background:#56303c!important;border-color:#8d4c60!important;color:#ffd6e0!important;
+}
+#utRelayDialog #utRelayRules .ut-r-rule button:focus-visible{
+ outline:2px solid #81f9df!important;outline-offset:2px!important;
+}
+@media(max-width:430px){
+ #utRelayDialog #utRelayRules .ut-r-rule{gap:5px!important;padding:8px 6px!important}
+ #utRelayDialog #utRelayRules .ut-r-rule>div{gap:3px!important}
+ #utRelayDialog #utRelayRules .ut-r-rule button{font-size:10px!important;padding:6px 5px!important;min-height:32px!important}
+ #utRelayDialog #utRelayRules .ut-r-rule>strong{font-size:11px!important}
+}
+
+
+#utAdvOpen{border:1px solid #2e9c91;background:linear-gradient(135deg,#16485a,#137268);color:#eafff9;border-radius:11px;padding:9px 11px;font-weight:800;cursor:pointer;white-space:nowrap;font-size:12px}
+#utAdvOpen[hidden]{display:none!important}
+#utAdvDialog{width:min(760px,calc(100vw - 16px));max-height:92dvh;overflow:auto;padding:0;border:1px solid #3b7d84;border-radius:20px;background:#102334;color:#e9fffd;direction:rtl;box-shadow:0 25px 85px #000b}
+#utAdvDialog::backdrop{background:#031423c9}
+#utAdvDialog *{box-sizing:border-box}
+#utAdvDialog .adv-head{position:sticky;top:0;background:#173e4c;padding:16px;display:flex;align-items:center;justify-content:space-between;z-index:2;border-bottom:1px solid #316a74}
+#utAdvDialog .adv-body{padding:15px}
+#utAdvDialog label{display:flex;flex-direction:column;gap:6px;margin:10px 0;font-size:12px;color:#afdade;font-weight:700}
+#utAdvDialog input:not([type=checkbox]),#utAdvDialog select,#utAdvDialog textarea{padding:11px;border:1px solid #356578;border-radius:10px;background:#091d30;color:#fff;font:14px system-ui;width:100%;outline:none}
+#utAdvDialog textarea{direction:ltr;text-align:left;min-height:260px;resize:vertical;font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre;tab-size:2}
+#utAdvDialog button{background:#205066;color:#eafffc;border:1px solid #377e85;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:750}
+#utAdvDialog button.adv-primary{background:#087e72;border-color:#26d4b7}
+#utAdvDialog button.adv-danger{background:#5a293d;border-color:#b65e72}
+#utAdvDialog .adv-tools,#utAdvDialog .adv-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#utAdvDialog .adv-tools button,#utAdvDialog .adv-actions button{flex:1}
+#utAdvDialog .adv-note{font-size:12px;color:#a4cbd5;line-height:1.8}
+#utAdvDialog #utAdvStatus{white-space:pre-wrap;color:#9cead9;min-height:18px;font-size:12px}
+#utAdvDialog .adv-enable{display:flex;flex-direction:row;gap:9px;align-items:center}
+#utAdvDialog .adv-enable input{width:17px;height:17px}
+
+#utAdvDialog .adv-activation-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:13px;margin:12px 0;background:#0c2d3c;border:1px solid #467484;border-radius:13px}
+#utAdvDialog .adv-activation-info{display:flex;flex-direction:column;gap:5px;flex:1;min-width:185px}
+#utAdvDialog .adv-activation-info strong{font-size:13px;color:#e7fdfa}
+#utAdvDialog .adv-activation-info span{font-size:11px;color:#b2ccd3;line-height:1.6}
+#utAdvDialog #utAdvToggle{min-width:140px;border-radius:11px;background:#3c3042;border:1px solid #b47789;color:#ffe1e4;padding:11px 15px;white-space:nowrap}
+#utAdvDialog #utAdvToggle.adv-toggle-on{background:#116455;border-color:#28d8a9;color:#e7fff6}
+#utAdvDialog #utAdvToggle:disabled{opacity:.5;cursor:not-allowed}

@@ -1,0 +1,16 @@
+
+.ut-tg-widget{display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden}
+.ut-tg-widget .card-top{width:100%;min-width:0}
+.ut-tg-face{flex:1;width:100%;min-height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;background:transparent;color:#5ac6fb;padding:5px;touch-action:pan-y}
+.ut-tg-face svg{width:min(68%,82px);height:min(68%,82px);min-height:28px;max-height:82px;filter:drop-shadow(0 6px 14px #22aaff33)}
+.ut-tg-face{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ut-tg-widget .ut-tg-hint{font-size:10px;color:#9dafc5;text-align:center;margin:0 0 4px}
+.ut-tg-widget .actions{align-self:flex-end}
+#utTelegramDialog{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 42px);overflow:auto;border:1px solid #3c6074;border-radius:20px;background:#121e31;color:#f1f7ff;box-shadow:0 14px 55px #000a;padding:18px;direction:rtl}
+#utTelegramDialog::backdrop{background:#000b}
+#utTelegramDialog .field{margin:12px 0}
+#utTelegramDialog input:not([type=checkbox]){width:100%;font-size:14px;background:#0a1728;color:white;border:1px solid #38516d;border-radius:10px;padding:11px;text-align:center;direction:ltr}
+#utTelegramDialog .ut-tg-status{font-size:12px;line-height:1.8;color:#8bd9e7;min-height:24px;margin:12px 0}
+#utTelegramDialog .ut-tg-dialog-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#utTelegramDialog .ut-tg-dialog-actions button{flex:1 1 120px;border-radius:11px;padding:11px;border:1px solid #3d7180;background:#17464f;color:#edffff;font-weight:700;cursor:pointer}
+#utTelegramDialog a{color:#62d4fa;overflow-wrap:anywhere}

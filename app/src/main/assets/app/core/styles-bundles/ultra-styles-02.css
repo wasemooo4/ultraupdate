@@ -1,0 +1,1127 @@
+
+#widgetGrid > [data-ut-tab-owner][hidden]{display:none!important}
+
+
+#utAddTabDialog{width:min(410px,calc(100% - 28px));max-width:410px;border:1px solid #395c74;border-radius:22px;background:linear-gradient(155deg,#192c43,#0e1a2e);color:#edf5ff;box-shadow:0 26px 70px #000a;overflow:hidden;padding:0}
+#utAddTabDialog::backdrop{background:rgba(3,9,20,.78);backdrop-filter:blur(5px)}
+#utAddTabDialog .ut-tab-modal-head{display:flex;align-items:center;gap:12px;padding:20px 19px 15px;border-bottom:1px solid #30465e}
+#utAddTabDialog .ut-tab-modal-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#196f66,#21678d);color:#c4fff5;display:grid;place-items:center;font-size:25px;flex:none}
+#utAddTabDialog h3{font-size:17px;margin:0 0 4px}#utAddTabDialog .ut-tab-subtitle{font-size:11px;color:#9cb2ca;margin:0}
+#utAddTabDialog .ut-tab-form{padding:18px 19px 20px}
+#utAddTabDialog label{display:block;font-size:12px;color:#c5d6e9;font-weight:700;margin-bottom:9px}
+#utAddTabDialog input{width:100%;height:46px;background:#0b1728;border:1px solid #3b5471;border-radius:12px;color:#fff;padding:0 14px;font-size:14px;outline:none;direction:rtl;text-align:right}
+#utAddTabDialog input:focus{border-color:#35d0ba;box-shadow:0 0 0 3px #35d0ba26}
+#utAddTabDialog .ut-tab-modal-actions{display:flex;gap:9px;margin-top:19px}
+#utAddTabDialog .ut-tab-modal-actions button{flex:1;min-height:44px;border-radius:12px;border:1px solid #3d536c;font-weight:800;font-size:13px;color:#e3edfb;background:#23364d;cursor:pointer}
+#utAddTabDialog .ut-tab-modal-actions button[type=submit]{background:linear-gradient(135deg,#35d0ba,#319ee3);border-color:#57e8d5;color:#071a24}
+#utAddTabDialog .ut-tab-modal-actions button:active{filter:brightness(1.13);transform:scale(.98)}
+
+
+/* Only on initial project opening: hide the whole project until the first layout is ready. */
+#ut-project-loading{position:fixed;inset:0;z-index:2147482100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:17px;background:radial-gradient(ellipse at top,#162744 0%,#0b1120 65%);color:#dce9fa;font-size:14px;font-weight:700;pointer-events:all}
+#ut-project-loading.ut-visible{display:flex}
+#ut-project-loading .ut-project-spin{width:44px;height:44px;border:3px solid #31516a;border-top-color:#35d0ba;border-radius:50%;animation:utProjectSpin .8s linear infinite}
+@keyframes utProjectSpin{to{transform:rotate(360deg)}}
+/* Flexible circular indicators grow with the card's available space, with a safe edge gap. */
+.widget-grid.grid-layout .widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-face>svg{width:100%!important;height:100%!important;min-width:0;min-height:0;padding:clamp(3px,1.2%,8px)!important;object-fit:contain}
+.widget-grid.grid-layout .widget-card.gauge-widget.water-ring-widget .water-ring-svg{padding:clamp(3px,1.2%,8px)!important}
+.widget-grid.grid-layout .widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-value-wrap{padding-inline:clamp(4px,2%,10px)}
+.widget-card .card-title:empty,.widget-card .gauge-title:empty,.widget-card .gauge-unit:empty,.widget-card .unit:empty{display:none!important}
+.widget-card .card-top:has(>.card-title:empty){min-height:0}
+.widget-card .gauge-reading:only-child{max-width:100%}
+@media(prefers-reduced-motion:reduce){#ut-project-loading .ut-project-spin{animation:none;border-color:#35d0ba}}
+
+
+/* External-only Blynk connectivity stripe, never on native UltraTech widgets. */
+.widget-card.gauge-widget:not(.ut-external-source)::before,
+.widget-card.value-widget-card:not(.ut-external-source)::before,
+.widget-card.flower-widget:not(.ut-external-source)::before{display:none!important;content:none!important}
+.widget-card.ut-external-source:is(.gauge-widget,.value-widget-card,.flower-widget)::before{
+ content:""!important;display:block!important;background:#ef4444!important;height:3px!important;
+ position:absolute;inset:0 0 auto!important;z-index:18!important;pointer-events:none!important;
+}
+.widget-card.ut-external-source.ut-status-online:is(.gauge-widget,.value-widget-card,.flower-widget)::before{background:#35d0ba!important}
+/* Give the entire numeric reading group priority over unused unit/name space. */
+.widget-card.value-widget-card .value-line{width:100%!important;max-width:100%!important;min-width:0!important;padding-inline:1px!important;overflow:visible!important}
+.widget-card.value-widget-card .value,.widget-card.value-widget-card .unit{
+ flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0!important;
+ overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;
+}
+.widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-reading-row{
+ width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important;
+}
+.widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-reading,
+.widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-unit{
+ flex:0 0 auto!important;max-width:none!important;min-width:0!important;
+ overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;
+}
+.widget-card.gauge-widget:not(.temperature-dial-widget) .gauge-value-wrap{
+ padding-inline:2%!important;width:100%!important;max-width:100%!important;
+}
+.widget-card .water-ring-percent{white-space:nowrap!important;max-width:84%!important;overflow:visible!important;text-overflow:clip!important}
+
+
+/* The grid size label overlaps the edit/delete controls. Remove only the label. */
+#widgetGrid.sort-mode .widget-card::after,
+#widgetGrid.grid-layout.sort-mode .widget-card::after{display:none!important;content:none!important}
+/* Make the actions visible and independently tappable in arrangement mode. */
+#widgetGrid.sort-mode .widget-card{position:relative!important}
+#widgetGrid.sort-mode .widget-card .card-top,
+#widgetGrid.sort-mode .widget-card .gauge-tools{position:static!important}
+#widgetGrid.sort-mode .widget-card .actions{
+ position:absolute!important;top:auto!important;bottom:5px!important;left:5px!important;right:5px!important;
+ display:contents!important;pointer-events:none!important;
+}
+#widgetGrid.sort-mode .widget-card .edit-widget-btn,
+#widgetGrid.sort-mode .widget-card .delete-widget-btn{
+ position:absolute!important;display:grid!important;place-items:center!important;
+ width:30px!important;height:30px!important;min-width:30px!important;
+ top:auto!important;bottom:5px!important;z-index:45!important;
+ border-radius:9px!important;font-size:19px!important;line-height:1!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+#widgetGrid.sort-mode .widget-card .edit-widget-btn{right:5px!important;left:auto!important}
+#widgetGrid.sort-mode .widget-card .delete-widget-btn{left:5px!important;right:auto!important}
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .edit-widget-btn,
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .delete-widget-btn{
+ top:5px!important;bottom:auto!important;
+}
+#widgetGrid:not(.sort-mode) .widget-card .edit-widget-btn,
+#widgetGrid:not(.sort-mode) .widget-card .delete-widget-btn{display:none!important}
+/* Text input hint is a real placeholder, not a transmitted value. */
+.text-input-field::placeholder{color:#8498b2!important;opacity:1!important}
+/* Make values adaptable to the available space, while keeping the geometry intact. */
+.widget-card .value-line,.widget-card .gauge-reading-row,.widget-card .thermal-reading-line{min-width:0!important;max-width:100%!important}
+
+
+/* Final arrange-mode control placement: edit/delete/duplicate at corners, drag grip at center. */
+#widgetGrid.sort-mode .widget-card{position:relative!important}
+#widgetGrid.sort-mode .widget-card .card-top,
+#widgetGrid.sort-mode .widget-card .gauge-tools{position:static!important}
+#widgetGrid.sort-mode .widget-card .actions{display:contents!important;position:static!important;pointer-events:none!important}
+#widgetGrid.sort-mode .widget-card .edit-widget-btn,
+#widgetGrid.sort-mode .widget-card .delete-widget-btn,
+#widgetGrid.sort-mode .widget-card .duplicate-widget-btn{
+ display:grid!important;position:absolute!important;z-index:60!important;
+ width:29px!important;height:29px!important;min-width:29px!important;padding:0!important;
+ top:6px!important;bottom:auto!important;border-radius:9px!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+#widgetGrid.sort-mode .widget-card .edit-widget-btn{right:6px!important;left:auto!important;background:#17283e!important;color:#e9f5ff!important;border:1px solid #49617b!important}
+#widgetGrid.sort-mode .widget-card .delete-widget-btn{left:6px!important;right:auto!important;background:#512632!important;color:#ffdce2!important;border:1px solid #a44b5d!important;font-size:20px!important}
+#widgetGrid.sort-mode .widget-card .duplicate-widget-btn{right:6px!important;left:auto!important;top:auto!important;bottom:6px!important;background:#173d45!important;color:#8df2df!important;border:1px solid #2d827b!important;font-size:16px!important}
+#widgetGrid.sort-mode .widget-card .drag-handle{
+ display:grid!important;position:absolute!important;z-index:58!important;
+ top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;width:38px!important;height:36px!important;min-width:38px!important;
+ margin:0!important;border:1px solid #4d8990!important;border-radius:11px!important;
+ background:#153b49ee!important;color:#a8fff0!important;box-shadow:0 4px 14px #0008!important;
+}
+#widgetGrid.sort-mode .widget-card::after,
+#widgetGrid.grid-layout.sort-mode .widget-card::after{display:none!important;content:none!important}
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget){padding-bottom:40px!important}
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .terminal-compose,
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .text-input-field,
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .numeric-input-controls{margin-bottom:0!important}
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .grid-card-spacer{min-height:24px}
+#widgetGrid.sort-mode .widget-card .terminal-compose{padding-bottom:0}
+#widgetGrid.sort-mode .widget-card .duplicate-widget-btn{opacity:.98}
+.project-tab.tab-drop-target{outline:2px solid #35d0ba!important;outline-offset:2px!important;filter:brightness(1.16)}
+.field input.field-invalid{border-color:#ef5350!important;box-shadow:0 0 0 2px #ef535033!important}
+
+
+/* Status stripe is present only when an external source reports a known state. */
+#widgetGrid .widget-card.ut-external-source:not(.gauge-widget):not(.value-widget-card):not(.flower-widget)::after{
+ content:""!important;display:block!important;position:absolute!important;top:0!important;left:0!important;right:0!important;height:3px!important;z-index:18!important;pointer-events:none!important;background:#ef4444!important;
+}
+#widgetGrid .widget-card.ut-external-source.ut-status-online:not(.gauge-widget):not(.value-widget-card):not(.flower-widget)::after{background:#35d0ba!important}
+#widgetGrid .widget-card.ut-external-source:not(.ut-status-online):not(.ut-status-offline)::after{display:none!important;content:none!important}
+#widgetGrid .widget-card.ut-external-source.ut-status-offline:not(.gauge-widget):not(.value-widget-card):not(.flower-widget)::after{display:block!important;content:""!important;background:#ef4444!important}
+#widgetGrid .widget-card.ut-external-source:not(.ut-status-online):not(.ut-status-offline):is(.gauge-widget,.value-widget-card,.flower-widget)::before{display:none!important;content:none!important}
+#widgetGrid .widget-card.ut-external-source.ut-status-offline:is(.gauge-widget,.value-widget-card,.flower-widget)::before{display:block!important;content:""!important;background:#ef4444!important}
+#widgetGrid .widget-card.ut-external-source.ut-status-online:is(.gauge-widget,.value-widget-card,.flower-widget)::before{display:block!important;content:""!important;background:#35d0ba!important}
+
+
+/* Keep the numeric portion free to claim the gauge's available width before truncation. */
+#widgetGrid .gauge-widget .gauge-reading-row .gauge-reading{max-width:100%!important;min-width:0!important;flex:0 1 auto!important;text-overflow:clip!important}
+#widgetGrid .gauge-widget .gauge-reading-row .gauge-unit{max-width:32%!important;min-width:0!important;flex:0 1 auto!important}
+#widgetGrid .temperature-dial-widget .thermal-reading-line .gauge-reading{max-width:100%!important;flex:0 1 auto!important}
+
+
+/* Two independent, modern slider tracks without the native white thumb. */
+#layoutControls{grid-template-columns:repeat(2,minmax(0,1fr));}
+#layoutControls input[type="range"]{appearance:none!important;-webkit-appearance:none!important;height:8px!important;border:0!important;border-radius:999px!important;background:linear-gradient(90deg,#167e78,#35d0ba,#488df9)!important;outline:none!important;cursor:pointer;padding:0!important;}
+#layoutControls input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none!important;appearance:none!important;width:23px!important;height:23px!important;border-radius:50%!important;background:linear-gradient(135deg,#54f4d3,#2ab8aa)!important;border:3px solid #102738!important;box-shadow:0 0 0 2px #36d2be80,0 3px 10px #0008!important;}
+#layoutControls input[type="range"]::-moz-range-thumb{width:18px!important;height:18px!important;border-radius:50%!important;background:#35d0ba!important;border:3px solid #102738!important;box-shadow:0 0 0 2px #36d2be80,0 3px 10px #0008!important;}
+.terminal-widget .terminal-screen,.terminal-widget .terminal-output{width:100%;max-width:100%;min-width:0;box-sizing:border-box;}
+.terminal-widget .terminal-output,.terminal-widget .terminal-line{white-space:pre-wrap;overflow-wrap:normal;word-break:normal;}
+/* Mixed Arabic/English Terminal text: use each line's own base direction. */
+/* Keep each terminal line in its detected base direction; LTR measurements stay isolated. */
+.terminal-widget .terminal-line{unicode-bidi:isolate!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;}
+.terminal-widget .terminal-line[dir="rtl"]{direction:rtl!important;text-align:right!important;}
+.terminal-widget .terminal-line[dir="ltr"]{direction:ltr!important;text-align:left!important;}
+.terminal-widget .ut-terminal-ltr{direction:ltr!important;unicode-bidi:isolate!important;white-space:pre-wrap;}
+@media(max-width:430px){#layoutControls{grid-template-columns:1fr;}}
+
+
+/* Six-plans / 1: concise metric configuration, responsive centered values. */
+.ut-project-metric-fields{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(0,.9fr);gap:7px;align-items:end}
+.ut-project-metric-fields .field{min-width:0;margin:0}
+.ut-project-metric-fields label{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ut-project-metric-fields input,.ut-project-metric-fields select{min-width:0;padding:9px 5px;text-align:center}
+.ut-project-values{display:grid!important;grid-template-columns:repeat(var(--ut-project-value-cols,1),minmax(0,1fr));width:100%;min-height:0;flex:1 1 auto;align-items:center;justify-items:center;align-content:center;justify-content:center;margin:auto;gap:4px}
+.ut-project-values[data-count="1"]{--ut-project-value-cols:1}
+.ut-project-values[data-count="2"]{--ut-project-value-cols:2}
+.ut-project-values[data-count="3"]{--ut-project-value-cols:3!important}
+.ut-project-values[data-count="4"]{--ut-project-value-cols:2!important}
+.ut-project-values .ut-project-value-item{width:100%;min-width:0;min-height:0;overflow:hidden;justify-self:center}
+@container (max-width: 170px){.ut-project-values[data-count="3"]{--ut-project-value-cols:2!important}.ut-project-values[data-count="4"]{--ut-project-value-cols:2!important}.ut-project-metric-fields{gap:4px}}
+@container (max-width: 115px){.ut-project-values[data-count="2"],.ut-project-values[data-count="3"],.ut-project-values[data-count="4"]{--ut-project-value-cols:1!important}}
+@media(max-width:360px){.ut-project-metric-fields{gap:4px}.ut-project-metric-fields label{font-size:9px}}
+/* Only the modern swatch controls are visible; native color fields remain for saved data and JS. */
+#gaugeFields .field:has(> #gaugeColor),#gaugeMultiColors{display:none!important}
+.ut-color-custom-picker{padding:12px;border:1px solid #356177;border-radius:14px;background:#0c1d30;margin:8px 0;display:grid;gap:10px}
+.ut-color-sv{height:145px;border-radius:11px;border:1px solid #6b8b9f;touch-action:none;position:relative;cursor:crosshair;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),hsl(var(--picker-hue,175),100%,50%)}
+.ut-color-sv-dot{position:absolute;left:var(--sx,80%);top:var(--sy,20%);width:15px;height:15px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #0008;transform:translate(-50%,-50%);pointer-events:none}
+.ut-color-picker-hue{width:100%;height:21px;accent-color:#35d0ba;cursor:pointer}
+.ut-color-picker-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ut-color-preview{width:32px;height:32px;border-radius:9px;border:1px solid #fff5;background:var(--preview,#35d0ba)}
+.ut-color-my-swatches{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.ut-color-my-swatches button{width:29px;height:29px;border-radius:9px;border:1px solid #fff6;cursor:pointer;background:var(--swatch)}
+.ut-color-custom-trigger{background:linear-gradient(115deg,#153848,#285570);border-color:#39847c}
+
+
+/* ULTRA TECH project multi-value and advanced editor */
+.terminal-widget .terminal-screen{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.terminal-widget .terminal-output,.terminal-widget .terminal-line{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.project-advanced-label{cursor:pointer;justify-content:space-between!important;position:relative;transition:background .2s,border-color .2s,box-shadow .2s!important}
+.project-advanced-label:has(input:checked){background:linear-gradient(120deg,#103d42,#153b49)!important;border-color:#35d0ba!important;box-shadow:0 0 0 2px #35d0ba16!important}
+.project-advanced-label input{appearance:none!important;width:44px!important;height:24px!important;border-radius:50px!important;background:#46566d!important;border:1px solid #73839b!important;position:relative;transition:background .22s,border-color .22s;cursor:pointer;flex:none}
+.project-advanced-label input:before{content:"";position:absolute;top:3px;right:22px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004;transition:right .22s}
+.project-advanced-label input:checked{background:#27b69d!important;border-color:#67ecdd!important}
+.project-advanced-label input:checked:before{right:3px}
+.ut-project-metric-row{padding:12px;border:1px solid #365371;border-radius:13px;background:#15283e;margin:9px 0}
+.ut-project-metric-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#c9e5fc}
+.ut-project-metric-remove{border:1px solid #9d3e50;border-radius:8px;background:#5c2332;color:#ffdce2;font-size:18px;min-width:30px;min-height:30px;cursor:pointer}
+.ut-project-values{display:grid;grid-template-columns:repeat(var(--ut-project-value-cols,1),minmax(0,1fr));gap:3px 5px;width:100%;max-width:100%;place-items:center;min-width:0;margin:auto;align-content:center;overflow:hidden}
+.ut-project-values[data-count="1"]{--ut-project-value-cols:1}
+.ut-project-values[data-count="2"]{--ut-project-value-cols:2}
+.ut-project-values[data-count="3"],.ut-project-values[data-count="4"],.ut-project-values[data-count="5"],.ut-project-values[data-count="6"],.ut-project-values[data-count="7"],.ut-project-values[data-count="8"]{--ut-project-value-cols:2}
+.ut-project-value-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;max-width:100%;overflow:hidden;padding:2px 1px}
+.ut-project-value-item .project-value-name,.ut-project-value-item .project-value-number{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.14}
+#projectGrid.grid-layout.sort-mode .ut-project-values{display:none!important}
+#projectGrid.grid-layout .project-card:has(.ut-project-values) .project-icon{display:none}
+#projectGrid.project-actions-visible .project-card .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#projectGrid .project-card .actions .project-copy-btn{grid-column:1;grid-row:2}
+#projectGrid .project-card .actions .project-edit-btn{grid-column:2;grid-row:2}
+#projectGrid .project-card .actions .project-delete-btn{grid-column:3;grid-row:2;background:#6d2635!important;color:#ffced8!important;border:1px solid #b64c60!important;font-weight:900;font-size:20px!important}
+#projectGrid .project-card .actions .project-delete-btn:active{background:#9a3045!important;transform:scale(.94)}
+@container (max-width:125px){#projectGrid.project-actions-visible .project-card .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}#projectGrid .project-card .actions .iconbtn{min-width:0;font-size:10px!important}}
+
+/* Metric accordion: normal document flow, no overlapping rows. */
+details.ut-project-metric-row{padding:0;display:block;overflow:hidden;border:1px solid #365371;border-radius:13px;background:#15283e;margin:9px 0}
+details.ut-project-metric-row>summary.ut-project-metric-heading{display:flex;align-items:center;gap:9px;justify-content:initial;padding:11px 12px;margin:0;cursor:pointer;list-style:none}
+details.ut-project-metric-row>summary::-webkit-details-marker{display:none}
+details.ut-project-metric-row>.ut-project-metric-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px;border-top:1px solid #365371;align-items:start}
+details.ut-project-metric-row .ut-metric-other-fields{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+details.ut-project-metric-row .ut-metric-other-fields[hidden]{display:none!important}
+details.ut-project-metric-row .ut-metric-heading-name{flex:1}
+details.ut-project-metric-row .ut-metric-arrow{flex:none}
+details.ut-project-metric-row[open] .ut-metric-arrow{transform:rotate(180deg)}
+@media(max-width:360px){details.ut-project-metric-row>.ut-project-metric-fields{grid-template-columns:1fr}}
+
+
+/* Button hardware connection: dot centered INSIDE its own coloured surface. */
+#widgetGrid .widget-card.control-widget.ut-external-source:not(.gauge-widget):not(.value-widget-card):not(.flower-widget)::after,
+#widgetGrid .widget-card.control-widget.ut-external-source.ut-status-online:not(.gauge-widget):not(.value-widget-card):not(.flower-widget)::after,
+#widgetGrid .widget-card.control-widget.ut-external-source.ut-status-offline:not(.gauge-widget):not(.value-widget-card):not(.flower-widget)::after{display:none!important;content:none!important}
+#widgetGrid .control-widget .control-toggle{position:relative!important;color:#fff!important;isolation:isolate}
+#widgetGrid .control-widget.ut-external-source.ut-status-online .control-toggle::before,
+#widgetGrid .control-widget.ut-external-source.ut-status-offline .control-toggle::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#ef4444;box-shadow:0 0 6px #ef444480;pointer-events:none}
+#widgetGrid .control-widget.ut-external-source.ut-status-online .control-toggle::before{background:#35d0ba;box-shadow:0 0 6px #35d0ba80}
+/* Drag and size handles: only after explicit long press. */
+#widgetGrid.sort-mode .widget-card:not(.resize-active) .drag-handle{display:none!important}
+#widgetGrid.sort-mode .widget-card:not(.resize-active) .grid-resize-left,
+#widgetGrid.sort-mode .widget-card:not(.resize-active) .grid-resize-right,
+#widgetGrid.sort-mode .widget-card:not(.resize-active) .grid-resize-top,
+#widgetGrid.sort-mode .widget-card:not(.resize-active) .grid-resize-bottom{display:none!important;pointer-events:none!important}
+#widgetGrid.sort-mode .widget-card.resize-active .grid-resize-left,
+#widgetGrid.sort-mode .widget-card.resize-active .grid-resize-right,
+#widgetGrid.sort-mode .widget-card.resize-active .grid-resize-top,
+#widgetGrid.sort-mode .widget-card.resize-active .grid-resize-bottom{display:grid!important;pointer-events:auto!important}
+/* Grid cell dimensions are available in the model but never written over a widget. */
+#widgetGrid.sort-mode .widget-card::after{display:none!important;content:none!important}
+#widgetGrid.sort-mode .widget-card.resize-active .drag-handle{display:grid!important}
+#widgetGrid .widget-card.grid-dragging{opacity:.24!important}
+.ut-moving-widget-ghost{box-shadow:0 16px 48px #0009!important;filter:brightness(1.12);border:1px dashed #35d0ba!important;transition:none!important}
+.ut-transfer-notice{color:#ffacb0;border:1px solid #b64557;background:#52212c70;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.8;margin:8px 0}
+.ut-tab-rename-dialog{max-width:390px!important;width:calc(100vw - 32px)!important;border-color:#2d6d76!important;background:linear-gradient(145deg,#18283c,#101b2c)!important}
+.ut-tab-rename-dialog .ut-tab-rename-header{padding:22px 21px 12px;text-align:center}
+.ut-tab-rename-dialog .ut-tab-rename-icon{width:49px;height:49px;border-radius:15px;margin:0 auto 12px;display:grid;place-items:center;background:#144e50;color:#67efd5;font-size:24px;border:1px solid #30867e}
+.ut-tab-rename-dialog h3{font-size:17px;margin:0 0 7px;color:#edf8ff}
+.ut-tab-rename-dialog p{font-size:12px;color:#91a8bd;margin:0;line-height:1.7}
+.ut-tab-rename-dialog form{padding:15px 20px 20px}
+.ut-tab-rename-dialog input{width:100%;direction:auto;text-align:center;font-size:15px;padding:13px;border-radius:12px;border:1px solid #326074;background:#0c1829;color:#fff;outline:none}
+.ut-tab-rename-dialog input:focus{border-color:#35d0ba;box-shadow:0 0 0 3px #35d0ba20}
+.ut-tab-rename-dialog .form-actions{margin-top:17px}
+/* Preserve original ON/OFF configuration fields, with modern palette in each field. */
+#buttonFields .ut-color-group{margin-top:7px}
+#buttonFields input[type=color]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#buttonFields .ut-color-custom-picker{position:relative;z-index:2}
+body.ut-shared-design-readonly #widgetGrid .edit-widget-btn,
+body.ut-shared-design-readonly #widgetGrid .delete-widget-btn,
+body.ut-shared-design-readonly #widgetGrid .duplicate-widget-btn,
+body.ut-shared-design-readonly #projectTabs .tab-delete-btn,
+body.ut-shared-design-readonly #projectTabs .project-tab-add,
+body.ut-shared-design-readonly #projectTabs .project-tabs-widget-delete{display:none!important}
+/* Prevent project value cells from disappearing when two or more are present. */
+#projectGrid .ut-project-values{min-height:26px;grid-auto-rows:minmax(0,1fr);overflow:visible!important}
+#projectGrid .ut-project-value-item{height:100%;min-height:0;overflow:hidden}
+
+
+#projectGrid.project-actions-visible .project-card .actions{grid-template-columns:repeat(4,minmax(0,1fr));}
+#projectGrid .project-card .project-duplicate-btn{background:#153d3c;color:#8df2df;border:1px solid #2d827b;font-size:18px;grid-column:auto;grid-row:auto;}
+#projectGrid:not(.project-actions-visible) .project-card[data-ut-shared="true"] .project-meta .actions{display:none!important;}
+#projectGrid.project-actions-visible .project-card[data-ut-shared="true"] .project-meta .actions{display:flex!important;justify-content:flex-end;align-items:center;}
+#projectGrid.project-actions-visible .project-card[data-ut-shared="true"] .project-meta .actions>button:not(.project-delete-btn){display:none!important;}
+#projectGrid.project-actions-visible .project-card[data-ut-shared="true"] .project-meta .project-delete-btn{display:grid!important;grid-column:auto!important;grid-row:auto!important;place-items:center;}
+@container (max-width:125px){#projectGrid.project-actions-visible .project-card .actions{grid-template-columns:repeat(3,minmax(0,1fr));}}
+/* All project metrics remain visible within their allocated grid cells. */
+#projectGrid .ut-project-values{min-height:26px;grid-auto-rows:minmax(0,1fr);overflow:visible!important;}
+#projectGrid .ut-project-value-item{height:100%;min-height:0;overflow:hidden;}
+
+
+/* Confirmation for metric removal sits in the already-open native modal top layer. */
+#projectEditor>.ut-confirm-mask{position:fixed;inset:0;z-index:2147483600;}
+
+
+/* Plan 2: fixed user-selected values per row; number of rows grows/shrinks automatically.
+   Center each row (including incomplete last row) and center the entire metric group
+   vertically in the usable card area, without changing the title or action footer. */
+#projectGrid .project-card:has(.ut-project-values)>div:first-child{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
+#projectGrid .project-card .ut-project-values{
+  display:flex!important;flex-flow:row wrap!important;
+  justify-content:center!important;align-content:center!important;align-items:center!important;
+  flex:0 1 auto!important;min-height:0!important;min-width:0!important;
+  width:100%;max-width:100%;height:auto!important;
+  margin:auto 0!important;gap:3px 5px;
+  overflow:hidden!important;
+}
+#projectGrid .project-card .ut-project-values .ut-project-value-item{
+  flex:0 0 calc((100% - (var(--ut-metrics-cols, 2) - 1) * 5px) / var(--ut-metrics-cols, 2));
+  width:calc((100% - (var(--ut-metrics-cols, 2) - 1) * 5px) / var(--ut-metrics-cols, 2));
+  max-width:100%;height:auto!important;min-width:0;min-height:0;
+}
+#projectGrid .project-card .ut-project-values .project-value-name,
+#projectGrid .project-card .ut-project-values .project-value-number{max-width:100%}
+
+
+#widgetEditor .ut-size-picker{display:block;position:relative;width:100%;}
+#widgetEditor .ut-size-picker .ut-size-native{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important;}
+#widgetEditor .ut-size-trigger{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:9px;background:linear-gradient(130deg,#0e283a,#143f47);border:1px solid #318b87;border-radius:12px;padding:10px 13px;color:#a9fff1;font:700 13px system-ui,Tahoma,sans-serif;box-shadow:inset 0 1px #ffffff10,0 4px 12px #0002;cursor:pointer;}
+#widgetEditor .ut-size-trigger:focus-visible{outline:2px solid #35d0ba;outline-offset:2px;}
+#widgetEditor .ut-size-trigger svg{height:16px;width:16px;stroke:currentColor;fill:none;stroke-width:2;flex:none;}
+#widgetEditor .ut-size-options{background:#102439;border:1px solid #35d0ba88;border-radius:13px;box-shadow:0 15px 40px #000a;margin-top:5px;padding:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-height:200px;overflow:auto;}
+#widgetEditor .ut-size-options[hidden]{display:none!important;}
+#widgetEditor .ut-size-choice{font:700 12px system-ui,Tahoma,sans-serif;color:#cfe2f1;background:#1b3149;border:1px solid #34536d;border-radius:9px;padding:10px 3px;min-height:39px;cursor:pointer;}
+#widgetEditor .ut-size-choice[aria-selected="true"]{background:#145c56;border-color:#35d0ba;color:#a9ffec;box-shadow:inset 0 0 0 1px #35d0ba44;}
+#widgetEditor .ut-size-choice:focus-visible{outline:2px solid #35d0ba;outline-offset:2px;}
+body>header{z-index:1000!important;}
+#projectTabs:not([hidden]){position:sticky;top:var(--ut-sticky-header-height,72px);z-index:995;max-width:950px;width:100%;border:1px solid #35d0ba24;border-radius:11px;padding:7px 8px 9px;margin:0 auto 9px;background:linear-gradient(160deg,#11293b 0%,#102132f8 100%);box-shadow:0 8px 25px #0008;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overscroll-behavior-x:contain;}
+#projectTabs:not([hidden]){margin-top:-1px!important;margin-bottom:0!important;border-radius:0 0 13px 13px!important;border-top:0!important;background:linear-gradient(180deg,#101b2d,#112a3b)!important;box-shadow:0 12px 22px #0006!important;}
+#projectTabs.project-tabs[hidden]{display:none!important;}
+#widgetGrid.sort-mode .widget-card .ut-tg-face,#widgetGrid.sort-mode .widget-card .ut-ota-face{touch-action:pan-y;}
+.ut-ota-widget{display:flex;flex-direction:column;align-items:center;overflow:hidden;justify-content:space-between;}
+.ut-ota-widget .card-top{width:100%;}
+.ut-ota-face{flex:1;min-height:30px;width:100%;display:grid;place-items:center;border:0;background:transparent;color:#35d0ba;cursor:pointer;padding:5px;}
+.ut-ota-face svg{width:min(70%,82px);height:min(70%,82px);max-height:82px;min-height:30px;filter:drop-shadow(0 7px 12px #35d0ba4a);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;}
+#utOtaSettings,#utOtaConfirm{width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;background:linear-gradient(150deg,#172c40,#0e1b30);border:1px solid #367778;border-radius:19px;padding:19px;color:#e9f8ff;direction:rtl;box-shadow:0 14px 50px #000a;}
+#utOtaSettings::backdrop,#utOtaConfirm::backdrop{background:#000b;}
+#utOtaSettings input{width:100%;min-height:44px;direction:ltr;text-align:left;border-radius:10px;background:#0c1c2e;border:1px solid #376e80;padding:11px;color:#f5fbff;box-sizing:border-box;font:13px system-ui,Tahoma;}
+.ut-ota-dialog-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.ut-ota-dialog-actions button{flex:1 1 130px;min-height:44px;padding:10px;border:1px solid #327872;border-radius:11px;background:#12554e;color:#dffff8;font-weight:800;cursor:pointer;}
+.ut-ota-dialog-actions button.ut-ota-cancel{border-color:#495b70;background:#1b2a40;color:#dae7f3;}
+.ut-ota-info{color:#a3c6d7;font:12px/1.8 system-ui,Tahoma,sans-serif;margin:12px 0;overflow-wrap:anywhere;}
+.ut-ota-state{border:1px solid #2a5664;background:#0c2334;padding:12px;border-radius:11px;color:#8ef8e5;line-height:1.8;min-height:22px;white-space:pre-wrap;overflow-wrap:anywhere;}
+.ut-ota-icon-header{width:54px;height:54px;display:grid;place-items:center;color:#35d0ba;background:#134247;border:1px solid #2a817a;border-radius:15px;margin:4px auto 12px;font-size:28px;}
+
+
+#projectGrid .ut-project-offline-at{direction:rtl;text-align:right;align-self:stretch;color:#ff8694;font:600 clamp(10px,1.5vw,13px)/1.45 system-ui,Tahoma,sans-serif;padding:2px 3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#projectGrid .ut-project-offline-at[hidden]{display:none!important}
+.ut-pin-option .ut-pin-used{max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:normal;font-size:11px}
+.ut-pin-option{justify-content:space-between!important}
+
+
+/* Suppress ornamental top stripe only on the named widgets, never project status. */
+#widgetGrid .widget-card:is(.ut-system-widget,.ut-wa-widget,.ut-tg-widget,.ut-automation-widget,.ut-ota-widget,.ut-input-automation-widget,.ut-relay-widget):not(.ut-external-source)::before{display:none!important;content:none!important}
+/* Unified optical icon size and ULTRA TECH palette, Telegram preserved as supplied. */
+#widgetGrid .ut-system-widget .ut-system-symbol,#widgetGrid .ut-wa-face span,#widgetGrid .ut-automation-face span,#widgetGrid .ut-relay-widget-face span{font-size:clamp(26px,5vw,44px)!important;line-height:1!important}
+#widgetGrid .ut-system-symbol svg,#widgetGrid .ut-ota-face svg{width:clamp(28px,5vw,48px)!important;height:clamp(28px,5vw,48px)!important;min-height:0!important;max-height:none!important}
+#widgetGrid .ut-wa-face,#widgetGrid .ut-wa-face span,#widgetGrid .ut-automation-face,#widgetGrid .ut-automation-face span,#widgetGrid .ut-relay-widget-face,#widgetGrid .ut-relay-widget-face span,#widgetGrid .ut-ota-face{color:#35d0ba!important}
+#widgetGrid .ut-tg-face,#widgetGrid .ut-tg-face svg{color:#5ac6fb!important}
+#widgetGrid .ut-automation-face,#widgetGrid .ut-relay-widget-face,#widgetGrid .ut-wa-face{gap:6px!important;align-items:center;justify-content:center}
+/* Preserve visual feedback of enabled and disabled rules inside dialogs. */
+
+
+/* Identical three-column alignment in the existing shared Virtual Pin wheel. */
+.ut-pin-option{display:grid!important;grid-template-columns:minmax(62px,1fr) minmax(75px,auto) minmax(62px,1fr)!important;align-items:center!important;column-gap:6px!important;direction:ltr!important;text-align:center!important}
+.ut-pin-option .ut-pin-state{grid-column:1;justify-self:start;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:800}
+.ut-pin-option .ut-pin-number{grid-column:2;justify-self:center;white-space:nowrap}
+.ut-pin-option .ut-pin-owner{grid-column:3;justify-self:end;text-align:right;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bcdfe7;font-size:11px}
+/* Offline text stays on the lower RIGHT at an equal offset on every project card. */
+#projectGrid .project-card{position:relative}
+#projectGrid .ut-project-offline-at{position:absolute;right:8px;bottom:35px;left:8px;align-self:auto;text-align:right;direction:rtl;font-size:clamp(12px,1.75vw,14px);font-weight:700;line-height:1.5;padding:0;pointer-events:none;z-index:1;font-variant-numeric:tabular-nums}
+#projectGrid.grid-layout .ut-project-offline-at{right:6px;left:6px;bottom:clamp(26px,4vw,35px)}
+/* Full-bleed sticky tabs under the top bar, with breathing room below. */
+#projectTabs:not([hidden]){width:100vw!important;max-width:none!important;box-sizing:border-box!important;margin-inline:calc(50% - 50vw)!important;margin-top:0!important;margin-bottom:15px!important;border-radius:0!important;padding:7px max(12px,env(safe-area-inset-right)) 9px max(12px,env(safe-area-inset-left))!important}
+#widgetGrid:not([hidden]){padding-top:3px}
+/* Multi-value editor: same wheel-picker button, not a free-text Virtual Pin. */
+.ut-multi-entry{grid-template-columns:minmax(0,1fr) minmax(100px,132px) 36px!important;align-items:center}
+.ut-multi-entry .ut-pin-field{margin:0!important;min-width:0}
+.ut-multi-entry .ut-pin-open{width:100%;box-sizing:border-box;min-height:39px}
+
+
+/* Presentation-only refinements: no event handlers, IDs, data models or pin logic changed. */
+.ut-pin-option .ut-pin-state.ut-pin-used,.ut-pin-option .ut-pin-state.ut-pin-free{font-size:11px!important;font-weight:600!important;letter-spacing:0!important;line-height:1.5!important}
+/* Relay destinations: retain native input for keyboard and screen-reader access, replace only its visual. */
+#utRelayDialog .ut-r-options .ut-r-option{position:relative;min-width:0;box-sizing:border-box;justify-content:center;text-align:center;gap:7px;padding:12px 10px;line-height:1.5;transition:background .15s,border-color .15s}
+#utRelayDialog .ut-r-options .ut-r-option input[type="checkbox"]{position:absolute!important;inline-size:1px!important;block-size:1px!important;opacity:0!important;overflow:hidden!important;margin:0!important;padding:0!important;pointer-events:none!important}
+#utRelayDialog .ut-r-options .ut-r-option:has(input:checked)::after{content:'✓';display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:6px;background:#32cdb1;color:#082c34;font:800 13px system-ui}
+#utRelayDialog .ut-r-options .ut-r-option:has(input:focus-visible){outline:2px solid #8ff4e4;outline-offset:3px}
+/* GPIO editor: aligned compact rows and predictable controls. */
+#utInputAutomationDialog{box-sizing:border-box;width:min(620px,calc(100vw - 24px));max-height:min(90dvh,900px);padding:clamp(12px,3vw,20px);border-color:#386979;background:linear-gradient(155deg,#163345,#0d1d30)}
+#utInputRows{gap:12px}
+#utInputRows .ut-input-row{min-width:0;box-sizing:border-box;padding:clamp(10px,2.5vw,16px);border-radius:17px;border-color:#315969;background:#10283b}
+#utInputRows .ut-input-row-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+#utInputRows .ut-input-row-head>*{min-width:0}
+#utInputAutomationDialog input:not([type="checkbox"]),#utInputAutomationDialog select{min-width:0;max-width:100%;min-height:43px;font:inherit}
+#utInputAutomationDialog .ut-in-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#utInputAutomationDialog .ut-in-actions button{min-width:0;min-height:46px}
+/* Project cards: status stays in the available width and cannot paint across adjacent values. */
+#projectGrid .ut-project-offline-at{position:relative;box-sizing:border-box;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.45;isolation:isolate}
+/* Reduce unpredictable scaling of decorative icons without changing logos or icon semantics. */
+#widgetGrid .ut-system-widget svg{max-width:100%;flex-shrink:0}
+@media(max-width:390px){#utInputAutomationDialog{padding:12px}#utInputRows .ut-input-row{padding:10px}#utRelayDialog .ut-r-options{gap:7px}}
+
+
+/* Project status is a separate reserved footer lane; never overlay numerical metrics. */
+#projectGrid .project-card{position:relative;min-width:0;overflow:hidden;box-sizing:border-box}
+#projectGrid .project-card>div:first-child{min-width:0;min-height:0;flex:1 1 auto;overflow:hidden}
+#projectGrid .project-card .ut-project-offline-at{position:static!important;display:block;flex:0 0 auto;box-sizing:border-box;margin:3px 0 2px;padding:0 3px;max-width:100%;width:100%;font-size:clamp(10px,1.5vw,12px)!important;line-height:1.35!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:right;pointer-events:none}
+#projectGrid .project-card .ut-project-offline-at[hidden]{display:none!important}
+#projectGrid .project-card .project-meta{flex:0 0 auto;min-width:0}
+#projectGrid .project-card .card-title,#projectGrid .project-card .project-meta{overflow-wrap:anywhere}
+/* Unified vector icon family in system widgets and the widget chooser. */
+.ut-unified-icon{width:30px;height:30px;display:block;flex-shrink:0;stroke:currentColor;fill:none}
+#widgetGrid .ut-system-widget .ut-unified-icon{width:clamp(27px,4.7vw,40px)!important;height:clamp(27px,4.7vw,40px)!important}
+.widget-type-icon .ut-unified-icon{width:24px;height:24px;margin:auto}
+#widgetGrid .ut-system-face{min-width:0;max-width:100%;box-sizing:border-box}
+#widgetGrid .ut-system-value{max-width:100%;overflow-wrap:anywhere;text-align:center}
+/* Header and tabs: seamless joined surfaces without negative margins or altered click handlers. */
+body:has(#projectTabs:not([hidden]))>header{margin-bottom:0!important;border-bottom:0!important}
+#projectTabs:not([hidden]){margin-top:0!important;margin-bottom:10px!important;border-top:1px solid #294359!important;background:linear-gradient(180deg,#112338,#123144)!important;box-shadow:none!important}
+/* GPIO editor follows the same card system as notifications. */
+#utInputRows .ut-input-row-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important;gap:8px!important}
+#utInputRows .ut-input-row-head strong{grid-column:1;min-width:0;text-align:right}
+#utInputRows .ut-input-row-head button{min-height:38px!important;border-radius:11px!important;white-space:nowrap}
+#utInputRows .ut-input-columns{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#utInputRows .ut-input-columns>*{min-width:0;max-width:100%;box-sizing:border-box}
+#utInputRows .ut-input-columns> :last-child:nth-child(odd){grid-column:1/-1}
+#utInputRows .ut-input-summary{overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:390px){#utInputRows .ut-input-row-head{gap:5px!important}#utInputRows .ut-input-row-head button{padding:6px!important;font-size:11px!important}}
+
+
+/* ULTRA TECH UI refinements: 2026-11-11 */
+.widget-type-icon svg.ut-unified-icon,.widget-type-icon svg{width:24px;height:24px;display:block;flex:none}
+.ut-face-symbol{display:inline-flex;align-items:center;justify-content:center;color:#35d0ba}
+.ut-face-symbol svg{width:29px;height:29px;display:block}
+.ut-wa-face .ut-face-symbol{color:#25d366}
+body:has(#projectTabs:not([hidden]))>header{margin-bottom:0!important;border-bottom:0!important}
+#projectTabs:not([hidden]){margin-top:0!important;margin-bottom:0!important;border-top:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important;top:var(--ut-sticky-header-height,72px);background:#11293b!important}
+#utInputAutomationDialog{padding:0!important;width:min(660px,calc(100vw - 20px))!important;max-height:92dvh!important;overflow:auto;border:1px solid #376c75!important;border-radius:18px!important;background:#0c1e30!important;color:#e7f8f8}
+#utInputAutomationDialog .ut-auto-header{padding:17px 19px!important;background:linear-gradient(135deg,#153e49,#10293d)!important;border-bottom:1px solid #315969}
+#utInputAutomationDialog .ut-auto-content{padding:14px!important}
+#utInputAutomationDialog .ut-auto-section{min-width:0;margin:0 0 12px!important;padding:14px!important;background:#102a3c!important;border:1px solid #31586b!important;border-radius:14px!important}
+#utInputAutomationDialog .ut-auto-head-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#utInputRows{display:grid;gap:10px!important}
+#utInputRows .ut-input-row{min-width:0;margin:0!important;padding:12px!important;border:1px solid #345b6a!important;border-radius:13px!important;background:#0b2133!important;box-shadow:none!important}
+#utInputRows .ut-input-row-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:7px!important;align-items:center!important}
+#utInputRows .ut-input-row-head strong{min-width:0;overflow-wrap:anywhere}
+#utInputRows .ut-input-row-head button{min-height:34px!important;padding:7px 9px!important;font-size:12px!important;white-space:nowrap}
+#utInputRows .ut-input-summary{margin:8px 0 0!important;line-height:1.6;overflow-wrap:anywhere;color:#b4d5db}
+#utInputRows .ut-input-columns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:11px!important;padding:10px!important;border:1px solid #2d5061!important;border-radius:11px!important;background:#0e2739!important}
+#utInputRows .ut-input-columns[hidden]{display:none!important}
+#utInputRows .ut-input-columns>*{min-width:0;max-width:100%;box-sizing:border-box}
+#utInputRows .ut-input-columns>*:last-child:nth-child(odd){grid-column:1/-1}
+#utInputAutomationDialog input:not([type=checkbox]),#utInputAutomationDialog select,#utInputAutomationDialog .ut-pin-open{width:100%;max-width:100%;box-sizing:border-box;min-width:0;min-height:42px!important}
+#utInputAutomationDialog .ut-in-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:390px){#utInputAutomationDialog .ut-auto-content{padding:9px!important}#utInputAutomationDialog .ut-auto-section{padding:10px!important}#utInputRows .ut-input-row-head button{padding:6px!important;font-size:11px!important}}
+
+
+/* Tabs is the lower tier of the existing sticky project header: CSS-only, no tab state changes. */
+body:has(#projectTabs:not([hidden])) > header {
+  background:linear-gradient(180deg,#132136 0%,#102036 70%,#10283a 100%)!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
+#projectTabs:not([hidden]) {
+  width:100vw!important;
+  max-width:none!important;
+  min-width:0!important;
+  position:sticky!important;
+  top:var(--ut-sticky-header-height,72px)!important;
+  z-index:995!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+  box-sizing:border-box!important;
+  padding:8px max(12px,calc((100vw - 950px)/2 + 16px)) 10px!important;
+  margin:0 calc(50% - 50vw)!important;
+  border:0!important;
+  border-top:1px solid rgba(99,151,166,.13)!important;
+  border-bottom:1px solid rgba(53,208,186,.32)!important;
+  border-radius:0!important;
+  background:linear-gradient(180deg,#10283a 0%,#10273a 100%)!important;
+  box-shadow:0 7px 16px rgba(2,10,22,.24)!important;
+  backdrop-filter:blur(15px) saturate(1.15)!important;
+  -webkit-backdrop-filter:blur(15px) saturate(1.15)!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch;
+  scroll-padding-inline:16px;
+}
+#projectTabs:not([hidden])::-webkit-scrollbar {display:none}
+#projectTabs .project-tab-wrap{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;min-width:0}
+#projectTabs .project-tab {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-height:35px;
+  max-width:min(45vw,210px);
+  padding:8px 15px;
+  border:1px solid rgba(111,147,174,.22);
+  border-radius:11px;
+  background:rgba(24,47,68,.68);
+  color:#c5d8ea;
+  font-size:12px;
+  font-weight:750;
+  line-height:1.3;
+  text-align:center;
+  text-overflow:ellipsis;
+  overflow:hidden;
+  white-space:nowrap;
+  box-shadow:inset 0 1px rgba(255,255,255,.035);
+  transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+#projectTabs .project-tab.active {
+  color:#c7fff4;
+  border-color:rgba(53,208,186,.85);
+  background:linear-gradient(145deg,#165449,#174e57 75%,#1b5064);
+  box-shadow:inset 0 1px rgba(209,255,248,.12),0 0 0 1px rgba(53,208,186,.11),0 3px 10px rgba(9,36,47,.33);
+  position:relative;
+}
+#projectTabs .project-tab.active::after{
+  content:"";position:absolute;bottom:0;inset-inline:19% 19%;height:2px;
+  background:#61edd6;border-radius:3px 3px 0 0;pointer-events:none;
+}
+#projectTabs .project-tab:focus-visible {outline:2px solid #71f4df;outline-offset:2px}
+#projectTabs .project-tab.tab-drop-target {outline:2px dashed #61edd6;outline-offset:2px}
+#projectTabs .project-tab-add,#projectTabs .project-tabs-widget-delete{
+  flex:0 0 35px;min-width:35px;max-width:35px;width:35px;height:35px;min-height:35px;
+  padding:0;border-radius:10px;font-size:20px;
+}
+#projectTabs .project-tab-add{color:#8ffce8;border:1px dashed rgba(53,208,186,.65);background:#143d47}
+#projectTabs .project-tabs-widget-delete{color:#ffb7c0;border:1px solid #895263;background:#412b39}
+#projectTabs .tab-delete-btn{min-width:25px;flex:0 0 25px;height:29px;border-radius:8px}
+#widgetGrid:not([hidden]){padding-top:12px!important}
+@media(max-width:600px){
+ #projectTabs:not([hidden]){padding:7px 12px 9px!important;gap:5px!important}
+ #projectTabs .project-tab{min-height:33px;padding:7px 11px;font-size:11px;max-width:46vw}
+ #projectTabs .project-tab-add,#projectTabs .project-tabs-widget-delete{min-height:33px;height:33px;width:33px;min-width:33px;flex-basis:33px}
+ #widgetGrid:not([hidden]){padding-top:9px!important}
+}
+
+
+/* Join the tab rail directly to the existing header. No DOM movement or event changes. */
+body:has(#projectTabs:not([hidden])) > header {
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+  border-bottom:0!important;
+  border-radius:0!important;
+  background:#132136!important;
+  box-shadow:none!important;
+}
+body:has(#projectTabs:not([hidden])) > header > .section-head[hidden]{display:none!important;}
+body:has(#projectTabs:not([hidden])) > main {
+  padding-top:0!important;
+  margin-top:0!important;
+}
+#projectTabs:not([hidden]) {
+  margin-top:-1px!important;
+  margin-bottom:0!important;
+  padding-top:3px!important;
+  padding-bottom:7px!important;
+  border:0!important;
+  border-top:0!important;
+  border-bottom:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:#132136!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+#projectTabs .project-tab {
+  border:1px solid rgba(101,137,163,.27)!important;
+  border-radius:10px!important;
+  background:#1a2e45!important;
+  color:#cbdcec!important;
+  box-shadow:none!important;
+}
+#projectTabs .project-tab.active {
+  border-color:#35d0ba!important;
+  border-radius:10px!important;
+  background:#175149!important;
+  color:#d5fff5!important;
+  box-shadow:inset 0 0 0 1px rgba(53,208,186,.13)!important;
+}
+#projectTabs .project-tab.active::after,
+#projectTabs .project-tab.active::before {
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#projectTabs .project-tab-add {background:#1b3c46!important;}
+#widgetGrid:not([hidden]) {padding-top:8px!important;}
+@media(max-width:600px){
+ #projectTabs:not([hidden]){padding-top:3px!important;padding-bottom:6px!important;}
+ #widgetGrid:not([hidden]){padding-top:7px!important;}
+}
+
+
+/* The existing sort control is positioned directly over the centered ULTRA TECH mark.
+   Keep its id, click handlers and hidden state unchanged. */
+body:has(#widgetGrid:not([hidden]))>header>.ultra-topbar .topbar-project-actions #sortModeBtn:not([hidden]){
+ position:absolute!important;
+ top:50%!important;
+ left:50%!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ width:51px!important;
+ min-width:51px!important;
+ max-width:51px!important;
+ height:51px!important;
+ min-height:51px!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:12px!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ display:grid!important;
+ place-items:center!important;
+ z-index:8!important;
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+}
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn:not([hidden]) svg{
+ width:25px!important;
+ height:25px!important;
+ padding:4px!important;
+ border:1px solid rgba(118,239,222,.62)!important;
+ border-radius:9px!important;
+ background:rgba(11,27,42,.87)!important;
+ color:#a5fff0!important;
+ stroke:currentColor!important;
+ stroke-width:2!important;
+ box-shadow:0 3px 10px #0008!important;
+ box-sizing:border-box!important;
+ pointer-events:none;
+}
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn[aria-label="إنهاء الترتيب"] svg{
+ background:rgba(13,78,62,.95)!important;
+ border-color:#5de8bb!important;
+ color:#e1fff3!important;
+}
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn:focus-visible{outline:2px solid #72eee0!important;outline-offset:3px!important}
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn:not([hidden]):active{transform:translate(-50%,-50%) scale(.95)!important}
+@media(max-width:430px){
+ body:has(#widgetGrid:not([hidden]))>header>.ultra-topbar .topbar-project-actions #sortModeBtn:not([hidden]){
+ width:43px!important;min-width:43px!important;max-width:43px!important;height:43px!important;min-height:43px!important;
+ }
+ body:has(#widgetGrid:not([hidden]))>header #sortModeBtn:not([hidden]) svg{width:23px!important;height:23px!important}
+}
+
+
+/* Visible logo only: transparent, keyboard-accessible sort hit target remains. */
+body:has(#widgetGrid:not([hidden]))>header .brand>.logo{
+ width:57px!important;height:57px!important;max-width:57px!important;flex-basis:57px!important;
+}
+body:has(#widgetGrid:not([hidden]))>header>.ultra-topbar .topbar-project-actions #sortModeBtn:not([hidden]){
+ width:57px!important;min-width:57px!important;max-width:57px!important;
+ height:57px!important;min-height:57px!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body:has(#widgetGrid:not([hidden]))>header #sortModeBtn:not([hidden]) svg{
+ visibility:hidden!important;opacity:0!important;
+}
+@media(max-width:430px){
+ body:has(#widgetGrid:not([hidden]))>header .brand>.logo{
+  width:49px!important;height:49px!important;max-width:49px!important;flex-basis:49px!important;
+ }
+ body:has(#widgetGrid:not([hidden]))>header>.ultra-topbar .topbar-project-actions #sortModeBtn:not([hidden]){
+  width:49px!important;min-width:49px!important;max-width:49px!important;height:49px!important;min-height:49px!important;
+ }
+}
+
+
+/* In project advanced settings, show each value's fields in the requested vertical order. */
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields {
+  display:flex!important;flex-direction:column!important;gap:10px!important;align-items:stretch!important;
+  grid-template-columns:none!important;overflow:visible!important;
+}
+#projectEditor #projectExtraMetrics .ut-project-metric-fields > .field {
+  display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%;min-width:0;
+}
+#projectEditor #projectExtraMetrics .ut-project-metric-fields > .field > label {
+  font-size:12px!important;font-weight:700;color:#c5e9e7;text-align:right;white-space:normal!important;
+}
+#projectEditor #projectExtraMetrics .ut-project-metric-fields > .field > input,
+#projectEditor #projectExtraMetrics .ut-project-metric-fields > .field > select,
+#projectEditor #projectExtraMetrics .ut-project-metric-fields > .field > button {
+  width:100%;min-height:40px;box-sizing:border-box;text-align:right;
+}
+#projectEditor #projectExtraMetrics .ut-metric-other-fields {display:grid;grid-template-columns:1fr!important;width:100%;gap:9px;}
+#projectEditor #projectExtraMetrics .ut-metric-other-fields[hidden]{display:none!important}
+
+
+/* Every project advanced metric owns its own display suffix; keep it outside the live number node. */
+#projectGrid .ut-project-value-reading{display:flex;align-items:baseline;justify-content:center;gap:3px;max-width:100%;min-width:0;overflow:hidden;direction:ltr}
+#projectGrid .ut-project-value-reading .project-value-number{min-width:0;flex:0 1 auto}
+#projectGrid .ut-project-value-suffix{flex:0 1 auto;min-width:0;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(9px,2.1vw,13px);line-height:1.15;color:#b8e9e4;font-weight:650;unicode-bidi:isolate}
+
+
+/* Compact action buttons without changing the existing button handlers. */
+#utAdvDialog .adv-actions{gap:6px;margin:7px 0}
+#utAdvDialog .adv-actions button{min-height:39px;padding:6px 8px;font-size:13px;line-height:1.25;border-radius:8px}
+#utAdvDialog .ut-editor-heading{margin:7px 0 5px;gap:6px}
+#utAdvDialog .ut-editor-controls{align-items:center;gap:6px}
+#utAdvDialog .ut-editor-controls>button{min-height:36px;padding:6px 10px;font-size:12px}
+#utAdvDialog .ut-font-size-control{display:inline-flex;align-items:center;gap:5px;direction:rtl;white-space:nowrap}
+#utAdvDialog .ut-font-size-control label{font-size:12px;font-weight:700;white-space:nowrap;color:#c7f9f1}
+#utAdvDialog .ut-font-size-control input{width:57px;min-height:36px;height:36px;padding:3px 4px;font-size:14px;appearance:textfield;-moz-appearance:textfield}
+#utAdvDialog .ut-font-size-control input::-webkit-inner-spin-button,#utAdvDialog .ut-font-size-control input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#utAdvDialog .ut-font-size-steps{display:inline-flex;gap:3px;direction:rtl}
+#utAdvDialog .ut-editor-controls .ut-font-size-steps button{width:34px;min-width:34px;height:36px;min-height:36px;padding:0;display:inline-grid;place-items:center;font-size:19px;font-weight:700;line-height:1;border:1px solid #258f8b;border-radius:7px;background:#134551;color:#dafffa;cursor:pointer}
+#utAdvDialog .ut-editor-controls .ut-font-size-steps button:hover{background:#17675f;border-color:#42d6c8}
+@media(max-width:600px){#utAdvDialog .adv-actions{gap:6px;margin:6px 0}#utAdvDialog .adv-actions button{min-height:40px;padding:6px 5px;font-size:12px;line-height:1.25}#utAdvDialog .ut-editor-controls>button{min-height:36px;padding:6px 8px}#utAdvDialog .ut-font-size-control input{width:53px}}
+
+
+/* V19: Copy exactly the visible compiler errors without duplicating diagnostics. */
+#utAdvDialog .ut-test-result-wrap{min-width:0;position:relative}
+#utAdvDialog .ut-test-result-wrap:has(#utAdvDevResult[hidden]){display:none}
+#utAdvDialog .ut-copy-errors{display:inline-flex;align-items:center;justify-content:center;min-height:31px;margin:0 0 6px;padding:5px 12px;border:1px solid #5bbfb6;border-radius:8px;background:#174f55;color:#f4ffff;font-size:12px;font-weight:700;cursor:pointer}
+#utAdvDialog .ut-copy-errors[hidden]{display:none!important}
+#utAdvDialog .ut-copy-errors:focus-visible{outline:2px solid #a2ffea;outline-offset:2px}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area #utAdvDevResult{max-height:calc(38dvh - 58px)}
+@media(max-width:600px){#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area #utAdvDevResult{max-height:calc(45dvh - 58px)}}
+/* V17: Show compiler feedback only once; preserve inline lint and error-line marks. */
+#utAdvDialog .ut-code-diagnostics:empty{display:none}
+/* V16: Fullscreen diagnostic toggle; no changes to save or sync paths. */
+#utAdvDialog .ut-editor-controls #utAdvFullscreenTest[hidden]{display:none!important}
+#utAdvDialog.ut-editor-expanded .ut-editor-controls #utAdvFullscreenTest{border-color:#28b9ae;background:#15595a;color:#eafffa}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-editor-controls #utAdvFullscreenTest{background:#23515d;border-color:#69c8c1}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area{position:fixed;z-index:1006;inset:auto 0 0 0;display:block;background:#102e3c;border-top:1px solid #36b8b3;padding:8px 12px;max-height:38dvh;overflow:auto;box-sizing:border-box}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area #utAdvStatus{display:none}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area #utAdvDevResult{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:calc(38dvh - 20px);overflow:auto;margin:0;font-size:12px;line-height:1.6}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-code-shell{height:calc(62dvh - 43px);bottom:38dvh}
+@media(max-width:600px){#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area{max-height:45dvh}#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-code-shell{height:calc(55dvh - 43px);bottom:45dvh}}
+
+
+/* Fullscreen save uses the existing confirmed save/sync handler. */
+#utAdvDialog .ut-editor-controls #utAdvFullscreenSave[hidden]{display:none!important}
+#utAdvDialog.ut-editor-expanded .ut-editor-controls #utAdvFullscreenSave{display:inline-flex;align-items:center;justify-content:center;background:#159b83;border:1px solid #54e3c9;color:#fff;font-weight:750;white-space:nowrap}
+#utAdvDialog.ut-editor-expanded .ut-editor-controls #utAdvFullscreenSave:hover{background:#117e6d}
+#utAdvDialog.ut-editor-expanded.ut-fullscreen-test-visible .ut-feedback-area #utAdvStatus:not(:empty){display:block;color:#fff;margin:0 0 5px;font-size:12px}
+
+
+/* Button widget: keep the name inside the upper part of the button, with ON/OFF centered. */
+#widgetGrid .control-widget .card-top{min-height:0!important;height:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;overflow:visible!important;z-index:2;}
+#widgetGrid .control-widget .control-toggle{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:18px 6px 5px!important;gap:0!important;}
+#widgetGrid .control-widget .ut-button-inner-title{position:absolute;top:5px;left:8px;right:8px;max-width:calc(100% - 16px);display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:#fff;font:700 11px/1.2 system-ui,Tahoma,sans-serif!important;letter-spacing:0!important;text-shadow:0 1px 2px #0005;pointer-events:none;}
+#widgetGrid .control-widget .ut-button-state{display:block;max-width:100%;min-width:0;overflow-wrap:anywhere;text-align:center;font:inherit;letter-spacing:inherit;line-height:inherit;pointer-events:none;}
+#widgetGrid.grid-layout .control-widget .control-toggle{padding:17px 4px 3px!important;min-height:0!important;}
+#widgetGrid.sort-mode .control-widget .card-top{z-index:4;}
+
+
+/* Only the 2-second shortcut hides pin assignment. The standard editor is unchanged. */
+body.ut-quick-widget-settings #widgetEditor .ut-pin-field,
+body.ut-quick-widget-settings #widgetEditor #utButtonTargetField,
+body.ut-quick-widget-settings #widgetEditor #utButtonGPIOField,
+body.ut-quick-widget-settings #widgetEditor #nativeTokenField,
+body.ut-quick-widget-settings #widgetEditor [data-pin-picker],
+body.ut-quick-widget-settings #widgetEditor #addFlowerMetric,
+body.ut-quick-widget-settings #widgetEditor [data-remove-flower],
+body.ut-quick-widget-settings #widgetEditor .led-pin-inline {display:none!important}
+body.ut-quick-widget-settings #widgetEditor #flowerMetricList .ut-pin-open{display:none!important}
+
+
+/* Disable the browser's text selection and copy callout on indicator surfaces only.
+   Actual form inputs and editable content remain selectable. */
+#widgetGrid .widget-card,
+#widgetGrid .widget-card *:not(input):not(textarea):not(select):not(option):not([contenteditable]):not([contenteditable] *) {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+#widgetGrid .widget-card input,
+#widgetGrid .widget-card textarea,
+#widgetGrid .widget-card select,
+#widgetGrid .widget-card [contenteditable],
+#widgetGrid .widget-card [contenteditable] * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+
+/* Hardware token management — owner only; scoped to the project editor. */
+#utHardwareTokenSection[hidden]{display:none!important}
+.ut-hardware-token-line{display:flex;align-items:stretch;gap:8px;direction:ltr}
+.ut-hardware-token-line input{min-width:0;flex:1;font-family:monospace;font-size:12px;text-align:left;user-select:text!important;-webkit-user-select:text!important}
+.ut-hardware-token-line button{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:9px}
+.ut-rotate-token-warning{font-size:12px;line-height:1.9;color:#e6f1fa}
+.ut-rotate-token-warning strong{color:#ffb87d}
+
+
+#projectGrid.project-actions-visible .project-card:not([data-ut-shared="true"]) .project-meta .actions{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;width:100%!important;
+}
+#projectGrid.project-actions-visible .project-card:not([data-ut-shared="true"]) .project-meta .actions>.iconbtn{
+ grid-area:auto!important;grid-row:auto!important;grid-column:auto!important;min-width:0!important;
+ width:100%!important;height:38px!important;min-height:38px!important;display:grid!important;
+ place-items:center!important;padding:0!important;position:relative;z-index:3;
+ touch-action:manipulation;cursor:pointer;border-radius:10px!important;font-size:20px!important;
+}
+#projectGrid .project-card .project-meta .actions .project-edit-btn{order:1}
+#projectGrid .project-card .project-meta .actions .ut-template-share-btn{order:2}
+#projectGrid .project-card .project-meta .actions .project-duplicate-btn{order:3}
+#projectGrid .project-card .project-meta .actions .project-delete-btn{order:4}
+#projectGrid .project-card .project-meta .actions .iconbtn svg{width:23px;height:23px;display:block}
+@container (max-width:125px){
+ #projectGrid.project-actions-visible .project-card:not([data-ut-shared="true"]) .project-meta .actions{gap:3px!important}
+ #projectGrid.project-actions-visible .project-card:not([data-ut-shared="true"]) .project-meta .actions>.iconbtn{height:29px!important;min-height:29px!important;font-size:16px!important;border-radius:7px!important}
+ #projectGrid .project-card .project-meta .actions .iconbtn svg{width:19px;height:19px}
+}
+
+
+/* Project editor: readable values on narrow screens without changing stored metrics. */
+#projectEditor #utHardwareTokenSection:not([hidden]){display:block!important;min-width:0}
+#projectEditor .ut-hardware-token-line{display:flex;flex-wrap:wrap;direction:ltr;gap:8px;width:100%}
+#projectEditor .ut-hardware-token-line input{flex:1 1 190px;width:100%;max-width:100%;box-sizing:border-box;min-width:0}
+#projectEditor .ut-hardware-token-line button{flex:1 1 auto;min-height:42px;max-width:100%}
+#projectEditor #projectExtraMetrics{min-width:0;width:100%}
+#projectEditor details.ut-project-metric-row{max-width:100%;min-width:0}
+#projectEditor details.ut-project-metric-row[open]>.ut-project-metric-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0;overflow:visible}
+#projectEditor details.ut-project-metric-row>.ut-project-metric-fields>.field{min-width:0;overflow-wrap:anywhere}
+#projectEditor details.ut-project-metric-row>.ut-project-metric-fields input,
+#projectEditor details.ut-project-metric-row>.ut-project-metric-fields select,
+#projectEditor details.ut-project-metric-row>.ut-project-metric-fields button{max-width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:420px){#projectEditor details.ut-project-metric-row[open]>.ut-project-metric-fields{grid-template-columns:minmax(0,1fr)}}
+#projectEditor>.ut-confirm-mask{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center}
+
+
+/* Keep the stored input and relay widget titles for persistence, not in rule editors. */
+#utInputAutomationDialog .ut-input-private-title,
+#utRelayDialog .ut-relay-private-title {display:none!important}
+/* Advanced Automation: show the saved widget name on its face. */
+#widgetGrid .ut-advanced-widget-face{display:flex!important;flex-direction:column!important;gap:3px!important}
+#widgetGrid .ut-advanced-widget-face .ut-advanced-face-name{display:block!important;max-width:100%;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;font-size:clamp(9px,2.4vw,13px);font-weight:750;color:#c5fff3;text-align:center}
+#utAutomationWidgetNameDialog{direction:rtl;width:min(380px,calc(100vw - 28px));background:linear-gradient(145deg,#113e4a,#081d30);border:1px solid #35cdbd;border-radius:16px;color:#e5fffa;padding:20px;box-shadow:0 20px 60px #0009}
+#utAutomationWidgetNameDialog::backdrop{background:#00131eb3;backdrop-filter:blur(4px)}
+#utAutomationWidgetNameDialog .ut-widget-rename-form{display:grid;gap:12px}
+#utAutomationWidgetNameDialog h3{margin:0;color:#afffec}
+#utAutomationWidgetNameDialog label{font-size:13px}
+#utAutomationWidgetNameDialog input{box-sizing:border-box;width:100%;border:1px solid #338f92;border-radius:10px;background:#082936;color:white;padding:11px;font:inherit}
+#utAutomationWidgetNameDialog .ut-widget-rename-actions{display:flex;gap:8px;justify-content:flex-end}
+#utAutomationWidgetNameDialog button{border:1px solid #2c8e96;border-radius:10px;background:#163e4d;color:#e3fff8;padding:9px 18px;font:inherit;cursor:pointer}
+#utAutomationWidgetNameDialog button[data-save]{background:#19bba9;color:#062e32;border-color:#49ead6;font-weight:800}
+#utAutomationWidgetNameStatus{margin:0;color:#ffd3d7}#utAutomationWidgetNameStatus:empty{display:none}
+
+
+/* User-selected position of Value + unit. Keeps both together and inside the widget. */
+.value-widget-card.ut-value-text-positioned{position:relative!important}
+.widget-grid:not(.sort-mode) .value-widget-card.ut-value-text-positioned .value-line{
+ position:absolute!important;z-index:2!important;left:8px!important;right:8px!important;
+ width:auto!important;max-width:calc(100% - 16px)!important;height:auto!important;
+ min-height:0!important;flex:0 0 auto!important;margin:0!important;padding:0!important;
+ transform:translateY(-50%);top:52%;align-items:center!important;
+ overflow:hidden!important;pointer-events:none;
+}
+/* Anchor top row to the actual inner top edge instead of a percentage of card height. */
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position^="top-"] .value-line{top:5px!important;transform:none!important}
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position^="middle-"] .value-line{top:53%!important}
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position^="bottom-"] .value-line{top:78%!important}
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position$="-left"] .value-line{justify-content:flex-start!important}
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position$="-center"] .value-line{justify-content:center!important}
+.widget-grid:not(.sort-mode) .value-widget-card[data-value-text-position$="-right"] .value-line{justify-content:flex-end!important}
+.value-widget-card.ut-value-text-positioned .value-line .value,
+.value-widget-card.ut-value-text-positioned .value-line .unit{max-height:100%!important}
+#valueTextPosition{width:100%;border:1px solid #337c83;border-radius:10px;background:#142b38;color:#dbfff9;padding:9px;font:inherit}
+/* ULTRA TECH V5: Free the central drag handle while arranging Value widgets.
+   Hide only the visual reading and its unit; keep all data, controls and saved positioning. */
+#widgetGrid.sort-mode .value-widget-card > .value-line {
+  display:none!important;
+}
+
+
+/* Four setting controls share a single row; no changes to their underlying IDs. */
+.ut-widget-data-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:end;margin:8px 0 12px;direction:rtl}
+.ut-widget-data-controls[hidden],.ut-widget-setting-slot[hidden]{display:none!important}
+.ut-widget-setting-slot{min-width:0;align-self:stretch}
+.ut-widget-setting-slot>.field{margin:0!important;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.ut-widget-setting-slot .field label{font-size:11px;line-height:1.35;min-height:30px;text-align:center;display:flex;align-items:center;justify-content:center;margin:0!important}
+.ut-widget-setting-slot :is(input,select,.ut-pin-open,.ut-precision-trigger){width:100%;min-width:0;max-width:100%;height:39px;min-height:39px;box-sizing:border-box;font-size:12px!important;text-align:center;margin:0!important}
+.ut-widget-setting-slot .ut-pin-open{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:3px!important}
+.ut-widget-setting-slot .field[hidden]{display:none!important}
+.ut-widget-data-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ut-widget-data-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ut-precision-picker{position:relative;width:100%;min-width:0}
+.ut-precision-picker .ut-precision-native{display:none!important}
+.ut-precision-trigger{background:linear-gradient(145deg,#173e49,#10303e)!important;color:#d9fffa!important;border:1px solid #35c9ba!important;border-radius:9px!important;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(58,205,186,.14)}
+.ut-precision-trigger::after{content:'⌄';margin-inline-start:5px;color:#65ebd5}
+.ut-precision-popup{position:fixed;z-index:2147483600;background:#0d2835;border:1px solid #38cbb8;border-radius:11px;box-shadow:0 12px 30px rgba(0,0,0,.45);padding:4px;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+.ut-precision-option{display:block;width:100%;border:0;background:transparent;border-radius:7px;padding:9px;color:#dcfcf8;text-align:center;cursor:pointer;font:inherit}
+.ut-precision-option.selected,.ut-precision-option:hover{background:#155955;color:#81ffe4}
+.ut-widget-data-controls .ut-precision-trigger:focus-visible{outline:2px solid #91ffe7;outline-offset:2px}
+@media(max-width:410px){.ut-widget-data-controls{gap:4px}.ut-widget-setting-slot .field label{font-size:10px}.ut-widget-setting-slot :is(input,select,.ut-pin-open,.ut-precision-trigger){font-size:11px!important}}
+ .ut-numeric-unit-label{text-align:center;font-size:11px;color:#90d9d3;line-height:1.2;padding-top:2px;pointer-events:none}
+
+
+/* Value image must never clip or intercept arrange-mode controls.
+   In normal display mode the image remains clipped to the card. */
+#widgetGrid.sort-mode .value-widget-card.ut-value-image-enabled {
+  clip-path:none!important;
+  overflow:visible!important;
+}
+#widgetGrid.sort-mode .value-widget-card .ut-value-image,
+#widgetGrid.sort-mode .value-widget-card .ut-value-image-error {
+  display:none!important;pointer-events:none!important;
+}
+#widgetGrid.sort-mode .value-widget-card .card-top {
+  position:relative!important;z-index:110!important;
+  pointer-events:none!important;
+}
+#widgetGrid.sort-mode .value-widget-card .actions {
+  pointer-events:none!important;
+}
+#widgetGrid.sort-mode .value-widget-card .edit-widget-btn,
+#widgetGrid.sort-mode .value-widget-card .delete-widget-btn,
+#widgetGrid.sort-mode .value-widget-card .duplicate-widget-btn {
+  display:grid!important;z-index:120!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+}
+#widgetGrid.sort-mode .value-widget-card .value-line,
+#widgetGrid.sort-mode .value-widget-card .grid-card-spacer,
+#widgetGrid.sort-mode .value-widget-card .card-title {
+  pointer-events:none!important;
+}
+
+
+/* Keep the copy/duplicate button anchored to the CARD, not its header.
+   Earlier image-layer fix accidentally made .card-top positioned. */
+#widgetGrid.sort-mode .value-widget-card {position:relative!important;}
+#widgetGrid.sort-mode .value-widget-card .card-top {
+  position:static!important; z-index:auto!important; pointer-events:none!important;
+}
+#widgetGrid.sort-mode .value-widget-card .actions {display:contents!important;position:static!important;pointer-events:none!important;}
+#widgetGrid.sort-mode .value-widget-card .duplicate-widget-btn {
+  position:absolute!important; top:auto!important; bottom:6px!important;
+  right:6px!important; left:auto!important; z-index:150!important;
+  display:grid!important;pointer-events:auto!important;touch-action:manipulation!important;
+}
+#widgetGrid.sort-mode .value-widget-card .edit-widget-btn,
+#widgetGrid.sort-mode .value-widget-card .delete-widget-btn {
+  position:absolute!important;top:6px!important;bottom:auto!important;z-index:150!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+}
+/* Position selector and LED control on a single responsive row. */
+#widgetEditor .ut-value-led-position-row {
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  gap:8px;align-items:start;margin:7px 0;
+}
+#widgetEditor .ut-value-led-position-row>.field{min-width:0;margin:0!important;}
+#widgetEditor .ut-value-led-position-row .led-inline-row{display:flex;flex-wrap:nowrap;gap:4px;min-width:0;align-items:center;}
+#widgetEditor .ut-value-led-position-row .led-toggle-label{padding:3px 4px;gap:3px;min-width:0;}
+#widgetEditor .ut-value-led-position-row .led-pin-inline{flex:1 1 58px;min-width:0;padding:3px;gap:3px;}
+#widgetEditor .ut-value-led-position-row .led-pin-inline label{font-size:8px;}
+#widgetEditor .ut-value-led-position-row .led-pin-inline .ut-pin-open{min-width:0;width:100%;padding-inline:3px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#widgetEditor .ut-value-led-position-row .ut-value-text-position-setting label{font-size:11px;line-height:1.3;}
+#widgetEditor .ut-value-led-position-row #valueTextPosition{width:100%;min-width:0;max-width:100%;padding:7px 4px;font-size:11px;}
+#widgetEditor .ut-value-led-position-row .ut-value-text-position-setting small{display:none;}
+@media(max-width:390px){
+ #widgetEditor .ut-value-led-position-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;}
+ #widgetEditor .ut-value-led-position-row .led-icon{display:none;}
+ #widgetEditor .ut-value-led-position-row .led-switch{width:23px;flex-basis:23px;}
+ #widgetEditor .ut-value-led-position-row .led-copy strong{font-size:9px;}
+ #widgetEditor .ut-value-led-position-row .led-pin-inline label{display:none;}
+}
+/* Same design language as the LED switch; original checkbox remains the data source. */
+#widgetEditor .ut-value-image-toggle{
+ position:relative;display:flex;align-items:center;gap:8px;min-height:38px;
+ padding:7px 11px;background:linear-gradient(145deg,#173b43,#102839);
+ color:#dafcf6;border:1px solid #347f7f;border-radius:11px;
+ cursor:pointer;box-sizing:border-box;
+}
+#widgetEditor .ut-value-image-toggle:has(input:checked){border-color:#35d0ba;background:#16443f;box-shadow:inset 0 0 0 1px #35d0ba2b;}
+#widgetEditor .ut-value-image-toggle input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+#widgetEditor .ut-value-image-toggle:focus-within{outline:2px solid #66e9d8;outline-offset:2px;}
+#widgetEditor .ut-value-image-toggle strong{font-size:12px;flex:1;}
+#widgetEditor .ut-value-image-toggle-icon{color:#7ed9cb;font-size:19px;}
+#widgetEditor .ut-value-image-switch{position:relative;width:38px;height:22px;border-radius:99px;background:#40516a;border:1px solid #53647b;flex:0 0 38px;transition:background .16s;}
+#widgetEditor .ut-value-image-switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:#e5edf5;border-radius:50%;box-shadow:0 1px 3px #0006;transition:transform .16s;}
+#widgetEditor .ut-value-image-toggle:has(input:checked) .ut-value-image-switch{background:#1baf90;border-color:#50dcc4;}
+#widgetEditor .ut-value-image-toggle:has(input:checked) .ut-value-image-switch::after{transform:translateX(16px);background:white;}
+
+
+/* Changes scoped ONLY to the Menu widget. */
+#widgetGrid .ut-menu-widget::before,
+.widget-grid .ut-menu-widget::before { content:none!important;display:none!important; }
+#widgetGrid .ut-menu-widget .card-top > .card-title,
+.widget-grid .ut-menu-widget .card-top > .card-title {
+  display:block!important;visibility:visible!important;opacity:1!important;
+  color:#d5f8f3!important;font-weight:750!important;font-size:clamp(11px,calc(13px*var(--grid-scale,1)),16px)!important;
+  line-height:1.35!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#widgetGrid .ut-menu-widget .card-top {min-height:17px;flex-shrink:0;}
+/* Portal popup is positioned against its own trigger, never a bottom sheet. */
+.ut-menu-overlay.ut-menu-popover{position:fixed!important;inset:0!important;display:block!important;background:rgba(2,12,19,.38)!important;animation:none!important;z-index:2147482000!important;}
+.ut-menu-overlay.ut-menu-popover>.ut-menu-panel{
+  position:fixed!important;box-sizing:border-box!important;margin:0!important;
+  max-width:none!important;min-width:0!important;max-height:none!important;
+  border-radius:14px!important;animation:none!important;box-shadow:0 12px 40px rgba(0,0,0,.7)!important;
+}
+.ut-menu-overlay.ut-menu-popover .ut-menu-panel-head{padding:9px 12px 8px;}
+.ut-menu-overlay.ut-menu-popover .ut-menu-panel-list{min-height:0;padding:8px;overflow-y:auto;}
+
+
+/* Truly opaque terminal: solid backgrounds at every visible layer, regardless of earlier gradients. */
+.terminal-widget[data-ut-terminal-opaque="1"]{
+  --ut-terminal-solid:#05090e;
+  --ut-terminal-input-solid:#0b1728;
+  background:var(--ut-terminal-solid)!important;
+  background-color:var(--ut-terminal-solid)!important;
+  background-image:none!important;
+  opacity:1!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  isolation:isolate;
+}
+.terminal-widget[data-ut-terminal-opaque="1"][data-ut-terminal-theme="ultra"]{--ut-terminal-solid:#082c35;--ut-terminal-input-solid:#0b303a}
+.terminal-widget[data-ut-terminal-opaque="1"][data-ut-terminal-theme="ocean"]{--ut-terminal-solid:#0b2548;--ut-terminal-input-solid:#102e50}
+.terminal-widget[data-ut-terminal-opaque="1"][data-ut-terminal-theme="graphite"]{--ut-terminal-solid:#272c35;--ut-terminal-input-solid:#303743}
+.terminal-widget[data-ut-terminal-opaque="1"] .terminal-screen,
+.terminal-widget[data-ut-terminal-opaque="1"] .card-top,
+.terminal-widget[data-ut-terminal-opaque="1"] .terminal-tools,
+.terminal-widget[data-ut-terminal-opaque="1"] .terminal-compose{
+  background:var(--ut-terminal-solid)!important;
+  background-color:var(--ut-terminal-solid)!important;
+  background-image:none!important;
+  opacity:1!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.terminal-widget[data-ut-terminal-opaque="1"] .terminal-command{
+  background:var(--ut-terminal-input-solid)!important;
+  background-color:var(--ut-terminal-input-solid)!important;
+  background-image:none!important;
+  opacity:1!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+/* Clearly visible large switch with explicit state text. */
+.ut-terminal-opaque-toggle{position:relative;min-height:64px;gap:12px;padding:12px 14px!important;border:2px solid #347e80!important;border-radius:14px!important;background:#102e3c!important;user-select:none;-webkit-user-select:none;transition:border-color .15s,background .15s}
+.ut-terminal-opaque-label{display:flex;flex-direction:column;gap:4px;font-size:15px!important;color:#e8fffa!important}
+.ut-terminal-opaque-label small{font-size:11px;font-weight:400;color:#9cc8c7;line-height:1.45}
+.ut-terminal-opaque-status{flex:none;min-width:42px;text-align:center;font-size:12px;font-weight:800;color:#b1bfcc}
+.ut-terminal-opaque-status:before{content:"إيقاف"}
+.ut-terminal-opaque-track{flex:0 0 58px!important;width:58px!important;height:32px!important;border-radius:99px;background:#4b6172!important;border:2px solid #94a6b1!important;box-shadow:inset 0 2px 6px #0006;transition:background .15s,border-color .15s}
+.ut-terminal-opaque-track:after{width:24px!important;height:24px!important;top:2px!important;right:2px!important;background:#fff!important;box-shadow:0 2px 5px #0008;transition:transform .15s}
+.ut-terminal-opaque-toggle:focus-within{border-color:#39d9c0!important}
+.ut-terminal-opaque-toggle input:checked ~ .ut-terminal-opaque-status{color:#7df3db}
+.ut-terminal-opaque-toggle input:checked ~ .ut-terminal-opaque-status:before{content:"تفعيل"}
+.ut-terminal-opaque-toggle input:checked ~ .ut-terminal-opaque-track{background:#0fa88e!important;border-color:#70f5dd!important}
+.ut-terminal-opaque-toggle input:checked ~ .ut-terminal-opaque-track:after{transform:translateX(-26px)!important}
+.ut-terminal-opaque-toggle:focus-within{outline:2px solid #9af9e6;outline-offset:3px}
+@media(max-width:370px){.ut-terminal-opaque-toggle{gap:7px;padding:10px!important}.ut-terminal-opaque-label{font-size:13px!important}.ut-terminal-opaque-track{flex-basis:54px!important;width:54px!important}.ut-terminal-opaque-toggle input:checked ~ .ut-terminal-opaque-track:after{transform:translateX(-22px)!important}}
+
+
+/* Terminal opaque mode: last CSS override, no transparency on face or its contents */
+#widgetGrid .terminal-widget[data-ut-terminal-opaque="1"] {
+  background:var(--ut-terminal-solid,#05090e)!important;
+  background-color:var(--ut-terminal-solid,#05090e)!important;
+  background-image:none!important; opacity:1!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#widgetGrid .terminal-widget[data-ut-terminal-opaque="1"] :is(.card-top,.terminal-screen,.terminal-tools,.terminal-compose){
+  background:var(--ut-terminal-solid,#05090e)!important;
+  background-image:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;opacity:1!important;
+}
+#widgetGrid .terminal-widget[data-ut-terminal-opaque="1"] .terminal-command{
+  background:var(--ut-terminal-input-solid,#0b1728)!important;
+  background-image:none!important;backdrop-filter:none!important;
+}
+/* Switch must be visible even on older Android webviews without :has() */
+#utTerminalThemeFields .ut-terminal-opaque-toggle{display:flex!important;position:relative!important;min-height:64px!important;opacity:1!important;visibility:visible!important}
+#utTerminalThemeFields .ut-terminal-opaque-track{display:block!important;opacity:1!important;visibility:visible!important}
+#utTerminalThemeFields #utTerminalOpaque:checked ~ .ut-terminal-opaque-track{background-color:#0fa88e!important;border-color:#70f5dd!important}
+#utTerminalThemeFields #utTerminalOpaque:checked ~ .ut-terminal-opaque-status:before{content:"مفعّل"!important}
+#utTerminalThemeFields #utTerminalOpaque:not(:checked) ~ .ut-terminal-opaque-status:before{content:"متوقف"!important}
+
+
+/* "Blend into background": remove the widget's visible shell, not its contents.
+   Applies only to this Terminal with the saved option ON and outside arrange mode.
+   The original card remains available during arrangement for drag/resize. */
+#widgetGrid:not(.sort-mode) .widget-card.terminal-widget[data-ut-terminal-blend="1"]{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-color:transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+#widgetGrid:not(.sort-mode) .widget-card.terminal-widget[data-ut-terminal-blend="1"]::before,
+#widgetGrid:not(.sort-mode) .widget-card.terminal-widget[data-ut-terminal-blend="1"]::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+/* Only remove the OUTER widget shell and auxiliary bars.
+   The inner terminal-screen MUST retain its original theme background,
+   border, radius and scroll behavior. */
+#widgetGrid:not(.sort-mode) .terminal-widget[data-ut-terminal-blend="1"] .card-top,
+#widgetGrid:not(.sort-mode) .terminal-widget[data-ut-terminal-blend="1"] .terminal-tools,
+#widgetGrid:not(.sort-mode) .terminal-widget[data-ut-terminal-blend="1"] .terminal-compose{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+/* Preserve the entire message screen appearance; no blend overrides on .terminal-screen. */
+/* Input and action buttons keep their own affordance: they remain usable. */
+#utTerminalThemeFields .ut-terminal-opaque-toggle{cursor:pointer!important}
+#utTerminalThemeFields .ut-terminal-opaque-label{font-size:15px!important}
+#utTerminalThemeFields .ut-terminal-opaque-track{width:58px!important;height:32px!important;flex-basis:58px!important}

@@ -1,0 +1,19 @@
+
+/* Vibrant identical ULTRA TECH hues used by Advanced Automation */
+#utRelayDialog,#utInputAutomationDialog{background:linear-gradient(145deg,#0d3542,#091d2d 80%)!important;border-color:#27b9b1!important;color:#e3fffb!important}
+#utRelayDialog .ut-auto-header,#utInputAutomationDialog .ut-auto-header{background:linear-gradient(110deg,#116261,#0e3447)!important;border-bottom-color:#2bb6aa!important}
+#utRelayDialog .ut-auto-header h3,#utInputAutomationDialog .ut-auto-header h3{color:#ebfffc!important}
+#utRelayDialog section,#utInputAutomationDialog .ut-auto-section{background:linear-gradient(130deg,#103c49,#0b293b)!important;border-color:#287e86!important}
+#utRelayDialog #utRelayRules .ut-r-rule,#utInputAutomationDialog #utInputRows .ut-input-row{background:linear-gradient(125deg,#0e3541,#102b37)!important;border:1px solid #267f85!important;box-shadow:0 5px 14px #0000001c!important}
+#utRelayDialog #utRelayRules .ut-r-rule>strong,#utInputAutomationDialog #utInputRows .ut-input-row-head strong{color:#e3fffb!important}
+#utRelayDialog #utRelayRules .ut-r-rule button,#utInputAutomationDialog #utInputRows .ut-input-row-head button{background:#153c48!important;border-color:#3aaca8!important;color:#e2fffb!important;font-weight:750!important;box-shadow:none!important}
+#utRelayDialog #utRelayRules .ut-r-rule button[aria-pressed=true],#utInputAutomationDialog #utInputRows .ut-input-row-head .ut-input-toggle:has(input:checked){background:#137d51!important;border-color:#37d891!important;color:white!important}
+#utRelayDialog #utRelayRules .ut-r-rule button[aria-pressed=false],#utInputAutomationDialog #utInputRows .ut-input-row-head .ut-input-toggle:has(input:not(:checked)){background:#a33342!important;border-color:#f26d80!important;color:white!important}
+#utRelayDialog #utRelayRules .ut-r-rule button.ut-r-danger,#utInputAutomationDialog #utInputRows .ut-input-row-head .ut-input-row-delete{background:#552937!important;border-color:#b55e70!important;color:#ffdce0!important}
+#utRelayDialog .ut-r-primary,#utRelayDialog #utRelayNew,#utInputAutomationDialog #utInputAddRow,#utInputAutomationDialog button[type=submit]{background:#16b7a8!important;color:#092c30!important;border-color:#34dece!important;font-weight:800!important}
+#utInputAutomationStatus{border-radius:10px;padding:8px 11px;line-height:1.55;border:1px solid transparent;min-height:0}
+#utInputAutomationStatus:empty{display:none}
+#utInputAutomationStatus[data-state=pending]{background:#163748;border-color:#4b98b7;color:#d4f4ff!important}
+#utInputAutomationStatus[data-state=accepted]{background:#123d32;border-color:#37d891;color:#c5ffdf!important}
+#utInputAutomationStatus[data-state=error]{background:#492b37;border-color:#e17b89;color:#ffe1e7!important}
+#utInputAutomationStatus[data-state=offline]{background:#453b27;border-color:#bfa052;color:#ffedc5!important}

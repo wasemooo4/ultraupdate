@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<link rel="preload" as="script" href="./core/scripts/legacy-02.js?v=39835e428863">
+
+<link rel="preload" as="script" href="./core/scripts/legacy-01.js?v=5c41a9b82275">
+<link rel="preload" as="script" href="./qr-vendor.js?v=a952d961a8ae">
+
+<meta charset="utf-8"/>
+<meta name="ultra-tech-build" content="20261111-ui-complete"/>
+<link rel="stylesheet" href="./core/styles-bundles/ultra-styles-all.css?v=85917ab6a09a">
+<meta content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#101827" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Ultra Tech" name="apple-mobile-web-app-title"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<link href="./manifest.webmanifest" rel="manifest"/>
+<link href="./icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="./icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<title>شركة آلترا تك</title>
+
+<script src="./core/scripts/legacy-00.js?v=b2f963a551ce"></script>
+
+</head>
+<body>
+<header>
+<div class="brand ultra-topbar">
+<img alt="UltraTech" class="logo" src="./assets/ultratech-logo.jpg"/>
+<div class="brand-copy"><h1>شركة آلترا تك</h1><h2 class="project-top-title" id="sectionTitle"></h2></div>
+<div class="topbar-project-actions">
+<button aria-label="ترتيب المؤشرات" class="sortbtn" hidden="" id="sortModeBtn" title="ترتيب المؤشرات" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="5" cy="6" r="1"></circle><circle cx="5" cy="12" r="1"></circle><circle cx="5" cy="18" r="1"></circle><path d="M10 6h9M10 12h9M10 18h9"></path></svg></button>
+<button aria-label="رجوع" class="backbtn" hidden="" id="backBtn" title="رجوع" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6M9 12h11"></path></svg></button>
+<button aria-label="ترتيب المشاريع" class="sortbtn" hidden="" id="projectLayoutBtn" title="ترتيب المشاريع" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="7" rx="1.2" width="7" x="3.5" y="3.5"></rect><rect height="7" rx="1.2" width="7" x="13.5" y="3.5"></rect><rect height="7" rx="1.2" width="7" x="3.5" y="13.5"></rect><rect height="7" rx="1.2" width="7" x="13.5" y="13.5"></rect></svg></button>
+<button aria-label="إضافة مشروع" class="fab topbar-add-btn" hidden="" id="addBtn" title="إضافة مشروع" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button>
+
+<div class="header-tools">
+<button aria-expanded="false" aria-haspopup="true" aria-label="القائمة" class="tools-trigger" id="toolsMenuBtn" type="button">⋮</button>
+<div class="tools-menu" hidden="" id="toolsMenu">
+<button id="restoreQRBtn" type="button"><span aria-hidden="true" class="menu-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><path d="M14 14h3v3h-3zM20 14v2M17 20h4M20 18v3"></path></svg></span><span>إضافة مشروع عبر QR</span></button>
+<button id="pasteRestoreBtn" type="button"><span aria-hidden="true" class="menu-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M8 5 3 12l5 7M16 5l5 7-5 7M14 4l-4 16"></path></svg></span><span>إضافة مشروع عبر كود JSON</span></button>
+<button id="remoteRestoreBtn" type="button"><span aria-hidden="true" class="menu-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 8.5 4.75 4.75 0 0 0 7 18Z"></path><path d="M12 11v8m-3-3 3 3 3-3"></path></svg></span><span>إضافة مشروع عبر الإنترنت</span></button>
+<button class="backup-action" id="backupBtn" type="button"><span aria-hidden="true" class="menu-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H10l2 2h5.5A2.5 2.5 0 0 1 20 10.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5Z"></path><path d="M12 17V10m-3 3 3-3 3 3"></path></svg></span><span>نسخ احتياطي لمشاريعي</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="section-head" hidden="" id="sectionHead"></div>
+</header>
+<main>
+<section class="grid" id="projectGrid"></section>
+<dialog id="utAddTabDialog" aria-labelledby="utAddTabTitle">
+<div class="ut-tab-modal-head"><div class="ut-tab-modal-icon" aria-hidden="true">＋</div><div><h3 id="utAddTabTitle">إضافة تبويب جديد</h3><p class="ut-tab-subtitle">أنشئ مساحة مستقلة لمؤشرات مشروعك</p></div></div>
+<form class="ut-tab-form" id="utAddTabForm" method="dialog"><label for="utNewTabName">اسم التبويب</label><input id="utNewTabName" maxlength="30" autocomplete="off" placeholder="مثلاً: الطاقة الشمسية" required><div class="ut-tab-modal-actions"><button type="button" id="utCancelNewTab">إلغاء</button><button type="submit">إضافة التبويب</button></div></form>
+</dialog>
+<nav aria-label="تبويبات المشروع" class="project-tabs" hidden="" id="projectTabs"></nav>
+<section class="widget-grid" hidden="" id="widgetGrid"></section>
+<section aria-label="إعدادات المؤشرات" class="layout-controls" id="layoutControls">
+<input id="layoutScale" type="hidden" value="100"><span id="layoutScaleValue" hidden>100%</span>
+
+<div class="layout-control"><label for="utValueScale">حجم القيم <strong id="utValueScaleLabel">100%</strong></label><input id="utValueScale" max="200" min="50" step="5" type="range" value="100"/></div>
+<div class="layout-control"><label for="utTextScale">حجم النصوص <strong id="utTextScaleLabel">100%</strong></label><input id="utTextScale" max="200" min="50" step="5" type="range" value="100"/></div>
+</section>
+<section aria-label="تخطيط المشاريع" class="project-layout-controls" id="projectLayoutControls">
+<div class="project-layout-guide">
+<h3>طريقة ترتيب المشاريع وتغيير أحجامها</h3>
+<p><strong>اضغط مطولاً على المشروع لتغيير حجمه:</strong> أبقِ إصبعك أو مؤشر الفأرة على المشروع لحظة قصيرة حتى تظهر مقابض تغيير الحجم حوله. تظهر المقابض للمشروع المحدد فقط، وتختفي عند اختيار مشروع آخر أو إنهاء وضع الترتيب.</p>
+<p><strong>لتغيير مكان المشروع:</strong> اسحب مقبض التحريك <b class="project-guide-grip">✥</b> الموجود أعلى بطاقة المشروع، ثم حرّكه إلى المكان المطلوب على الشبكة واتركه لتثبيته.</p>
+<p><strong>لتغيير حجم المشروع:</strong> بعد ظهور المقابض بالضغط المطوّل، اسحب المقبض الموجود في منتصف الحافة العلوية أو السفلية لتغيير الارتفاع، أو المقبض الموجود في منتصف الحافة اليمنى أو اليسرى لتغيير العرض. يمكنك تعديل الحجم من أكثر من حافة حتى تصل إلى المساحة المناسبة.</p>
+<p><strong>الحفظ التلقائي:</strong> تُحفظ مواقع المشاريع وأحجامها تلقائياً بعد كل عملية تحريك أو تغيير حجم، لذلك لا تحتاج إلى الضغط على زر حفظ.</p>
+<p class="project-guide-note">ملاحظة: ابدأ أولاً بتفعيل وضع «ترتيب المشاريع». وعند الانتهاء اضغط علامة ✓ لإنهاء الترتيب وإخفاء المقابض.</p>
+</div>
+</section>
+</main>
+<section aria-labelledby="transferTitle" aria-modal="true" class="transfer-page" hidden="" id="transferPage" role="dialog">
+<div class="transfer-panel">
+<div class="transfer-head"><h2 id="transferTitle">مشاركة النسخة الاحتياطية</h2><button class="backbtn" id="transferBack" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"></path></svg><span>رجوع</span></button></div>
+<p class="transfer-help" id="transferHelp">انسخ النص الكامل أدناه وأرسله إلى الجهاز الآخر، ثم الصقه في صفحة الاستعادة هناك.</p>
+<textarea autocapitalize="off" autocomplete="off" class="transfer-area" id="transferText" spellcheck="false"></textarea>
+<div class="transfer-actions" id="backupActions"><button class="btn primary" id="copyBackup" type="button">نسخ الكود</button><button class="btn secondary" id="downloadBackup" type="button">تنزيل JSON</button></div>
+<div hidden="" id="importOptions" style="margin-top:12px;padding:12px;border:1px solid #35516d;border-radius:12px;background:#14243a">
+<div class="field" style="margin:0"><label for="importStrategy">طريقة الاستيراد</label><select id="importStrategy"><option value="merge">إضافة المشاريع دون حذف الحالية</option><option value="replace-matching">استبدال المشروع المطابق بالمعرّف</option><option value="replace-all">استبدال جميع المشاريع الحالية</option></select></div>
+<p class="transfer-help" id="importSummary" style="margin:9px 0 0"></p>
+</div>
+<div class="transfer-actions" hidden="" id="restoreActions"><button class="btn primary" id="applyRestore" type="button">استيراد النسخة</button><button class="btn secondary" id="clearRestore" type="button">مسح النص</button></div>
+</div>
+</section>
+<section aria-labelledby="qrShareTitle" aria-modal="true" class="qr-transfer-overlay" hidden="" id="qrShareOverlay" role="dialog">
+<div class="qr-transfer-card"><div class="qr-transfer-top"><h2 id="qrShareTitle">مشاركة عبر QR</h2><button class="backbtn" id="qrShareClose" type="button">إغلاق ×</button></div>
+<p class="qr-transfer-desc" id="qrShareHelp">اعرض الرمز المتحرك أمام كاميرا الجهاز المستقبل. سيقوم التطبيق بتقسيم النسخة وتجميعها تلقائياً.</p>
+<div class="qr-stage"><canvas aria-label="رمز QR متحرك" height="600" id="qrShareCanvas" width="600"></canvas></div>
+<div class="qr-progress"><span id="qrShareProgress"></span></div><div class="qr-count" id="qrShareCount">0 / 0</div>
+<div class="qr-controls"><button class="btn primary" id="qrSharePause" type="button">إيقاف مؤقت</button><button class="btn secondary" id="qrShareRestart" type="button">إعادة من البداية</button></div></div>
+</section>
+<section aria-labelledby="qrScanTitle" aria-modal="true" class="qr-transfer-overlay" hidden="" id="qrScanOverlay" role="dialog">
+<div class="qr-transfer-card"><div class="qr-transfer-top"><h2 id="qrScanTitle">استعادة عبر QR</h2><button class="backbtn" id="qrScanClose" type="button">إغلاق ×</button></div>
+<p class="qr-transfer-desc">ستفتح الكاميرا تلقائياً. وجّهها نحو رموز QR المتحركة على الجهاز الآخر واتركها مفتوحة حتى يكتمل استقبال جميع الأجزاء.</p>
+<div class="qr-video-wrap"><video id="qrScanVideo" muted="" playsinline=""></video></div>
+<div class="qr-progress"><span id="qrScanProgress"></span></div><div class="qr-count" id="qrScanCount">بانتظار أول رمز</div>
+<div class="qr-scan-status" id="qrScanStatus">سيطلب التطبيق إذن استخدام الكاميرا. يلزم تشغيل التطبيق عبر HTTPS أو ضمن تطبيق يدعم الكاميرا.</div>
+</div>
+</section>
+<dialog id="backupChoiceEditor">
+<div class="modal-head"><h3>إنشاء نسخة احتياطية</h3><button class="close" id="closeBackupChoice" type="button">×</button></div>
+<form id="backupChoiceForm">
+<p class="transfer-help">اختر نطاق النسخة. يمكنك نقل مشروع واحد فقط أو حفظ جميع المشاريع في ملف JSON واحد.</p>
+<div class="field"><label for="backupScope">نطاق النسخة الاحتياطية</label><select id="backupScope"><option value="all">جميع المشاريع</option><option value="single">مشروع واحد</option></select></div>
+<div class="field" hidden="" id="backupProjectField"><label for="backupProjectSelect">اختر المشروع</label><select id="backupProjectSelect"></select></div>
+<div class="form-actions"><button class="btn secondary" id="cancelBackupChoice" type="button">إلغاء</button><button class="btn primary" type="submit">إنشاء النسخة</button></div>
+</form>
+</dialog>
+<dialog id="projectRestoreEditor">
+<div class="modal-head"><h3 id="projectRestoreTitle">استعادة نسخة المشروع</h3><button class="close" id="closeProjectRestore" type="button">×</button></div>
+<form id="projectRestoreForm">
+<p class="transfer-help">الصق كود JSON الخاص بهذا المشروع فقط. ستُستبدل بيانات المشروع الذي اخترته (المؤشرات والإعدادات والتخطيط) مع الإبقاء على بقية المشاريع دون تغيير.</p>
+<div class="field"><label for="projectRestoreText">كود النسخة الاحتياطية JSON</label><textarea autocapitalize="off" autocomplete="off" class="transfer-area" id="projectRestoreText" required="" spellcheck="false" style="height:230px;max-height:42vh;min-height:130px"></textarea></div>
+<p aria-live="polite" class="transfer-help" id="projectRestoreStatus">يُقبل ملف نسخة مشروع واحد فقط، وليس نسخة جميع المشاريع.</p>
+<div class="form-actions"><button class="btn secondary" id="cancelProjectRestore" type="button">إلغاء</button><button class="btn primary" disabled="" id="applyProjectRestore" type="submit">استعادة هذا المشروع</button></div>
+</form>
+</dialog>
+<dialog id="remoteUrlEditor">
+<div class="modal-head"><h3>الاستعادة عبر الإنترنت</h3><button class="close" id="closeRemoteUrl" type="button">×</button></div>
+<form id="remoteUrlForm">
+<p class="transfer-help">أدخل رابط ملف JSON الذي يحتوي على النسخة الاحتياطية. سيفحص التطبيق الرابط تلقائياً عند كل تشغيل، وإذا وجد نسخة جديدة سيطلب موافقتك قبل استبدال المشاريع.</p>
+<div class="field"><label for="remoteBackupUrl">رابط ملف النسخة الاحتياطية</label><input dir="ltr" id="remoteBackupUrl" inputmode="url" placeholder="https://example.com/backup.json" type="url"/></div>
+<div class="remote-status" id="remoteStatus">لا يوجد رابط محفوظ.</div>
+<div class="form-actions"><button class="btn secondary" id="cancelRemoteUrl" type="button">إغلاق</button><button class="btn primary" type="submit">حفظ الرابط</button></div>
+<div class="form-actions"><button class="btn secondary" id="checkRemoteNow" type="button">فحص الرابط الآن</button></div>
+</form>
+</dialog>
+<dialog id="projectEditor">
+<div class="modal-head"><h3 id="projectModalTitle">إضافة مشروع</h3><button class="close" id="closeProject" type="button">×</button></div>
+<form id="projectForm">
+<input id="projectId" type="hidden"/>
+<div class="field"><label for="projectName">اسم المشروع</label><input dir="auto" id="projectName" maxlength="55" placeholder="مثال: نظام المنزل الذكي" required=""/></div>
+<div class="field ut-hardware-token-section" id="utHardwareTokenSection" hidden>
+<label for="utHardwareTokenValue">توكن ULTRA TECH الخاص بالجهاز</label>
+<div class="ut-hardware-token-line"><input id="utHardwareTokenValue" type="text" dir="ltr" readonly autocomplete="off" spellcheck="false" aria-label="توكن جهاز المشروع"/><button id="utRotateHardwareToken" class="btn secondary" type="button">تغيير التوكين</button></div>
+<p class="note">تغيير التوكين يُبطل التوكين القديم فوراً. يجب إدخال التوكين الجديد في أجهزة ESP وروابط API المتصلة بهذا المشروع.</p>
+</div>
+<div class="field project-advanced-toggle"><label class="project-advanced-label"><input id="projectAdvancedEnabled" type="checkbox"/> إعداد متقدم</label></div>
+<div hidden="" id="projectAdvancedFields">
+<div class="field" hidden aria-hidden="true"><label for="projectDataSource">مصدر البيانات</label><select id="projectDataSource"><option value="ultra">ULTRA TECH</option><option value="other">آخر</option></select></div>
+<div class="field" id="projectExternalDomainField" hidden aria-hidden="true"><label for="projectExternalDomain">الدومين الخارجي</label><input id="projectExternalDomain" type="text" dir="ltr" value="https://ultratech-iot.com" placeholder="https://ultratech-iot.com" autocomplete="off" spellcheck="false"/></div>
+<div class="field" hidden aria-hidden="true"><label for="projectToken">Token المشروع (اختياري)</label><input autocapitalize="off" autocomplete="off" dir="ltr" id="projectToken" maxlength="160" placeholder="أدخل التوكين الخاص بهذا المشروع" spellcheck="false" type="text"/></div>
+<p class="note" style="margin:-4px 0 10px">لكل قيمة مصدر بيانات مستقل. تُدار إعدادات الاتصال من القائمة المنسدلة الخاصة بها.</p>
+<div hidden aria-hidden="true"><div class="field"><label for="projectValueName">اسم القيمة</label><input dir="auto" id="projectValueName" maxlength="32" placeholder="مثال: درجة الحرارة" type="text"/></div>
+<div class="row">
+<div class="field"><label for="projectValuePrecision">الأرقام بعد الفاصلة</label><select id="projectValuePrecision"><option value="0">0</option><option selected="" value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+<div class="field"><label for="projectValuePin">رقم الفيرجوال (Virtual Pin)</label><input dir="ltr" id="projectValuePin" inputmode="numeric" max="999" min="0" step="1" type="number" value="5"/></div>
+</div>
+<div class="row">
+<div class="field"><label for="projectValueFontSize">حجم الرقم (12–48)</label><input dir="ltr" id="projectValueFontSize" inputmode="numeric" max="48" min="12" step="1" type="number" value="28"/></div>
+<div class="field"><label for="projectValueNameFontSize">حجم اسم القيمة (8–24)</label><input dir="ltr" id="projectValueNameFontSize" inputmode="numeric" max="24" min="8" step="1" type="number" value="12"/></div>
+</div>
+</div>
+<div class="row ut-project-global-size"><div class="field"><label for="projectGlobalNumberSize">حجم الأرقام لجميع القيم (px)</label><input id="projectGlobalNumberSize" type="number" dir="ltr" min="12" max="72" step="1" value="28"></div><div class="field"><label for="projectGlobalNameSize">حجم أسماء القيم (px)</label><input id="projectGlobalNameSize" type="number" dir="ltr" min="8" max="36" step="1" value="12"></div></div>
+<div class="field"><label for="projectMetricsPerRow">عدد القيم في كل سطر</label><select id="projectMetricsPerRow"><option value="auto">تلقائي (التوزيع السابق)</option><option value="1">1 قيمة</option><option value="2">2 قيم</option><option value="3">3 قيم</option><option value="4">4 قيم</option><option value="5">5 قيم</option><option value="6">6 قيم</option><option value="7">7 قيم</option><option value="8">8 قيم</option></select></div>
+<div id="projectExtraMetrics"></div><button id="addProjectMetric" class="btn secondary" type="button" style="width:100%;margin:4px 0 10px">＋ إضافة قيمة</button>
+<p class="note" style="margin:0 0 10px">تُعرض القيم بشكل شبكي تلقائي داخل بطاقة المشروع. عند عدم ضبط Token تُخفى قراءات المصدر الخارجي.</p>
+</div>
+<div class="form-actions"><button class="btn secondary" id="cancelProject" type="button">إلغاء</button><button class="btn primary" type="submit">حفظ المشروع</button></div>
+</form>
+</dialog>
+<dialog class="widget-type-dialog" id="widgetTypeChooser"><div class="modal-head"><h3>Add Widget</h3><button aria-label="Close" class="close" id="closeTypeChooser" type="button">×</button></div><div class="widget-type-list"><button class="widget-type-option" id="chooseFlower" type="button"><span class="widget-type-icon">✿</span><span>Flower · المؤشر الزهري</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseValue" type="button"><span class="widget-type-icon">◉</span><span>Value</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseGauge" type="button"><span class="widget-type-icon">◔</span><span>Gauge</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseDonutGauge" type="button"><span class="widget-type-icon">◉</span><span>Donut Gauge</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseDonutGaugeAlt" type="button"><span class="widget-type-icon">◎</span><span>Donut Gauge · Glow</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseWaterRing" type="button"><span class="widget-type-icon">💧</span><span>Water Ring</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseTemperatureDial" type="button"><span class="widget-type-icon">🌡️</span><span>Temperature Dial</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseButton" type="button"><span class="widget-type-icon">⏻</span><span>Button</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseNumericInput" type="button"><span class="widget-type-icon">＋</span><span>Numeric Input</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseDropdown" type="button"><span class="widget-type-icon">▾</span><span>قائمة منسدلة · Menu</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseTextInput" type="button"><span class="widget-type-icon">T</span><span>Text Input</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option ut-system-chooser" type="button" data-system-choice="wifi"><span class="widget-type-icon">◕</span><span>قوة Wi-Fi</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option ut-system-chooser" type="button" data-system-choice="viewers"><span class="widget-type-icon ut-viewers-picker-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 20v-2.1c0-3.5 3-5.9 7-5.9s7 2.4 7 5.9V20H5Z"/></svg></span><span>عدد المتصلين</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option ut-system-chooser" type="button" data-system-choice="firmware"><span class="widget-type-icon"><svg class="ut-unified-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3M13 8l-2 8"/></svg></span><span>إصدار الكود</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option ut-system-chooser" type="button" data-system-choice="ping"><span class="widget-type-icon"><svg class="ut-unified-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span>Ping</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option ut-system-chooser" type="button" data-system-choice="date"><span class="widget-type-icon"><svg class="ut-unified-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></span><span>التاريخ</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option ut-system-chooser" type="button" data-system-choice="time"><span class="widget-type-icon"><svg class="ut-unified-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span><span>الوقت</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option ut-system-chooser" type="button" data-system-choice="uptime"><span class="widget-type-icon"><svg class="ut-unified-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span>زمن تشغيل الجهاز</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseOTA" type="button"><span class="widget-type-icon" style="color:#35d0ba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 16V8m-3 3 3-3 3 3M8 20v2m8-2v2"/></svg></span><span>تحديث الجهاز</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseWhatsApp" type="button"><span class="widget-type-icon" style="color:#25d366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.6a8.2 8.2 0 0 1-12 7.3L3.5 20l1.2-4.5a8.2 8.2 0 1 1 15.5-3.9Z"/><path d="M8.3 8.5c.4-.5.8-.3 1.1.2l.8 1.3c.2.4.1.6-.3 1l-.5.4c.9 1.5 2 2.5 3.5 3.2l.5-.7c.3-.4.6-.4 1-.2l1.4.7c.5.3.6.7.2 1.2-.7.9-1.8 1.2-3 .7-2.8-1.1-4.9-3.2-5.7-5.9-.3-.8.1-1.5 1-1.9Z"/></svg></span><span>WhatsApp · إشعارات</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseGPIODefinition" type="button" hidden aria-hidden="true" style="display:none"><span class="widget-type-icon" style="color:#42e6ce">▣</span><span>تعريفات GPIO · ULTRA TECH</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseInputAutomation" type="button"><span class="widget-type-icon" style="color:#59ead2"><svg class="ut-unified-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h5m-3-3 3 3-3 3m5 3h3m-3-3v6"/></svg></span><span>أتمتة المدخلات</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseAIAutomation" type="button"><span class="widget-type-icon">✦</span><span>الأتمتة بالذكاء الاصطناعي</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseAdvancedAutomation" type="button"><span class="widget-type-icon" style="color:#42e6ce">⌘</span><span>الأتمتة المتقدمة · ULTRA TECH</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseRelayAutomation" type="button"><span class="widget-type-icon" style="color:#35d0ba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M7 12h4m2 0h4M12 8v8"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg></span><span>أتمتة الريليهات · ULTRA TECH</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseAutomation" type="button"><span class="widget-type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/><path d="M19 3l2 2m-18 0 2-2"/></svg></span><span>أتمتة الإشعارات</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseTelegram" type="button"><span class="widget-type-icon">✈</span><span>Telegram · إشعارات</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseTerminal" type="button"><span class="widget-type-icon">⌘</span><span>Terminal</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseFolder" type="button"><span class="widget-type-icon"><svg viewBox="0 0 64 64" width="28" height="28" fill="none" stroke="#44e4c8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 18a6 6 0 0 1 6-6h13l6 7h17a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V18Z"/><path d="M8 26h48"/><path d="M24 40h16m-8-8v16" stroke="#72eee0" stroke-width="2"/></svg></span><span>مجلد المؤشرات</span><span class="widget-type-arrow">›</span></button><button class="widget-type-option" id="chooseTabs" type="button"><span class="widget-type-icon">▤</span><span>Tabs</span><span class="widget-type-arrow">›</span></button></div></dialog>
+<dialog id="utOtaSettings" aria-labelledby="utOtaSettingsTitle">
+ <div class="modal-head"><h3 id="utOtaSettingsTitle">إعدادات تحديث الجهاز عن بُعد</h3><button class="close" type="button" id="utOtaSettingsClose" aria-label="إغلاق">×</button></div>
+ <div class="ut-ota-icon-header">↻</div>
+ <div class="field"><label for="utOtaFirmwareUrl">رابط ملف التحديث (.bin)</label><input id="utOtaFirmwareUrl" type="url" maxlength="320" inputmode="url" autocomplete="off" placeholder="https://new.ultratech-iot.com/Firmware/device.bin" spellcheck="false"/></div>
+ <p class="ut-ota-info">يدعم HTTP وHTTPS حسب بداية الرابط. HTTPS يتحقق من الشهادة ويتطلب وقتاً صحيحاً. HTTP لا يتطلب مزامنة الوقت لكنه غير مشفر: استخدمه فقط على شبكة موثوقة وبمصدر تحديث موثوق. الملف يجب أن يكون BIN متوافقاً مع الجهاز. الإعدادات للمالك حصراً.</p>
+ <p class="ut-ota-state" id="utOtaSettingsStatus" role="status" aria-live="polite"></p>
+ <div class="ut-ota-dialog-actions"><button type="button" id="utOtaSave">حفظ الرابط</button><button class="ut-ota-cancel" id="utOtaSettingsCancel" type="button">إغلاق</button></div>
+</dialog>
+<dialog id="utOtaConfirm" aria-labelledby="utOtaConfirmTitle">
+ <div class="modal-head"><h3 id="utOtaConfirmTitle">تحديث برنامج الجهاز</h3><button class="close" type="button" id="utOtaConfirmClose" aria-label="إغلاق">×</button></div>
+ <div class="ut-ota-icon-header">↻</div>
+ <p class="ut-ota-info">هل أنت متأكد من تحديث الجهاز عن بُعد؟ رح نتحقق أولاً من توفر ملف التحديث واتصال الجهاز، وبعدها يبلّش التحميل والتثبيت. ممكن ينقطع الاتصال مؤقتاً ويعيد الجهاز التشغيل. لا تفصل الكهرباء أثناء العملية.</p>
+ <p class="ut-ota-state" id="utOtaConfirmStatus" role="status" aria-live="polite"></p>
+ <div class="ut-ota-dialog-actions"><button type="button" id="utOtaConfirmStart">موافقة، بدء التحديث</button><button class="ut-ota-cancel" id="utOtaConfirmCancel" type="button">إلغاء</button></div>
+</dialog>
+
+<dialog id="utTelegramDialog" aria-labelledby="utTelegramDialogTitle">
+ <div class="modal-head"><h3 id="utTelegramDialogTitle">إعدادات Telegram للمشروع</h3><button type="button" class="close" id="utTgClose" aria-label="إغلاق">×</button></div>
+ <p class="note">يحتفظ السيرفر برمز البوت الخاص بهذا المشروع. عند تفعيل الإرسال عبر السيرفر، لا يحتاج الجهاز إلى رمز Telegram أو Chat ID.</p>
+ <div class="field"><label for="utTgBotToken">رمز بوت Telegram</label><input id="utTgBotToken" type="text" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="أدخل الرمز أو اتركه فارغاً للإبقاء على المحفوظ"/></div>
+ <div class="field"><label for="utTgChatId">Chat ID (اختياري عند الربط التلقائي)</label><input id="utTgChatId" type="text" inputmode="text" autocomplete="off" placeholder="-100... أو رقم المحادثة"/></div>
+ <label class="check-label"><input id="utTgEnabled" type="checkbox" checked/> تفعيل إرسال الرسائل عبر سيرفر ULTRA TECH</label>
+ <div class="ut-tg-dialog-actions"><button type="button" id="utTgSave">حفظ الإعدادات</button><button type="button" id="utTgLink">ربط تلقائي</button><button type="button" id="utTgTest">اختبار الإرسال</button></div>
+ <div id="utTgLinkArea" hidden><p class="note">اضغط الرابط أو انسخه وافتحه من Chrome، ثم اضغط Start في محادثة البوت خلال 3 دقائق.</p><a id="utTgStartLink" href="#" target="_blank" rel="noopener noreferrer">فتح محادثة البوت</a> <button type="button" id="utTgCopyLink">نسخ رابط البوت</button><input id="utTgCopyFallback" class="ut-tg-copy-fallback" type="text" readonly hidden aria-label="رابط الربط لنسخه يدوياً"/></div>
+ <p id="utTgStatus" class="ut-tg-status" role="status" aria-live="polite"></p>
+ <p class="note">الربط التلقائي للمحادثات الخاصة. للمجموعات، أدخل Chat ID يدوياً. يمكن تغيير البوت لاحقاً دون تعديل كود الجهاز.</p>
+<div class="field"><label>المشتركون بالرسائل الخاصة</label><div id="utTgSubscribers" class="ut-tg-subs-list"></div></div>
+</dialog>
+<dialog id="utTgSubscribeDialog" class="ut-tg-sub-dialog" aria-labelledby="utTgSubscribeTitle">
+<div class="modal-head"><h3 id="utTgSubscribeTitle">إشعارات Telegram</h3><button class="close" id="utTgSubscribeClose" type="button">×</button></div>
+<p class="note">كل شخص يربط حساب Telegram الخاص فيه، حتى لو اشترك عدة أشخاص باستخدام نفس حساب ULTRA TECH.</p>
+<p class="ut-sub-state" id="utTgSubscribeState">جارٍ فحص الاشتراك…</p>
+<div class="ut-sub-actions"><button id="utTgSubscribeStart" type="button">الاشتراك بالتنبيهات</button><a id="utTgSubscribeLink" href="#" target="_blank" rel="noopener noreferrer" hidden>فتح بوت Telegram والضغط على START</a><button id="utTgSubscribeCopy" type="button" hidden>نسخ رابط الاشتراك</button><button id="utTgUnsubscribe" type="button" hidden>إلغاء الاشتراك</button></div><input id="utTgSubscribeCopyFallback" class="ut-tg-copy-fallback" type="text" readonly hidden aria-label="رابط الاشتراك لنسخه يدوياً"/>
+</dialog>
+<dialog id="widgetEditor">
+<div class="modal-head"><h3 id="widgetModalTitle">إضافة مؤشر</h3><button class="close" id="closeWidget" type="button">×</button></div>
+<form id="widgetForm">
+<input id="widgetId" type="hidden"/><input id="widgetType" type="hidden" value="value"/>
+<div class="field"><label for="title">اسم الويدجت</label><input dir="auto" id="title" maxlength="50" placeholder="اختياري: اسم المؤشر"/></div><div class="field"><label for="utWidgetAutomationName">اسم الأتمتة (اختياري)</label><input id="utWidgetAutomationName" maxlength="20" pattern="[A-Za-z_][A-Za-z0-9_]*" placeholder="مثل battery أو terminal" /></div>
+<div class="row"><div class="field"><label for="utWidgetValueScale">حجم القيمة</label><select id="utWidgetValueScale"><option value="">افتراضي (متوسط)</option><option value="50">50%</option><option value="60">60%</option><option value="70">70%</option><option value="75">75%</option><option value="90">90%</option><option value="100">100%</option><option value="115">115%</option><option value="130">130%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option></select></div><div class="field"><label for="utWidgetTextScale">حجم النص</label><select id="utWidgetTextScale"><option value="">افتراضي (متوسط)</option><option value="50">50%</option><option value="60">60%</option><option value="70">70%</option><option value="75">75%</option><option value="90">90%</option><option value="100">100%</option><option value="115">115%</option><option value="130">130%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option></select></div></div>
+
+<div id="utWidgetDataControls" class="ut-widget-data-controls"><div id="utWidgetSourceSlot" class="ut-widget-setting-slot"></div><div id="utWidgetPinSlot" class="ut-widget-setting-slot"></div><div id="utWidgetUnitSlot" class="ut-widget-setting-slot"></div><div id="utWidgetPrecisionSlot" class="ut-widget-setting-slot"></div></div>
+<div class="field"><label for="dataSource">مصدر البيانات</label><select id="dataSource"><option value="ultra">ULTRA TECH</option><option value="other">آخر</option></select></div>
+<div class="field" id="externalDomainField" hidden><label for="externalDomain">عنوان الخادم الخارجي (HTTPS أو HTTP:8080)</label><input dir="ltr" id="externalDomain" placeholder="https://ultratech-iot.com" autocomplete="off" spellcheck="false" type="text"/></div>
+<div class="field" id="externalTokenField" hidden><label for="externalToken">رمز الخادم الخارجي</label><input dir="ltr" id="externalToken" autocomplete="off" spellcheck="false" type="text"/></div>
+<div class="field" id="nativeTokenField" hidden><label for="token">توكن المشروع الداخلي (تلقائي)</label><input autocapitalize="off" autocomplete="off" dir="ltr" id="token" spellcheck="false" type="text"/></div>
+<div class="field" id="utButtonTargetField" hidden><label for="utButtonTarget">طريقة تحكم Button</label>
+<div class="ut-control-target-grid" id="utButtonTargetCards">
+<button type="button" class="ut-target-choice" data-target-choice="virtual"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 16h14M9 4v16M15 4v16"/></svg><span>Virtual Pin</span></button>
+<button type="button" class="ut-target-choice" data-target-choice="gpio"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><span>GPIO مباشر</span></button>
+</div><select id="utButtonTarget" hidden><option value="virtual">Virtual Pin (افتراضي)</option><option value="gpio">GPIO مباشر على ESP</option></select></div>
+<div class="field" id="utButtonGPIOField" hidden><label for="utButtonGpio">رقم GPIO الفيزيائي (وليس D1/D2)</label><input type="number" inputmode="numeric" dir="ltr" lang="en" min="0" max="39" step="1" value="5" id="utButtonGpio"/><label for="utButtonActiveLow">منطق تشغيل المخرج</label><select id="utButtonActiveLow"><option value="0">1 تشغيل / 0 إيقاف (Active HIGH)</option><option value="1">0 تشغيل / 1 إيقاف (Active LOW)</option></select><small>حدد Virtual Pin في الحقل أعلاه لربط حالة GPIO بالمشروع.</small></div>
+<div class="field ut-pin-field"><label for="virtualNumberPicker">Virtual Pin</label><input id="virtualNumber" data-virtual-pin-value type="hidden" value=""><button id="virtualNumberPicker" class="ut-pin-open" type="button" data-pin-picker>بدون تحديد</button></div>
+<div id="utSystemFields" class="field" hidden><p class="note" style="border:1px solid #2e5964;background:#102b38;border-radius:10px;padding:10px">معلومات النظام تُقرأ مباشرة من ESP عبر الاتصال بالسيرفر، بلا Virtual Pin. يمكنك تعديل اسم المؤشر وحجم القيمة والنص من الأعلى، وتغيير أبعاد البطاقة من وضع الترتيب.</p></div>
+<div id="utTerminalThemeFields" class="field ut-terminal-theme-field" hidden>
+<label>لون شاشة Terminal</label>
+<div class="ut-terminal-theme-choices" role="radiogroup" aria-label="لون شاشة Terminal">
+<label class="ut-terminal-theme-choice"><input type="radio" name="utTerminalTheme" value="black" checked><span class="ut-terminal-theme-swatch" style="--ut-swatch:#05090e;--ut-swatch-accent:#d5e4ee"></span><span>أسود</span></label>
+<label class="ut-terminal-theme-choice"><input type="radio" name="utTerminalTheme" value="ultra"><span class="ut-terminal-theme-swatch" style="--ut-swatch:#082c35;--ut-swatch-accent:#4ce1cc"></span><span>ULTRA TECH</span></label>
+<label class="ut-terminal-theme-choice"><input type="radio" name="utTerminalTheme" value="ocean"><span class="ut-terminal-theme-swatch" style="--ut-swatch:#0b2548;--ut-swatch-accent:#78baff"></span><span>أزرق</span></label>
+<label class="ut-terminal-theme-choice"><input type="radio" name="utTerminalTheme" value="graphite"><span class="ut-terminal-theme-swatch" style="--ut-swatch:#272c35;--ut-swatch-accent:#c2d5e6"></span><span>رمادي</span></label>
+</div>
+<label class="ut-terminal-opaque-toggle" for="utTerminalOpaque"><span class="ut-terminal-opaque-label">دمج المؤشر مع الخلفية<small>إخفاء خلفية البطاقة الخارجية وإطارها وظلها فقط، مع إبقاء مربع النصوص بلونه وحدوده الأصلية</small></span><input id="utTerminalOpaque" type="checkbox" aria-label="دمج مؤشر Terminal مع خلفية المشروع"><span class="ut-terminal-opaque-status" aria-hidden="true"></span><span class="ut-terminal-opaque-track" aria-hidden="true"></span></label>
+</div>
+<div id="valueFields">
+<div class="field"><label for="unit">الوحدة (اختياري)</label><input dir="auto" id="unit" maxlength="12" placeholder="V / % / W"/></div>
+<div class="triple">
+<div class="field"><label for="precision">المنازل العشرية</label><select id="precision"><option value="0">0</option><option selected="" value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
+<div class="field" hidden data-legacy-font-setting="true"><label for="valueFontSize">حجم نص القيمة (px)</label><input id="valueFontSize" max="48" min="12" step="1" type="number" value="26"/></div>
+<div class="field" hidden data-legacy-refresh-setting="true"><label for="interval">التحديث (ثانية)</label><input id="interval" max="86400" min="2" step="1" type="number" value="5"/></div>
+</div>
+<div class="ut-value-led-position-row">
+<div class="field led-setting">
+<div class="led-inline-row">
+<label class="led-toggle-label" for="valueLedEnabled">
+<input aria-label="تفعيل مؤشر LED" id="valueLedEnabled" type="checkbox"/>
+<span aria-hidden="true" class="led-icon"><svg viewbox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.8.6-1.2 1.3-1.3 2h-4.4c-.1-.7-.5-1.4-1.3-2Z"></path><path d="M12 2v2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4"></path></svg></span>
+<span class="led-copy"><strong>تفعيل LED</strong></span>
+<span aria-hidden="true" class="led-switch"></span>
+</label>
+<div class="led-pin-inline" id="valueLedPinField">
+<label for="valueLedPin">V-PIN</label>
+<input id="valueLedPin" data-virtual-pin-value type="hidden" value=""><button type="button" class="ut-pin-open ut-pin-open-compact" data-pin-picker disabled>بدون تحديد</button>
+</div>
+</div>
+</div>
+<div class="field ut-value-text-position-setting"><label for="valueTextPosition">موضع القيمة داخل المؤشر</label><select id="valueTextPosition">
+<option value="top-left">أعلى اليسار</option><option value="top-center">أعلى الوسط</option><option value="top-right">أعلى اليمين</option>
+<option value="middle-left">وسط اليسار</option><option value="middle-center" selected>المنتصف</option><option value="middle-right">وسط اليمين</option>
+<option value="bottom-left">أسفل اليسار</option><option value="bottom-center">أسفل الوسط</option><option value="bottom-right">أسفل اليمين</option>
+</select><small>يتحرك الرقم ووحدته معًا، دون تغيير موضع الصورة.</small></div>
+</div>
+<div class="field ut-value-image-setting"><label class="ut-value-image-toggle" for="valueImageEnabled"><input id="valueImageEnabled" type="checkbox"/><span class="ut-value-image-toggle-icon" aria-hidden="true">▧</span><strong>إظهار صورة على المؤشر</strong><span class="ut-value-image-switch" aria-hidden="true"></span></label></div>
+<div class="field" id="valueImageUrlField" hidden><label for="valueImageUrl">رابط مباشر للصورة (HTTPS)</label><input id="valueImageUrl" type="url" inputmode="url" dir="ltr" maxlength="2048" placeholder="https://example.com/image.jpg" autocomplete="off" spellcheck="false"/><div class="ut-value-image-options"><div class="field"><label for="valueImageFit">طريقة عرض الصورة</label><select id="valueImageFit"><option value="contain">احتواء — الصورة كاملة</option><option value="cover">تعبئة — ملء المساحة مع قص الزائد</option><option value="fill">تمديد — ملء المساحة بالكامل</option></select></div><div class="field"><label for="valueImagePosition">موضع الصورة</label><select id="valueImagePosition"><option value="center">الوسط</option><option value="top">الأعلى</option><option value="bottom">الأسفل</option><option value="left">اليسار</option><option value="right">اليمين</option></select></div></div><small>الصورة داخل حدود المؤشر فقط. «احتواء» يحافظ على الصورة كاملة، و«تعبئة» قد يقص أطرافها.</small><img id="valueImagePreview" alt="معاينة الصورة" hidden/><small id="valueImagePreviewStatus" hidden role="status" aria-live="polite"></small></div>
+</div>
+<div hidden="" id="flowerFields">
+<p class="note">أضف القيم التي تريد عرضها حول مركز المؤشر. لكل بتلة تسمية ورقم Virtual Pin مستقل.</p>
+<div id="flowerMetricList"></div>
+<button class="btn secondary" id="addFlowerMetric" style="width:100%;margin:5px 0 10px" type="button">＋ إضافة قيمة</button>
+<div class="field" hidden data-legacy-refresh-setting="true"><label for="flowerInterval">تحديث القيم (ثانية)</label><input id="flowerInterval" max="86400" min="2" type="number" value="5"/></div>
+<div class="field"><label class="check-label"><input id="flowerHardwareStatusEnabled" type="checkbox"/> حالة اتصال الجهاز</label><p class="note">يعرض أحمر عند عدم الاتصال وأخضر عند الاتصال.</p></div>
+<div class="row flower-control-row"><div class="field"><label for="flowerPetalSize">حجم الفقاعات (%)</label><input id="flowerPetalSize" type="number" inputmode="decimal" min="5" max="60" step="0.5" value="22"/></div><div class="field"><label for="flowerDistance">البعد عن المنتصف (%)</label><input id="flowerDistance" type="number" inputmode="decimal" min="0" max="70" step="0.5" value="35"/></div></div>
+<div class="row flower-control-row"><div class="field"><label for="flowerCoreSize">حجم زر المنتصف (%)</label><input id="flowerCoreSize" type="number" inputmode="decimal" min="5" max="45" step="0.5" value="19"/></div><div class="field" hidden data-legacy-font-setting="true"><label for="flowerValueSize">حجم نص القيمة (px)</label><input id="flowerValueSize" type="number" inputmode="numeric" min="6" max="48" step="1" value="14"/></div></div>
+<div class="row flower-control-row"><div class="field" hidden data-legacy-font-setting="true"><label for="flowerCoreTextSize">حجم نص زر المنتصف (px)</label><input id="flowerCoreTextSize" type="number" inputmode="numeric" min="6" max="36" step="1" value="12"/></div><div class="field" hidden data-legacy-font-setting="true"><label for="flowerNameSize">حجم نص الأسماء (px)</label><input id="flowerNameSize" type="number" inputmode="numeric" min="6" max="32" step="1" value="11"/></div></div>
+<p class="note">يمكن التحكم بحجم القيم والنصوص من الحقلين الموحدين أعلى الإعدادات. نسب حجم الفقاعات والمسافات مستقلة.</p>
+</div>
+<div hidden="" id="gaugeFields">
+<div class="row"><div class="field"><label for="gaugeMin">أقل قيمة (Min)</label><input id="gaugeMin" inputmode="decimal" step="any" type="number" value="0"/></div><div class="field"><label for="gaugeMax">أعلى قيمة (Max)</label><input id="gaugeMax" inputmode="decimal" step="any" type="number" value="100"/></div></div>
+<div class="row"><div class="field"><label for="gaugeUnit">الوحدة (اختياري)</label><input dir="auto" id="gaugeUnit" maxlength="12" placeholder="% / V / °C"/></div><div class="field"><label for="gaugePrecision">المنازل العشرية</label><select id="gaugePrecision"><option value="0">0</option><option selected="" value="1">1</option><option value="2">2</option><option value="3">3</option></select></div></div>
+<div class="row"><div class="field" hidden data-legacy-font-setting="true"><label for="gaugeFontSize">حجم نص القيمة (px)</label><input id="gaugeFontSize" max="46" min="12" step="1" type="number" value="20"/></div><div class="field" hidden data-legacy-refresh-setting="true"><label for="gaugeInterval">التحديث (ثانية)</label><input id="gaugeInterval" max="86400" min="2" step="1" type="number" value="5"/></div></div>
+<div class="row"><div class="field"><label for="gaugeColorMode">ألوان حسب القيمة</label><select id="gaugeColorMode"><option value="single">لون واحد</option><option value="multi">متغير</option></select></div><div class="field"><label for="gaugeColor">اللون الأساسي</label><input id="gaugeColor" type="color" value="#35d0ba"/></div></div>
+<div hidden="" id="gaugeMultiColors"><div class="row"><div class="field"><label for="gaugeLowColor">منخفض</label><input id="gaugeLowColor" type="color" value="#79b8a9"/></div><div class="field"><label for="gaugeMidColor">متوسط</label><input id="gaugeMidColor" type="color" value="#c6a17e"/></div><div class="field"><label for="gaugeHighColor">مرتفع</label><input id="gaugeHighColor" type="color" value="#bb857c"/></div></div></div>
+<div id="utColorPalette" class="ut-color-palette" aria-label="ألوان المؤشرات"></div>
+<p class="note" style="margin:4px 0 10px">يعرض Gauge قيمة الفيرجوال على مقياس دائري من الحد الأدنى إلى الأعلى.</p>
+</div>
+<div hidden="" id="buttonFields">
+<div class="field"><label for="onLabel">تسمية ON</label><input id="onLabel" maxlength="24" value="ON"/></div>
+<div class="field"><label for="offLabel">تسمية OFF</label><input id="offLabel" maxlength="24" value="OFF"/></div>
+<div class="field"><label for="buttonMode">نوع الزر</label><select id="buttonMode"><option value="switch">Switch – تبديل</option><option value="push">Push – ضغط مستمر</option></select></div>
+<div class="row"><div class="field"><label for="onColor">لون ON</label><input id="onColor" type="color" value="#25c28a"/></div><div class="field"><label for="offColor">لون OFF</label><input id="offColor" type="color" value="#596579"/></div></div>
+<div class="row"><div class="field" hidden data-legacy-font-setting="true"><label for="onFontSize">حجم خط ON (px)</label><input id="onFontSize" max="48" min="10" type="number" value="35"/></div><div class="field" hidden data-legacy-font-setting="true"><label for="offFontSize">حجم خط OFF (px)</label><input id="offFontSize" max="48" min="10" type="number" value="35"/></div></div>
+</div>
+<div class="field" id="utNumericUnitField" hidden><label for="numericUnit">الوحدة (اختياري)</label><input id="numericUnit" maxlength="12" dir="auto" placeholder="V / % / W" /></div>
+<div hidden="" id="numericInputFields">
+<div class="row"><div class="field"><label for="numericMin">أقل قيمة</label><input id="numericMin" inputmode="decimal" type="text" value="0"/></div><div class="field"><label for="numericMax">أعلى قيمة</label><input id="numericMax" inputmode="decimal" type="text" value="100"/></div></div>
+<div class="row"><div class="field"><label for="numericStep">مقدار التغيير (Step)</label><input autocomplete="off" id="numericStep" inputmode="decimal" type="text" value="0.1"/></div><div class="field"><label for="numericPrecision">المنازل العشرية</label><select id="numericPrecision"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div></div>
+<div class="field"><label for="numericInitial">القيمة الابتدائية</label><input id="numericInitial" inputmode="decimal" type="text" value="0"/></div>
+<p class="note" style="margin:4px 0 10px">استخدم − و+ لتغيير القيمة، أو اضغط على الرقم لإدخال قيمة مباشرة. تُرسل القيمة إلى الـ Virtual Pin عند اعتمادها.</p>
+</div>
+<div hidden id="dropdownFields">
+ <div class="field"><label>خيارات القائمة (الأسماء)</label><div id="utDropdownOptions" class="ut-menu-editor"></div>
+ <button class="ut-menu-add" id="utDropdownAddOption" type="button">＋ إضافة خيار</button>
+ <p class="ut-menu-help">يُرسل رقم الخيار إلى Virtual Pin حسب ترتيبه: الأول 1، الثاني 2، وهكذا.</p></div>
+</div>
+<div hidden="" id="textInputFields">
+<div class="field"><label for="textInputPlaceholder">النص الإرشادي (اختياري)</label><input dir="auto" id="textInputPlaceholder" maxlength="80" placeholder="أدخل النص هنا"/></div>
+<div class="field"><label for="textInputMaxLength">أقصى عدد للأحرف</label><input id="textInputMaxLength" inputmode="numeric" max="512" min="1" step="1" type="number" value="120"/></div>
+<div class="field"><label for="textInputInitial">النص الابتدائي (اختياري)</label><input dir="auto" id="textInputInitial" maxlength="512" placeholder=""/></div>
+<p class="note" style="margin:4px 0 10px">اكتب النص داخل الويدجت واضغط Enter لإرساله إلى الـ Virtual Pin.</p>
+</div>
+<div class="form-actions"><button class="btn secondary" id="cancelWidget" type="button">إلغاء</button><button class="btn primary" type="submit">حفظ المؤشر</button></div>
+</form>
+<dialog id="virtualPinDialog" class="ut-pin-dialog">
+ <div class="modal-head"><h3>اختيار Virtual Pin</h3><button class="close" id="closeVirtualPin" type="button" aria-label="إغلاق">×</button></div>
+ <div class="ut-pin-dialog-body">
+  <p class="ut-pin-help">اسحب العجلة بسرعة للتنقل، والمسها مرة أخرى لإيقافها فوراً. البن المستخدم يظهر بجانبه اسمه في المؤشرات المحفوظة ويمكن اختياره.</p>
+  <div class="ut-pin-wheel-frame">
+   <div id="virtualPinWheel" class="ut-pin-wheel" role="listbox" aria-label="أرقام Virtual Pin"></div>
+   <div class="ut-pin-wheel-focus" aria-hidden="true"></div>
+  </div>
+  <div class="ut-pin-selected" id="virtualPinSelected">بدون تحديد</div>
+  <div class="form-actions"><button class="btn secondary" id="cancelVirtualPin" type="button">إلغاء</button><button class="btn primary" id="confirmVirtualPin" type="button">اختيار</button></div>
+ </div>
+</dialog>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<script src="./qr-vendor.js?v=a952d961a8ae"></script>
+<script src="./core/scripts/legacy-01.js?v=5c41a9b82275"></script>
+<script src="./core/widget-renderer-loader.js?v=8088b4a87a20"></script>
+<script src="./core/modular-diagnostics.js?v=83c944ec01e8"></script>
+<script src="./core/tab-state.js?v=1181e4f82e7e"></script>
+<script src="./core/scripts/legacy-02.js?v=39835e428863"></script>
+
+
+<script src="./core/scripts/legacy-03.js?v=0726541db222"></script>
+<script src="./widgets/flower/flower-events.js?v=a98f3b3054c0"></script>
+
+
+<script src="./widgets/flower/flower-05.js?v=cf4b7c535914"></script>
+
+<script src="./core/project-loading.js?v=71b031db7912"></script>
+<script src="./core/widget-text-fit.js?v=d69b871bf42f"></script>
+<script src="./widgets/value/value-scale-events.js?v=e96ca29256b0"></script>
+
+
+<button id="ultra-push-toggle" type="button" hidden aria-label="إعداد إشعارات الهاتف">🔔 تفعيل إشعارات الهاتف</button>
+<script src="./core/push-notification-client.js?v=51c77b607ea1"></script>
+<script src="./widgets/ota/ota-events.js?v=3ecedf3fd08e"></script>
+<script src="./core/header-height.js?v=84d0c616bb82"></script>
+
+
+<script src="./widgets/terminal/terminal-history-overlay.js?v=d97d76696896"></script>
+
+<dialog id="utWaDialog" dir="rtl"><div class="wa-row" style="justify-content:space-between"><h3>WhatsApp · ULTRA TECH</h3><button type="button" id="utWaClose">✕</button></div><p id="utWaStatus">غير متصل</p><img id="utWaQr" alt="رمز ربط واتساب" hidden><div class="wa-row"><button id="utWaConnect" type="button">ربط الحساب عبر QR</button><button id="utWaRefresh" type="button">تحديث الحالة</button><button id="utWaLogout" type="button">فصل الحساب</button></div><label class="ut-wa-enable"><span>تفعيل إرسال تنبيهات المشروع</span><input id="utWaEnabled" type="checkbox" aria-label="تفعيل إرسال تنبيهات واتساب"></label><label id="utWaNumbersLabel">أرقام المستلمين مع رمز الدولة</label><div id="utWaNumberRows" class="ut-wa-recipient-list" role="group" aria-labelledby="utWaNumbersLabel"></div><button type="button" id="utWaAddNumber">＋ إضافة خانة رقم جديد</button><small>أدخل الرقم مع رمز الدولة، ويمكن استخدام + في البداية. الحد الأقصى 100 رقم.</small><small>يجب الحصول على موافقة أصحاب الأرقام قبل إرسال التنبيهات. واتساب ويب غير رسمي وقد يقيّد الحساب.</small><div class="wa-row"><button id="utWaSave" type="button">حفظ الأرقام والإعدادات</button><button id="utWaTest" type="button">إرسال رسالة اختبار</button></div></dialog>
+<script src="./core/lazy/whatsapp-loader.js?v=3cc5111678e4"></script>
+
+
+
+<dialog id="utRelayDialog" aria-label="أتمتة الريليهات">
+<header class="ut-auto-header"><div><h3><span aria-hidden="true">⚡</span> أتمتة الريليهات</h3><span class="ut-auto-subtitle">ULTRA TECH · SMART LOCAL AUTOMATION</span></div><button type="button" id="utRelayClose" aria-label="إغلاق">✕</button></header>
+<div class="ut-relay-body ut-auto-content">
+<section class="ut-auto-section ut-relay-private-title"><label for="utRelayWidgetTitle">اسم مؤشر الأتمتة</label><div class="ut-relay-name-row"><input type="text" id="utRelayWidgetTitle" maxlength="50" value="أتمتة الريليهات"><button type="button" id="utRelayRenameWidget" class="ut-r-primary">حفظ</button></div></section><section class="ut-auto-section"><div class="ut-auto-head-actions"><h4 class="ut-auto-section-title">القواعد</h4><button type="button" id="utRelayNew" class="ut-r-primary">＋ إضافة</button></div><div id="utRelayRules"></div><p id="utRelaySyncState" class="ut-r-help" aria-live="polite"></p><button type="button" id="utRelayRefreshStatus" hidden>تحديث حالة المزامنة</button></section>
+<form id="utRelayForm" hidden novalidate class="ut-unified-editor">
+<input id="utRelayId" type="hidden">
+<section><h4>تفاصيل القاعدة</h4><label>اسم القاعدة<input id="utRelayTitle" maxlength="70" required placeholder="تشغيل المضخة"></label><label>مصدر القراءة · Virtual Pin<span class="field ut-pin-field"><input id="utRelayPin" data-virtual-pin-value type="hidden" required value="V30" pattern="[Vv]?[0-9]{1,5}"><button type="button" class="ut-pin-open" data-pin-picker>V30</button></span></label></section>
+<section><h4>شرط الأتمتة</h4><div class="ut-r-options ut-relay-direction-options"><label class="ut-r-option"><input type="radio" name="utRelayDirection" value="high" checked><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">حد الارتفاع</span><small class="ut-relay-choice-note">عند الوصول الى الحد او اكثر</small></span></label><label class="ut-r-option"><input type="radio" name="utRelayDirection" value="low"><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">حد الانخفاض</span><small class="ut-relay-choice-note">عند الوصول الى الحد او أقل</small></span></label></div><div class="ut-r-row"><label><span id="utRelayTriggerLabel">حد الارتفاع</span><input id="utRelayTrigger" type="number" step="any" required value="50"></label><label id="utRelayDelayGroup">زمن استمرار الشرط (ثانية)<input id="utRelayDelay" type="number" min="0" max="86400" step="1" required value="5"></label></div><input id="utRelayRearm" type="hidden" value="0"><label id="utRelayRearmValueGroup">قيمة إعادة التسليح<input id="utRelayRearmValue" type="number" step="any" placeholder="مثال: 50"></label><input id="utRelayMode" type="hidden" value="threshold"><label id="utRelayLegacyGroup" hidden>حد إعادة الضبط للقاعدة القديمة<input id="utRelayReset" type="number" step="any" value="40"></label><p class="ut-r-help">يبدأ العد عند تحقق الشرط، ويُصفّر فور انكساره. تُعاد تهيئة القاعدة عند وصول القراءة إلى قيمة إعادة التسليح. تبقى القواعد القديمة متوافقة مع إعداداتها المحفوظة.</p></section>
+<section id="utRelayExtraSection"><h4>شروط إضافية AND / OR</h4><p class="ut-r-help">اختياري: أضف حتى شرطين إضافيين. يجب إرسال قيم الفيرجوال إلى الجهاز دوريًا حتى تعمل محليًا دون إنترنت.</p><label for="utRelayLogic">طريقة الربط</label><select id="utRelayLogic" class="ut-relay-choice-source" aria-label="طريقة الربط"><option value="and">AND — جميع الشروط</option><option value="or">OR — أي شرط</option></select><div class="ut-relay-inline-choices" data-relay-select="utRelayLogic"><label><input type="radio" name="utRelayLogicChoice" value="and" checked><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">AND — جميع الشروط</span><small class="ut-relay-choice-note">تتحقق كل الشروط معًا</small></span></label><label><input type="radio" name="utRelayLogicChoice" value="or"><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">OR — أي شرط</span><small class="ut-relay-choice-note">يكفي تحقق شرط واحد</small></span></label></div><div id="utRelayExtras"></div><button type="button" id="utRelayAddCondition">إضافة شرط</button></section>
+<section><h4>جدولة الأتمتة اليومية</h4><label class="ut-r-switch">تفعيل الجدولة <input id="utRelayScheduleEnabled" type="checkbox"></label><div class="ut-r-row"><label>وقت البداية<input id="utRelayScheduleStart" type="time" value="08:00"></label><label>وقت النهاية (إطفاء الريليه)<input id="utRelayScheduleEnd" type="time" value="16:00"></label></div><input id="utRelayScheduleTz" type="hidden" value="180"><p class="ut-r-help">الجدولة يومية. عند انتهاء الفترة يُطفأ الريليه محليًا. يلزم وقت موثوق؛ لا يُنفّذ جدول غير متزامن.</p></section>
+<section><h4>الريليه المستهدف</h4><label>المشروع الذي يحتوي على الريليه<select id="utRelayTargetProject" required></select></label><label>Virtual Pin الخاص بالريليه<span class="field ut-pin-field"><input id="utRelayTargetPin" data-virtual-pin-value type="hidden" required value="V5" pattern="[Vv]?[0-9]{1,5}"><button type="button" class="ut-pin-open" data-pin-picker>V5</button></span></label><div id="utRelayCommandGroup"><label for="utRelayCommand">الأمر عند تحقق القاعدة</label><select id="utRelayCommand" class="ut-relay-choice-source" aria-label="الأمر عند تحقق القاعدة"><option value="on">تشغيل · ON</option><option value="off">إيقاف · OFF</option></select><div class="ut-relay-inline-choices" data-relay-select="utRelayCommand"><label><input type="radio" name="utRelayCommandChoice" value="on" checked><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">تشغيل · ON</span><small class="ut-relay-choice-note">تشغيل الريليه عند تحقق القاعدة</small></span></label><label><input type="radio" name="utRelayCommandChoice" value="off"><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">إيقاف · OFF</span><small class="ut-relay-choice-note">إيقاف الريليه عند تحقق القاعدة</small></span></label></div></div><div class="ut-r-options"><label class="ut-r-option"><input type="radio" name="utRelayExecution" value="device" checked><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">تحكم محلي</span><small class="ut-relay-choice-note">ينفذ الجهاز القاعدة من دون انترنت</small></span></label><label class="ut-r-option"><input type="radio" name="utRelayExecution" value="server"><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">تحكم عبر السيرفر</span><small class="ut-relay-choice-note">تُنفّذ القاعدة عبر المنصة</small></span></label></div><p class="ut-r-help" id="utRelayExecutionHelp">التنفيذ داخل الجهاز يعمل دون إنترنت بعد تحميل القاعدة إلى الجهاز وتحديث مكتبته. التحكم بين مشروعين على جهازين منفصلين يتم عبر السيرفر.</p><input id="utRelayRestore" type="checkbox" hidden aria-hidden="true"></section>
+<section><h4>إلى أين نرسل الإشعار؟</h4><div class="ut-r-options ut-relay-channel-grid"><label class="ut-r-option"><input id="utRelayTelegram" type="checkbox"><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">Telegram</span><small class="ut-relay-choice-note">إرسال عبر إعدادات تلجرام للمشروع</small></span></label><label class="ut-r-option"><input id="utRelayWhatsapp" type="checkbox"><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">WhatsApp</span><small class="ut-relay-choice-note">إرسال عبر إعدادات واتساب للمشروع</small></span></label><div class="ut-relay-terminal-choice"><label class="ut-r-option"><input id="utRelayTerminal" type="checkbox"><span class="ut-relay-choice-copy"><span class="ut-relay-choice-name">مسجل الأحداث</span><small class="ut-relay-choice-note">حفظ الحدث في Terminal</small></span></label><div id="utRelayTerminalFields" hidden><span class="field ut-pin-field"><input id="utRelayTerminalPin" data-virtual-pin-value type="hidden" value="V0" pattern="[Vv]?[0-9]{1,5}"><button type="button" class="ut-pin-open" data-pin-picker aria-label="اختيار Virtual Pin لمسجل الأحداث">V0</button></span></div></div></div><input id="utRelayNotify" type="checkbox" hidden><div id="utRelayMessageFields"><label id="utRelayMessageGroup">نص الإشعار عند تنفيذ القاعدة<textarea id="utRelayMessage" rows="2" maxlength="400">تم تنفيذ أمر الريليه</textarea></label><div id="utRelayLegacyMessages" hidden><label>نص التشغيل القديم<input id="utRelayOnMessage" maxlength="400" value="تم تشغيل الريليه"></label><label>نص الإيقاف القديم<input id="utRelayOffMessage" maxlength="400" value="تم إيقاف الريليه"></label></div><div class="ut-compact-flags ut-relay-attach-flags"><label><input id="utRelayIncludeValue" type="checkbox" checked><span>إرفاق القيمة</span></label><label><input id="utRelayIncludeDate" type="checkbox" checked><span>إرفاق التاريخ</span></label><label><input id="utRelayIncludeTime" type="checkbox" checked><span>إرفاق الوقت</span></label></div><p class="ut-r-help">الرسالة المباشرة تحتوي النص والقيمة عند توفر الاتصال.</p></div><input id="utRelayQueueOffline" type="checkbox" hidden disabled><input type="hidden" id="utRelayTerminalMessage" value=""><p class="ut-r-help">عند تفعيل مسجل الأحداث اختر رقم Virtual Pin المجاور له. تتضمن الرسالة القيمة وتاريخ ووقت الحدث.</p></section>
+<input id="utRelayEnabled" type="checkbox" checked hidden>
+<div class="ut-r-actions"><button type="submit" class="ut-r-primary">حفظ وتفعيل القاعدة</button><button type="button" id="utRelayCancel">إلغاء</button></div>
+</form><p id="utRelayStatus" role="status" aria-live="polite"></p>
+</div></dialog>
+<dialog id="utRelayChoiceDialog" aria-labelledby="utRelayChoiceTitle"><div class="ut-r-confirm-card"><h3 id="utRelayChoiceTitle">اختيار</h3><div id="utRelayChoiceOptions" class="ut-r-choice-options"></div><button type="button" id="utRelayChoiceCancel">إلغاء</button></div></dialog>
+<dialog id="utRelayConfirm" aria-labelledby="utRelayConfirmTitle"><div class="ut-r-confirm-card"><div class="ut-r-confirm-symbol">!</div><h3 id="utRelayConfirmTitle">حذف قاعدة الأتمتة</h3><p id="utRelayConfirmText"></p><div class="ut-r-confirm-actions"><button type="button" id="utRelayConfirmCancel">إلغاء</button><button type="button" id="utRelayConfirmYes" class="ut-r-danger">حذف القاعدة</button></div></div></dialog>
+<script src="./core/lazy/relay-loader.js?v=e7e9bd98eccf"></script>
+
+
+
+<dialog id="utAutomationDialog" dir="rtl" aria-label="إعداد إشعارات Virtual Pins">
+ <div class="ut-auto-header">
+  <div><h3>🔔 مركز أتمتة الإشعارات</h3><span class="ut-auto-subtitle">ULTRA TECH · Virtual Pin Automation</span></div>
+  <button type="button" id="utAutoClose" aria-label="إغلاق">✕</button>
+ </div>
+ <div class="ut-auto-content">
+  <section class="ut-auto-section" aria-label="القواعد المحفوظة">
+   <div class="ut-auto-head-actions"><h4 class="ut-auto-section-title">الإشعارات المحفوظة</h4><button type="button" id="utAutoNew">＋ إشعار جديد</button></div>
+   <div id="utAutoRules"></div>
+  </section>
+  <form id="utAutoForm" hidden novalidate>
+   <div class="ut-auto-form-head"><strong id="utAutoFormHeading">إشعار جديد</strong><button type="button" id="utAutoCancel">إلغاء</button></div><div id="utAutoFormValidation" role="alert" aria-live="assertive" style="color:#ffc0c0;padding:4px 8px;font-weight:650"></div>
+   <input type="hidden" id="utAutoId">
+   <section class="ut-auto-section">
+    <h4 class="ut-auto-section-title">01 · تفاصيل الإشعار</h4>
+    <div class="ut-auto-field"><label for="utAutoTitle">اسم الإشعار</label><input id="utAutoTitle" maxlength="70" required placeholder="مثال: انخفاض البطارية"></div>
+    <div class="ut-auto-field"><label for="utAutoPin">رقم Virtual Pin الذي نراقبه</label><span class="field ut-pin-field"><input id="utAutoPin" data-virtual-pin-value type="hidden" required value="30"><button type="button" class="ut-pin-open" data-pin-picker>V30</button></span></div>
+   </section>
+   <section class="ut-auto-section">
+    <h4 class="ut-auto-section-title">02 · نوع الحدث</h4>
+    <p class="ut-auto-help">اختر ارتفاعًا أو انخفاضًا، مع حد منفصل لإعادة تفعيل الإشعار.</p>
+    <div class="ut-auto-kind" role="radiogroup" aria-label="نوع الحدث">
+     <label class="ut-auto-kind-option"><input type="radio" name="utAutoDirectionChoice" value="high" checked><span class="ut-auto-kind-icon" aria-hidden="true">↗</span><span><span class="ut-auto-option-name">ارتفاع القيمة</span><span class="ut-auto-option-note">عند الوصول إلى الحد الأعلى ≥</span></span></label>
+     <label class="ut-auto-kind-option"><input type="radio" name="utAutoDirectionChoice" value="low"><span class="ut-auto-kind-icon" aria-hidden="true">↘</span><span><span class="ut-auto-option-name">انخفاض القيمة</span><span class="ut-auto-option-note">عند الوصول إلى الحد الأدنى ≤</span></span></label>
+    </div>
+    <input type="hidden" id="utAutoDir" value="high">
+    <div class="ut-auto-row">
+     <div class="ut-auto-field"><label for="utAutoTrigger" id="utAutoTriggerLabel">الحد الأعلى لتفعيل الإشعار</label><input id="utAutoTrigger" type="number" step="any" required></div>
+     <div class="ut-auto-field"><label for="utAutoReset">حد إعادة التسليح</label><input id="utAutoReset" type="number" step="any" required></div>
+    </div>
+    <p class="ut-auto-help" id="utAutoThresholdHelp">يرسل مرة واحدة عند بلوغ الحد الأعلى، ثم يعاد تسليحه عند الانخفاض لحد إعادة التسليح.</p>
+   </section>
+   <section class="ut-auto-section">
+    <h4 class="ut-auto-section-title">03 · رسالة الإشعار</h4>
+    <div class="ut-auto-field"><label for="utAutoMessage">نص الرسالة</label><textarea id="utAutoMessage" rows="3" maxlength="500" required></textarea></div>
+    <div class="ut-auto-switch-row"><span><strong>إرفاق القيمة الفعلية مع الرسالة</strong><small>عند التفعيل تُضاف قيمة Virtual Pin إلى نهاية النص</small></span><button type="button" id="utAutoIncludeValueSwitch" class="ut-auto-switch" role="switch" aria-checked="true" aria-label="إرفاق القيمة الفعلية"></button><input type="checkbox" id="utAutoIncludeValue" checked tabindex="-1" aria-hidden="true"></div>
+   </section>
+   <section class="ut-auto-section">
+        <div class="ut-auto-attachment-options" aria-label="إرفاق التاريخ والوقت">
+     <div class="ut-auto-switch-row ut-auto-attachment-row"><span><strong>إرفاق التاريخ</strong><small id="utAutoIncludeDateHint">مفعّل · سيُرفق تاريخ الحدث بالرسالة</small></span><button type="button" id="utAutoIncludeDateSwitch" class="ut-auto-switch" role="switch" aria-checked="true" aria-label="إرفاق التاريخ"></button><input id="utAutoIncludeDate" type="checkbox" checked hidden tabindex="-1" aria-hidden="true"></div>
+     <div class="ut-auto-switch-row ut-auto-attachment-row"><span><strong>إرفاق الوقت</strong><small id="utAutoIncludeTimeHint">مفعّل · سيُرفق وقت الحدث بالرسالة</small></span><button type="button" id="utAutoIncludeTimeSwitch" class="ut-auto-switch" role="switch" aria-checked="true" aria-label="إرفاق الوقت"></button><input id="utAutoIncludeTime" type="checkbox" checked hidden tabindex="-1" aria-hidden="true"></div>
+    </div><h4 class="ut-auto-section-title">04 · إلى أين نرسل الإشعار؟</h4>
+    <p class="ut-auto-help">اختر Telegram أو WhatsApp أو القناتين معًا. سيستخدم النظام مستلمي كل قناة المضبوطين في إعدادات المشروع.</p>
+    <div class="ut-auto-channel-grid">
+     <label class="ut-auto-channel-option"><input type="checkbox" id="utAutoTG" checked><span class="ut-auto-channel-icon" aria-hidden="true">✈</span><span><span class="ut-auto-option-name">Telegram</span><span class="ut-auto-option-note">إرسال عبر إعدادات تلجرام للمشروع</span></span><span class="ut-auto-choice-check" aria-hidden="true">✓</span></label>
+     <label class="ut-auto-channel-option"><input type="checkbox" id="utAutoWA"><span class="ut-auto-channel-icon" aria-hidden="true">◉</span><span><span class="ut-auto-option-name">WhatsApp</span><span class="ut-auto-option-note">إرسال عبر إعدادات واتساب للمشروع</span></span><span class="ut-auto-choice-check" aria-hidden="true">✓</span></label>
+     <label class="ut-auto-channel-option"><input type="checkbox" id="utAutoEventLog"><span class="ut-auto-channel-icon" aria-hidden="true">▤</span><span><span class="ut-auto-option-name">مسجل الأحداث</span><span class="ut-auto-option-note">Terminal ضمن نفس المشروع</span></span><span class="ut-auto-choice-check" aria-hidden="true">✓</span></label>
+    </div>
+    <div id="utAutoEventLogFields" class="ut-auto-row" hidden>
+     <div class="ut-auto-field"><label for="utAutoEventLogPin">Virtual Pin لمسجل الأحداث</label><span class="field ut-pin-field"><input id="utAutoEventLogPin" data-virtual-pin-value type="hidden" value="0"><button type="button" class="ut-pin-open" data-pin-picker>V0</button></span></div>
+     <input id="utAutoEventLogMessage" type="hidden" value="">
+    </div>
+    <p class="ut-auto-help">تسجيل الحدث: نص الرسالة الموحد مع الإضافات التي تحددها. تظهر أوقات التنفيذ دون رمز المنطقة الزمنية.</p>
+    <div id="utAutoChannelsState" class="ut-auto-channels-state" role="status" aria-live="polite"></div>
+   </section>
+   <div class="ut-auto-switch-row"><span><strong>تفعيل الإشعار</strong><small id="utAutoEnabledHint">الإشعار مفعّل، وسيعمل بعد الحفظ</small></span><button type="button" id="utAutoEnabledSwitch" class="ut-auto-switch" role="switch" aria-checked="true" aria-label="تفعيل الإشعار"></button><input type="checkbox" id="utAutoEnabled" checked hidden></div>
+   <div class="ut-auto-actions"><button class="ut-auto-primary" type="submit">حفظ الإشعار</button><button id="utAutoTest" type="button" hidden>🔔 اختبار الإشعار</button></div>
+   <p id="utAutoTestHint" class="ut-auto-help" hidden>يرسل اختبارًا فوريًا وفق إعدادات الإشعار المحفوظة، حتى إن لم يتحقق الشرط أو كان الإشعار معطّلًا. لا يغيّر حالة إعادة التسليح.</p>
+  </form>
+  <div id="utAutoStatus" role="status" aria-live="polite"></div>
+  <div id="utAutoTestOverlay" class="ut-auto-test-overlay" hidden>
+   <div class="ut-auto-test-panel" role="alertdialog" aria-modal="true" aria-labelledby="utAutoTestConfirmTitle" aria-describedby="utAutoTestConfirmText">
+    <div class="ut-auto-test-icon" aria-hidden="true">🔔</div>
+    <h4 id="utAutoTestConfirmTitle">اختبار إرسال الإشعار</h4>
+    <p id="utAutoTestConfirmText">هل تريد إرسال الإشعار الآن إلى القنوات المحفوظة؟ سيُرسل مهما كانت قيمة Virtual Pin، دون تغيير حالة الأتمتة.</p>
+    <div class="ut-auto-test-options"><button type="button" id="utAutoTestDismiss">إلغاء</button><button type="button" id="utAutoTestConfirm">إرسال الاختبار</button></div>
+   </div>
+  </div>
+ </div>
+</dialog>
+<script src="./widgets/relay-automation/relay-automation-15.js?v=416463815b85"></script>
+<!-- ULTRA TECH extension assets continue below -->
+
+
+<dialog id="utGPIODialog" aria-label="تعريفات GPIO" dir="rtl">
+ <div class="ut-gpio-head"><div><h3>▣ تعريفات GPIO</h3><span class="ut-gpio-subtitle">ULTRA TECH · DEVICE GPIO</span></div><button type="button" id="utGPIOClose">✕</button></div>
+ <form id="utGPIOForm" class="ut-gpio-fields">
+ <input id="utGPIOWidgetId" type="hidden">
+ <label>اسم التعريف<input id="utGPIOName" maxlength="50" required placeholder="مثال: حساس مستوى الماء"></label><label>اسم الأتمتة (اختياري، أحرف إنجليزية وأرقام و _)<input id="utGPIOAutomationName" maxlength="20" pattern="[A-Za-z_][A-Za-z0-9_]*" placeholder="مثال: RELAY1"></label>
+ <div class="ut-gpio-row"><label>رقم GPIO<input id="utGPIONumber" type="number" min="0" max="39" required value="5"></label><label>Virtual Pin<input id="utGPIOVPin" type="number" min="0" max="65535" required value="20"><small id="utGPIOVPinUsage" style="color:#99dddc">Available</small></label></div>
+ <div class="ut-gpio-row"><label>نوع الرجل<select id="utGPIOMode"><option value="INPUT">INPUT · مدخل</option><option value="INPUT_PULLUP">INPUT_PULLUP · مدخل بمقاومة داخلية</option><option value="OUTPUT">OUTPUT · مخرج</option></select></label><label id="utGPIOStartupWrap">حالة المخرج عند الإقلاع<select id="utGPIOStartup"><option value="off">مطفأ</option><option value="on">مفعّل</option><option value="last">آخر حالة</option></select></label><label>نوع التحكم للمخرج<select id="utGPIOButtonMode"><option value="switch">Switch · ثابت</option><option value="push">Push Button · لحظي</option></select></label></div>
+ <div class="ut-gpio-row"><label>لون ON / TRUE<input type="color" id="utGPIOOnColor" value="#25d5ac"></label><label>لون OFF / FALSE<input type="color" id="utGPIOOffColor" value="#596579"></label></div>
+ <p class="ut-gpio-hint">كل مؤشر يعرّف رجلًا واحدة وVirtual Pin واحدًا. المداخل ترسل 0 أو 1. الأرجل الحساسة والإشغال المزدوج مرفوضان على الجهاز. لن تُفعّل المخارج آليًا داخل الجهاز إلا بعد السماح الآمن بذلك في الكود.</p>
+ <label class="ut-gpio-check">تسجيل رسالة في Terminal<input id="utGPIOTerminal" type="checkbox"></label>
+ <div class="ut-gpio-row"><label>Virtual Pin للـTerminal<input id="utGPIOTerminalPin" type="number" min="0" max="65535" value="0"></label><label>نص Terminal<input id="utGPIOTerminalText" maxlength="160" placeholder="تغيّرت حالة GPIO"></label></div>
+ <label class="ut-gpio-check">إشعار التطبيق<input id="utGPIONotify" type="checkbox"></label><label>نص الإشعار<input id="utGPIONotifyText" maxlength="200"></label>
+ <label class="ut-gpio-check">Telegram<input id="utGPIOTelegram" type="checkbox"></label><label>رسالة Telegram<input id="utGPIOTelegramText" maxlength="200"></label>
+ <label class="ut-gpio-check">WhatsApp<input id="utGPIOWhatsapp" type="checkbox"></label><label>رسالة WhatsApp<input id="utGPIOWhatsappText" maxlength="200"></label>
+ <p id="utGPIOStatus" role="status" class="ut-gpio-status"></p><div class="ut-gpio-actions"><button type="submit" class="ut-gpio-primary" id="utGPIOSave">حفظ التعريف</button><button type="button" id="utGPIOCancel">إلغاء</button></div>
+ </form>
+</dialog>
+<script src="./widgets/notification-automation/notification-automation-16.js?v=9565298d691f"></script>
+
+
+
+<dialog id="utInputAutomationDialog" aria-label="أتمتة المدخلات"><div class="ut-auto-header"><div><h3><span aria-hidden="true">⇥</span> أتمتة المدخلات</h3><span class="ut-auto-subtitle">ULTRA TECH · GPIO INPUT AUTOMATION</span></div><button type="button" id="utInputHeaderClose" aria-label="إغلاق">✕</button></div><div class="ut-auto-content">
+<form id="utInputAutomationForm" novalidate><section class="ut-auto-section"><input type="hidden" id="utInputAutomationId">
+<label class="ut-input-private-title">اسم المؤشر<input id="utInputAutomationTitle" maxlength="50" required value="أتمتة المدخلات"></label>
+<details class="ut-input-safety"><summary>تنبيه بشأن الأرجل المحجوزة</summary><p>لا تستخدم GPIO4 أو GPIO5 إذا كان الإنفرتر موصولًا بهما. احجز أي رجل مستخدمة في كود Arduino.</p></details>
+</section><section class="ut-auto-section"><div class="ut-auto-head-actions"><h4 class="ut-auto-section-title">المدخلات والمخارج</h4><button type="button" id="utInputAddRow">＋ إضافة</button></div><div id="utInputRows"></div></section>
+<p id="utInputAutomationStatus" role="status" aria-live="polite" data-state="idle" style="color:#8ff0d6"></p>
+<div class="ut-in-actions"><button type="submit">حفظ ومزامنة</button><button id="utInputAutomationClose" type="button">إغلاق</button></div></form></div></dialog>
+
+<script src="./widgets/gpio/gpio-17.js?v=38957397a25d"></script>
+
+
+
+<dialog id="utUnifiedDialog" dir="rtl" aria-labelledby="utUnifiedTitle" aria-describedby="utUnifiedMessage">
+ <div class="ut-unified-head"><span class="ut-unified-brand">ULTRA TECH</span><h3 id="utUnifiedTitle">تأكيد العملية</h3></div>
+ <div id="utUnifiedMessage" class="ut-unified-message"></div><input id="utUnifiedInput" class="ut-unified-input" hidden autocomplete="off">
+ <div id="utUnifiedChoices" class="ut-choice-list" hidden></div>
+ <div id="utUnifiedActions" class="ut-unified-actions"><button id="utUnifiedCancel" type="button">إلغاء</button><button id="utUnifiedAccept" class="ut-accept" type="button">موافق</button></div>
+</dialog>
+<script src="./widgets/gpio/gpio-18.js?v=228d5b2164a3"></script>
+
+
+<script src="./core/select-touch-compat.js?v=a0c2f7319e80"></script>
+
+
+<script src="./widgets/relay-automation/relay-editor-folds.js?v=69206b27fe59"></script>
+
+
+
+<button id="utAdvOpen" type="button" hidden title="أتمتة متقدمة">⌘ أتمتة متقدمة</button>
+<dialog id="utAdvDialog" aria-label="محرر الأتمتة المتقدمة">
+<div class="adv-head"><strong>⌘ الأتمتة</strong><button id="utAdvClose" type="button" aria-label="إغلاق">✕</button></div>
+<div class="adv-body">
+
+<section class="ut-automation-overview" id="utAdvOverview">
+  <div class="ut-v2-quickbar">
+    <div class="ut-board-choice ut-board-global"><label for="utBoardTrigger"><span class="ut-board-symbol" aria-hidden="true">⌘</span><span>الجهاز</span></label><select id="utAdvBoard" aria-label="نوع ESP للمشروع" tabindex="-1"><option value="esp8266">ESP8266</option><option value="esp32">ESP32</option></select><div class="ut-board-picker"><button type="button" class="ut-board-trigger" id="utBoardTrigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="utBoardMenu"><span id="utBoardCurrent">ESP8266</span><span class="ut-board-chevron" aria-hidden="true"></span></button><div class="ut-board-menu" id="utBoardMenu" role="listbox" aria-label="اختر نوع الجهاز" hidden><button type="button" class="ut-board-option" role="option" data-board="esp8266" aria-selected="true"><span class="ut-board-option-chip" aria-hidden="true">8266</span><span>ESP8266</span><span class="ut-board-check" aria-hidden="true">✓</span></button><button type="button" class="ut-board-option" role="option" data-board="esp32" aria-selected="false"><span class="ut-board-option-chip" aria-hidden="true">32</span><span>ESP32</span><span class="ut-board-check" aria-hidden="true">✓</span></button></div></div></div>
+    <div class="ut-v2-quick-actions"><button type="button" id="utAdvSendAll" title="إعادة إرسال جميع الأتمتات المحفوظة إلى الجهاز">⇪ إرسال الكل</button><button type="button" id="utAdvAdd">＋ إضافة</button></div>
+  </div>
+  <div class="ut-overview-header"><strong>الأتمتات</strong></div>
+  <div class="ut-automation-list" id="utAdvCards" aria-live="polite"></div>
+  <section class="ut-v2-monitor" aria-label="مراقبة موارد ESP" id="utV2Monitor">
+    <div class="ut-v2-monitor-head"><strong>حالة الجهاز</strong><span id="utV2MonitorState">—</span></div>
+    <details class="ut-v2-monitor-details"><summary>تفاصيل الذاكرة</summary><div class="ut-v2-monitor-grid">
+      <div><small>Heap المتبقية</small><strong id="utV2Heap">—</strong></div>
+      <div><small>أكبر كتلة RAM</small><strong id="utV2Block">—</strong></div>
+      <div><small>Stack — أقل هامش مسجّل</small><strong id="utV2Stack">—</strong></div>
+      <div><small>LittleFS المستخدمة</small><strong id="utV2FS">—</strong></div>
+    </div>
+    <p id="utV2MonitorWarning" role="alert" aria-live="polite"></p>
+    </details>
+  </section>
+
+</section>
+<section id="utAdvEditPanel" class="ut-automation-edit" hidden>
+  <div class="ut-edit-heading" hidden><button type="button" id="utAdvBack">العودة للقائمة</button><strong id="utAdvEditHeading">تفاصيل الأتمتة</strong></div>
+  <select id="utAdvSelect" hidden aria-label="الأتمتة الحالية"></select>
+  <label>اسم الأتمتة <input id="utAdvTitle" maxlength="70" placeholder="مثال: Relay1"></label>
+  <div class="adv-activation-panel" hidden aria-label="التحكم بتفعيل الأتمتة المتقدمة">
+    <div class="adv-activation-info"><strong>حالة الأتمتة على ESP</strong><span id="utAdvActivationHint">الأتمتة معطّلة، ولن تنفّذ أوامرها حتى تفعيلها وحفظها.</span></div>
+    <input type="checkbox" id="utAdvEnabled" hidden aria-label="تفعيل الأتمتة على ESP">
+    <button type="button" id="utAdvToggle" class="adv-toggle-off" aria-pressed="false">○ تفعيل الأتمتة</button>
+  </div>
+<div class="ut-editor-heading"><div class="ut-editor-controls"><div class="ut-font-size-control" role="group" aria-label="حجم خط محرر الأكواد"><label for="utAdvFontSize">حجم الخط</label><input id="utAdvFontSize" type="number" value="16" min="1" max="120" step="1" inputmode="numeric" aria-label="حجم خط الكود بالبكسل" title="حجم الخط بالبكسل"><div class="ut-font-size-steps"><button type="button" id="utAdvFontPlus" aria-label="زيادة حجم الخط" title="زيادة حجم الخط">+</button><button type="button" id="utAdvFontMinus" aria-label="تقليل حجم الخط" title="تقليل حجم الخط">−</button></div></div><button type="button" id="utAdvCopy" title="نسخ كود الأتمتة">نسخ</button><button type="button" id="utAdvPaste" title="لصق عند المؤشر">لصق</button><button type="button" id="utAdvFullscreenTest" aria-expanded="false" hidden title="اختبار كود الأتمتة وإظهار الأخطاء">اختبار</button><button type="button" id="utAdvFullscreenSave" hidden title="حفظ الأتمتة ومزامنتها مع جهاز ESP">حفظ ومزامنة</button><button type="button" id="utAdvExpand" aria-pressed="false" title="تكبير محرر الأكواد">⛶ ملء الشاشة</button></div></div><label class="ut-editor-label"><span class="ut-code-shell"><span class="ut-code-gutter" id="utAdvGutter" aria-hidden="true"></span><span class="ut-code-viewport"><pre class="ut-code-colors" id="utAdvHighlighted" aria-hidden="true"></pre><span class="ut-code-complete" id="utAdvComplete"></span><textarea id="utAdvCode" spellcheck="false" maxlength="3400" placeholder="اكتب كود الأتمتة هنا..."></textarea></span></span><span class="ut-code-diagnostics" id="utAdvDiagnostics" role="status"></span></label>
+
+
+<div class="adv-actions" aria-label="أدوات محرر الأتمتة"><button type="button" id="utAdvExample">إدراج مثال</button><button type="button" id="utAdvFormat">تنسيق الكود</button><button type="button" id="utAdvExportSource">Export</button><button type="button" id="utAdvImportSource">Import</button><input type="file" id="utAdvImportFile" accept=".utal,text/plain" hidden><button type="button" id="utAdvCheck">اختبار</button><button type="button" id="utAdvV2Check" title="فحص محرك Hybrid V2 دون حفظ أو إرسال إلى الجهاز">فحص V2</button><button type="button" id="utAdvSimulate">محاكاة بدون جهاز</button><button type="button" id="utAdvExport">تصدير Arduino .ino</button><button type="button" id="utAdvSave" class="adv-primary">حفظ ومزامنة مع الجهاز</button></div>
+
+</section>
+<section class="ut-feedback-area" aria-label="نتائج الفحص والحفظ"><p id="utAdvStatus" role="status" aria-live="polite"></p><div class="ut-test-result-wrap"><button type="button" id="utAdvCopyErrors" class="ut-copy-errors" hidden aria-label="نسخ أخطاء الاختبار">نسخ الأخطاء</button><pre id="utAdvDevResult" role="status" aria-live="polite" hidden></pre></div></section>
+</div>
+<div class="ut-confirm-overlay" id="utAdvConfirm" hidden role="presentation">
+  <div class="ut-confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="utAdvConfirmTitle" aria-describedby="utAdvConfirmMessage" tabindex="-1">
+    <div class="ut-confirm-brand"><span class="ut-confirm-mark">⌘</span><span>ULTRA TECH</span></div>
+    <h3 id="utAdvConfirmTitle">تأكيد العملية</h3>
+    <p id="utAdvConfirmMessage"></p>
+    <div class="ut-confirm-buttons"><button type="button" id="utAdvConfirmCancel">إلغاء</button><button type="button" id="utAdvConfirmOk">تأكيد</button></div>
+  </div>
+</div>
+</dialog>
+
+<script src="./widgets/relay-automation/relay-automation-21.js?v=47cc1fa738e2"></script>
+
+
+<script src="./widgets/advanced-automation/advanced-automation-22.js?v=1f9404f703d8"></script>
+
+
+<script src="./core/lazy/clone-dialog-loader.js?v=93b78880031a"></script>
+
+
+
+<script src="./widgets/clone/clone-24.js?v=e485b06ceefb"></script>
+
+
+<script src="./widgets/parent/parent-25.js?v=3faf5f248d7d"></script>
+
+
+<dialog id="utAIDialog" aria-label="محادثة الأتمتة بالذكاء الاصطناعي">
+ <div class="ut-ai-shell">
+ <header class="ut-ai-head"><strong>✦ الأتمتة بالذكاء الاصطناعي</strong><div class="ut-ai-head-actions"><button type="button" class="ut-ai-icon-btn" id="utAIExpand" aria-label="تكبير المحادثة" title="تكبير المحادثة" aria-pressed="false">⛶</button><button type="button" class="ut-ai-icon-btn" id="utAIClose" aria-label="إغلاق المحادثة" title="إغلاق">×</button></div></header>
+ <div class="ut-ai-messages" id="utAIMessages" aria-live="polite"></div>
+ <details id="utAIRelayDetails" class="ut-ai-hidden-tools">
+  <summary>اعتماد أتمتة الريليه</summary><form id="utAIRelayForm"><input id="utAISourcePin" type="number"/><input id="utAITargetPin" type="number"/><input id="utAILow" type="number"/><input id="utAIHigh" type="number"/><input id="utAIWhatsapp" type="checkbox"/><button id="utAIApplyRelay" type="submit">اعتماد</button></form>
+ </details>
+ <section id="utAIAdvancedReview" class="ut-ai-hidden-tools" hidden><p id="utAIAdvancedStatus"></p><pre id="utAIAdvancedSource"></pre><select id="utAIAdvancedBoard"><option value="esp32">ESP32</option><option value="esp8266">ESP8266</option></select><button id="utAIAdvancedApply" type="button">اعتماد الأتمتة المتقدمة</button></section>
+ <form id="utAIForm" class="ut-ai-foot"><textarea id="utAIInput" maxlength="2000" rows="1" aria-label="اكتب رسالة" placeholder="اكتب رسالتك هنا..."></textarea><button class="ut-ai-send" type="submit">إرسال</button></form>
+ </div>
+</dialog>
+<script src="./core/lazy/ai-dialog-loader.js?v=a9d811a0678b"></script>
+
+
+<script src="./widgets/ai/ai-27.js?v=a27658d391e1"></script>
+
+<script src="./core/lazy/gpio-acceptance-loader.js?v=3a123390e56a"></script>
+</body></html>
+

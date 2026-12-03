@@ -1,0 +1,101 @@
+
+.ut-multi-backdrop{position:fixed;inset:0;z-index:25000;background:rgba(3,10,23,.40);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
+.ut-multi-panel{width:min(680px,96vw);max-height:85dvh;overflow:auto;direction:rtl;color:#ecfaff;border:1px solid rgba(86,215,225,.35);border-radius:20px;background:rgba(13,31,49,.88);box-shadow:0 20px 70px #0009;padding:18px;animation:utMultiIn .16s ease-out}
+@keyframes utMultiIn{from{transform:scale(.94);opacity:.3}to{transform:scale(1);opacity:1}}
+.ut-multi-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-weight:700}
+.ut-multi-header button,.ut-multi-settings button{background:#21445b;border:1px solid #47849a;border-radius:9px;color:white;padding:9px;cursor:pointer}
+.ut-multi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:10px}
+.ut-multi-cell{min-height:88px;min-width:0;border:1px solid #36667c;background:rgba(23,62,83,.72);border-radius:13px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;overflow-wrap:anywhere}
+.ut-multi-cell strong{color:#70eddb;font-variant-numeric:tabular-nums}
+.ut-multi-settings label{display:block;margin:10px 0}.ut-multi-settings input{max-width:100%;background:#0c2536;border:1px solid #49788e;color:white;border-radius:8px;padding:8px}
+.ut-multi-entry{display:grid;grid-template-columns:1fr 90px 36px;gap:7px;margin:7px 0}
+.ut-multi-entry input{width:100%;min-width:0}.ut-multi-entry button{padding:6px}
+.ut-multi-switch{display:flex!important;align-items:center;gap:12px;min-height:64px;padding:13px 15px;border:1px solid rgba(55,200,187,.55);border-radius:15px;background:linear-gradient(120deg,rgba(14,56,75,.96),rgba(17,85,87,.65));cursor:pointer;box-shadow:inset 0 1px #ffffff16,0 8px 24px #0003}.ut-multi-switch-text{font-size:15px;font-weight:800;flex:1}.ut-multi-switch input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.ut-multi-switch:focus-visible{outline:2px solid #7bffe6;outline-offset:3px}.ut-multi-switch[aria-checked='true']{border-color:#3af2cf;box-shadow:0 0 0 1px #3af2cf66,0 8px 24px #0003}.ut-multi-switch-track{width:55px;height:30px;border-radius:99px;background:#40566b;border:1px solid #7191a1;position:relative;flex:none;transition:background .18s}.ut-multi-switch-track:before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:white;box-shadow:0 2px 6px #0005;transition:transform .18s}.ut-multi-switch input:checked+.ut-multi-switch-track{background:#12a88e;border-color:#54e9d0}.ut-multi-switch input:checked+.ut-multi-switch-track:before{transform:translateX(-24px)}.ut-multi-switch:has(input:focus-visible){outline:2px solid #83ffe5;outline-offset:3px}.ut-multi-switch-status{font-size:12px;min-width:48px;color:#9cefe2}#utMultiEditorButton{margin:10px 0;padding:10px 15px;background:#154d62;color:white;border:1px solid #37c8bb;border-radius:10px;cursor:pointer}
+.ut-multi-entry{grid-template-columns:minmax(0,1fr) minmax(85px,125px) 88px 36px!important;gap:6px!important}
+.ut-multi-entry .ut-multi-decimals{width:100%;min-width:0;min-height:39px;border-radius:9px;border:1px solid #3e8990;background:#092431;color:#fff;font-size:13px}
+@media(max-width:390px){.ut-multi-entry{grid-template-columns:minmax(0,1fr) minmax(75px,100px) 68px 32px!important;gap:4px!important}}
+
+/* ULTRA TECH V5: per-reading fields shared by all multi-value widgets */
+.ut-multi-settings .ut-multi-entry{display:flex!important;flex-direction:column!important;gap:12px!important;margin:12px 0!important;padding:14px!important;border-radius:14px!important;border:1px solid rgba(54,199,188,.42)!important;background:linear-gradient(135deg,rgba(13,52,66,.94),rgba(9,34,51,.93))!important;min-width:0!important}
+.ut-multi-entry .ut-multi-entry-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ut-multi-entry .ut-multi-entry-title{font-size:13px;font-weight:750;color:#83e9da}
+.ut-multi-entry .ut-multi-delete{width:32px;min-height:30px;padding:3px!important;color:#ffd2d2;background:#60323d;border-color:#a85c65;flex:none}
+.ut-multi-entry .ut-multi-field{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;margin:0!important;min-width:0!important;color:#d4eef1;font-size:12px;font-weight:650}
+.ut-multi-entry .ut-multi-field input:not([type=hidden]),.ut-multi-entry .ut-multi-field select,.ut-multi-entry .ut-multi-field .ut-pin-open{width:100%!important;max-width:none!important;min-height:42px!important;box-sizing:border-box!important;margin:0!important;border-radius:9px!important}
+.ut-multi-entry .ut-multi-field .ut-pin-open{display:flex;align-items:center;justify-content:center}
+.ut-multi-cell .ut-multi-reading{display:inline-flex;align-items:baseline;justify-content:center;gap:5px;max-width:100%;flex-wrap:wrap;direction:auto}
+.ut-multi-cell .ut-multi-reading strong{min-width:0;overflow-wrap:anywhere}
+.ut-multi-cell .ut-multi-suffix{color:#b4e8e4;font-size:.8em;font-weight:650;overflow-wrap:anywhere;white-space:normal}
+
+/* ULTRA TECH — compact multi-reading editor: full-width name + a single controls row */
+.ut-multi-settings .ut-multi-entry{display:flex!important;flex-direction:column!important;gap:9px!important;overflow:visible!important;padding:12px!important}
+.ut-multi-entry .ut-multi-name-field{width:100%;min-width:0}
+.ut-multi-entry .ut-multi-entry-details{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.05fr) minmax(0,.93fr) 38px;gap:7px;align-items:end;width:100%;min-width:0}
+/* Keep the unit on the far right in the RTL values editor, regardless of inherited direction. */
+.ut-multi-settings .ut-multi-entry-details{direction:rtl!important}
+.ut-multi-settings .ut-multi-unit-field{grid-column:1}
+.ut-multi-settings .ut-multi-pin-field{grid-column:2}
+.ut-multi-settings .ut-multi-decimal-field{grid-column:3}
+.ut-multi-settings .ut-multi-delete-field{grid-column:4}
+.ut-multi-entry .ut-multi-field-label{font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:#9edfd9}
+.ut-multi-entry .ut-multi-field input:not([type=hidden]),.ut-multi-entry .ut-multi-field .ut-pin-open,.ut-multi-entry .ut-multi-decimal-trigger{width:100%!important;max-width:100%!important;min-width:0!important;height:39px!important;min-height:39px!important;padding:6px 7px!important;font-size:12px!important;border-radius:9px!important;box-sizing:border-box!important}
+.ut-multi-entry .ut-multi-field .ut-pin-open{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ut-multi-entry .ut-multi-delete-field{gap:6px!important}
+.ut-multi-entry .ut-multi-delete{width:38px!important;height:39px!important;min-height:39px!important;border-radius:9px!important;font-size:21px!important;line-height:1!important;display:flex;align-items:center;justify-content:center}
+.ut-multi-entry .ut-multi-decimal-picker{position:relative;width:100%;min-width:0}
+.ut-multi-entry .ut-multi-decimals[hidden],.ut-multi-entry .ut-multi-decimal-menu[hidden]{display:none!important}
+.ut-multi-entry .ut-multi-decimal-trigger{color:#d3fbfa!important;background:linear-gradient(135deg,#102c3c,#15545a)!important;border:1px solid #35c9ba!important;box-shadow:inset 0 0 0 1px rgba(55,225,199,.08);font-weight:750!important;white-space:nowrap;cursor:pointer}
+.ut-multi-entry .ut-multi-decimal-trigger:focus-visible{outline:2px solid #68f5dc;outline-offset:2px}
+.ut-multi-entry .ut-multi-decimal-menu{position:absolute;top:calc(100% + 5px);right:0;left:0;min-width:96px;max-height:250px;overflow:auto;z-index:45;padding:5px;border:1px solid #43d5c6;border-radius:11px;background:#0b2836;box-shadow:0 12px 30px rgba(0,0,0,.5);direction:rtl}
+.ut-multi-entry .ut-multi-decimal-option{display:block;width:100%;min-height:34px!important;padding:6px 8px!important;margin:1px 0!important;text-align:center;border-radius:7px!important;background:transparent!important;border:1px solid transparent!important;color:#d8f6f7!important;font-size:12px!important}
+.ut-multi-entry .ut-multi-decimal-option:hover,.ut-multi-entry .ut-multi-decimal-option:focus-visible{background:#184e55!important;border-color:#339b9a!important}
+.ut-multi-entry .ut-multi-decimal-option.is-selected{color:#75ffde!important;border-color:#38c9b8!important;background:#15514f!important;font-weight:800}
+@media(max-width:390px){.ut-multi-entry .ut-multi-entry-details{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr) 33px;gap:4px}.ut-multi-entry .ut-multi-delete{width:33px!important}.ut-multi-entry .ut-multi-field-label{font-size:10px}}
+/* ULTRA TECH — two aligned font-size controls and centered multi-reading fields */
+.ut-multi-settings .ut-multi-size-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;width:100%;margin:12px 0 16px}
+.ut-multi-settings .ut-multi-size-row label{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:7px;min-width:0;margin:0;font-size:12px;font-weight:700;color:#9edfd9}
+.ut-multi-settings .ut-multi-size-row input{width:100%;max-width:100%;box-sizing:border-box;min-height:40px;margin:0;text-align:center;direction:ltr;border:1px solid #35c9ba;border-radius:9px;background:#102e3d;color:#e3fbf9;font-weight:750}
+.ut-multi-settings .ut-multi-size-row input:focus-visible{outline:2px solid #61efd7;outline-offset:1px}
+.ut-multi-entry .ut-multi-field-label{text-align:center}
+.ut-multi-entry .ut-multi-name-field input,.ut-multi-entry .ut-multi-unit-field input{text-align:center}
+.ut-multi-entry .ut-multi-pin-field .ut-pin-open,.ut-multi-entry .ut-multi-decimal-trigger{text-align:center;justify-content:center}
+.ut-multi-grid .ut-multi-cell{text-align:center;align-items:center;justify-content:center}
+/* ULTRA TECH — independent multi-value grid column setting */
+.ut-multi-settings .ut-multi-columns-field{display:flex;flex-direction:column;gap:7px;margin:0;min-width:0;align-self:stretch;justify-content:flex-end}
+.ut-multi-settings .ut-multi-columns-label{margin:0;text-align:center;color:#9edfd9;font-size:12px;font-weight:750}
+.ut-multi-settings .ut-multi-columns-select{width:100%;max-width:100%;min-height:40px;padding:6px 3px;border:1px solid #35c9ba;border-radius:10px;background:#102e3d;color:#e3fbf9;font-weight:750;text-align:center;text-align-last:center;cursor:pointer;box-sizing:border-box}
+.ut-multi-settings .ut-multi-columns-select:focus-visible{outline:2px solid #61efd7;outline-offset:2px}
+.ut-multi-settings .ut-multi-columns-select option{background:#102e3d;color:#e3fbf9}
+/* ULTRA TECH branded dropdown for number of columns */
+.ut-multi-settings .ut-multi-columns-picker{position:relative;width:100%;min-width:0}
+.ut-multi-settings .ut-multi-columns-select[hidden],.ut-multi-settings .ut-multi-columns-menu[hidden]{display:none!important}
+.ut-multi-settings .ut-multi-columns-trigger{width:100%;min-height:40px;padding:7px 5px;border:1px solid #35c9ba;border-radius:10px;background:linear-gradient(135deg,#102c3c,#15545a);color:#e3fbf9;font-size:13px;font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 0 0 1px rgba(55,225,199,.08)}
+.ut-multi-settings .ut-multi-columns-trigger .ut-multi-columns-arrow{font-size:10px;color:#75ffde;transition:transform .15s}
+.ut-multi-settings .ut-multi-columns-trigger[aria-expanded="true"] .ut-multi-columns-arrow{transform:rotate(180deg)}
+.ut-multi-settings .ut-multi-columns-trigger:focus-visible{outline:2px solid #68f5dc;outline-offset:2px}
+.ut-multi-settings .ut-multi-columns-menu{position:absolute;top:calc(100% + 5px);right:0;min-width:max(100%,165px);max-width:min(220px,85vw);max-height:250px;overflow-y:auto;z-index:60;padding:5px;border:1px solid #43d5c6;border-radius:11px;background:#0b2836;box-shadow:0 12px 30px rgba(0,0,0,.5);direction:rtl}
+.ut-multi-settings .ut-multi-columns-option{display:flex;width:100%;min-height:35px;padding:7px 10px;margin:1px 0;align-items:center;justify-content:space-between;border:1px solid transparent;border-radius:7px;background:transparent;color:#d8f6f7;font-size:12px;font-weight:650;text-align:right;cursor:pointer}
+.ut-multi-settings .ut-multi-columns-option:hover,.ut-multi-settings .ut-multi-columns-option:focus-visible{background:#184e55;border-color:#339b9a;outline:none}
+.ut-multi-settings .ut-multi-columns-option.is-selected{color:#75ffde;border-color:#38c9b8;background:#15514f;font-weight:800}
+.ut-multi-settings .ut-multi-columns-check{opacity:0;color:#75ffde;font-size:14px}
+.ut-multi-settings .ut-multi-columns-option.is-selected .ut-multi-columns-check{opacity:1}
+@media(max-width:390px){.ut-multi-settings .ut-multi-columns-trigger{font-size:11px;padding-inline:3px}}
+
+.ut-multi-settings .ut-multi-size-row label,.ut-multi-settings .ut-multi-columns-label{font-size:clamp(10px,2.7vw,12px);line-height:1.35;min-height:2.7em;display:flex;align-items:center;justify-content:center;text-align:center}
+.ut-multi-settings .ut-multi-size-row input,.ut-multi-settings .ut-multi-columns-select{font-size:13px}
+@media(max-width:390px){.ut-multi-settings .ut-multi-size-row{gap:5px}.ut-multi-settings .ut-multi-columns-select{font-size:11px;padding-inline:1px}}
+.ut-multi-grid{min-width:0}
+.ut-multi-grid .ut-multi-cell{min-width:0;box-sizing:border-box;overflow:hidden;padding:clamp(4px,1.8vw,12px);overflow-wrap:anywhere;word-break:break-word}
+.ut-multi-grid .ut-multi-reading{min-width:0;max-width:100%}
+/* ULTRA TECH V5: bounded popover + western digits + RTL unit alignment */
+.ut-multi-settings .ut-multi-columns-select[type=hidden]{display:none!important}
+.ut-multi-columns-menu.ut-multi-columns-portal{position:fixed!important;right:auto!important;min-width:0!important;max-width:calc(100vw - 16px)!important;box-sizing:border-box!important;z-index:30050!important;overscroll-behavior:contain}
+.ut-multi-columns-portal{padding:5px;border:1px solid #43d5c6;border-radius:11px;background:#0b2836;box-shadow:0 12px 30px rgba(0,0,0,.5);direction:rtl;overflow-y:auto}
+.ut-multi-columns-portal .ut-multi-columns-option{display:flex;width:100%;min-height:35px;padding:7px 10px;margin:1px 0;align-items:center;justify-content:space-between;border:1px solid transparent;border-radius:7px;background:transparent;color:#d8f6f7;font-size:12px;font-weight:650;text-align:right;cursor:pointer}
+.ut-multi-columns-portal .ut-multi-columns-option:hover,.ut-multi-columns-portal .ut-multi-columns-option:focus-visible{background:#184e55;border-color:#339b9a;outline:none}
+.ut-multi-columns-portal .ut-multi-columns-option.is-selected{color:#75ffde;border-color:#38c9b8;background:#15514f;font-weight:800}
+.ut-multi-columns-portal .ut-multi-columns-check{opacity:0;color:#75ffde;font-size:14px}
+.ut-multi-columns-portal .ut-multi-columns-option.is-selected .ut-multi-columns-check{opacity:1}
+.ut-multi-settings .ut-multi-size-row input[data-ut-multi-size]{direction:ltr!important;unicode-bidi:isolate;font-family:Arial,Roboto,sans-serif;font-variant-numeric:lining-nums tabular-nums}
+.ut-multi-grid .ut-multi-reading{direction:rtl!important;flex-direction:row!important;align-items:baseline;justify-content:center}
+.ut-multi-grid .ut-multi-reading strong{direction:ltr;unicode-bidi:isolate}

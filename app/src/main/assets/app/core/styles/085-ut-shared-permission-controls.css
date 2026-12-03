@@ -1,0 +1,7 @@
+
+body.ut-shared-design-readonly #widgetGrid .control-toggle,
+body.ut-shared-design-readonly #widgetGrid .numeric-step-btn,
+body.ut-shared-design-readonly #widgetGrid .numeric-current,
+body.ut-shared-design-readonly #widgetGrid .text-input-field,
+body.ut-shared-design-readonly #widgetGrid .terminal-command,
+body.ut-shared-design-readonly #widgetGrid .terminal-send {pointer-events:none!important;opacity:.75!important;}

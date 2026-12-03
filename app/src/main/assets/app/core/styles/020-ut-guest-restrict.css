@@ -1,0 +1,4 @@
+
+body.ut-guest-session #addBtn,body.ut-guest-session #projectLayoutBtn,
+body.ut-guest-session #sortModeBtn,body.ut-guest-session .project-card .actions,
+body.ut-guest-session #layoutControls,body.ut-guest-session #projectLayoutControls{display:none!important}

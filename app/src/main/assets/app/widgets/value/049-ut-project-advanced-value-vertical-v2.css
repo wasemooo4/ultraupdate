@@ -1,0 +1,19 @@
+
+/* In project advanced settings, show each value's fields in the requested vertical order. */
+#projectEditor #projectExtraMetrics details.ut-project-metric-row[open] > .ut-project-metric-fields {
+  display:flex!important;flex-direction:column!important;gap:10px!important;align-items:stretch!important;
+  grid-template-columns:none!important;overflow:visible!important;
+}
+#projectEditor #projectExtraMetrics .ut-project-metric-fields > .field {
+  display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%;min-width:0;
+}
+#projectEditor #projectExtraMetrics .ut-project-metric-fields > .field > label {
+  font-size:12px!important;font-weight:700;color:#c5e9e7;text-align:right;white-space:normal!important;
+}
+#projectEditor #projectExtraMetrics .ut-project-metric-fields > .field > input,
+#projectEditor #projectExtraMetrics .ut-project-metric-fields > .field > select,
+#projectEditor #projectExtraMetrics .ut-project-metric-fields > .field > button {
+  width:100%;min-height:40px;box-sizing:border-box;text-align:right;
+}
+#projectEditor #projectExtraMetrics .ut-metric-other-fields {display:grid;grid-template-columns:1fr!important;width:100%;gap:9px;}
+#projectEditor #projectExtraMetrics .ut-metric-other-fields[hidden]{display:none!important}

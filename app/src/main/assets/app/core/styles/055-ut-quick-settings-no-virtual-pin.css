@@ -1,0 +1,11 @@
+
+/* Only the 2-second shortcut hides pin assignment. The standard editor is unchanged. */
+body.ut-quick-widget-settings #widgetEditor .ut-pin-field,
+body.ut-quick-widget-settings #widgetEditor #utButtonTargetField,
+body.ut-quick-widget-settings #widgetEditor #utButtonGPIOField,
+body.ut-quick-widget-settings #widgetEditor #nativeTokenField,
+body.ut-quick-widget-settings #widgetEditor [data-pin-picker],
+body.ut-quick-widget-settings #widgetEditor #addFlowerMetric,
+body.ut-quick-widget-settings #widgetEditor [data-remove-flower],
+body.ut-quick-widget-settings #widgetEditor .led-pin-inline {display:none!important}
+body.ut-quick-widget-settings #widgetEditor #flowerMetricList .ut-pin-open{display:none!important}

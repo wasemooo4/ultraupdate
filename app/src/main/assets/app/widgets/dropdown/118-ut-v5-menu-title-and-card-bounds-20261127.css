@@ -1,0 +1,40 @@
+
+/* Menu-specific face title: intentionally separate from hidden editing titles. */
+#widgetGrid .ut-menu-widget,.widget-grid .ut-menu-widget{
+ box-sizing:border-box!important;min-width:0!important;min-height:0!important;
+ max-width:100%!important;max-height:100%!important;
+ overflow:hidden!important;display:flex!important;flex-direction:column!important;
+ gap:clamp(2px,0.6vw,5px)!important;
+ padding:clamp(3px,0.8vw,8px)!important;
+}
+#widgetGrid .ut-menu-widget .ut-menu-face-title,.widget-grid .ut-menu-widget .ut-menu-face-title{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ flex:0 0 auto!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;padding:0 2px!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ text-align:center!important;direction:rtl!important;
+ font-size:clamp(10px,2.7vw,13px)!important;font-weight:750!important;
+ line-height:1.2!important;color:#d5f8f3!important;
+}
+#widgetGrid .ut-menu-widget .card-top,.widget-grid .ut-menu-widget .card-top{
+ min-height:0!important;height:0!important;max-height:0!important;
+ flex:0 0 0!important;margin:0!important;padding:0!important;
+ overflow:visible!important;position:static!important;
+}
+#widgetGrid .ut-menu-widget .ut-menu-trigger,.widget-grid .ut-menu-widget .ut-menu-trigger{
+ box-sizing:border-box!important;position:relative!important;z-index:1!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ flex:0 1 auto!important;min-height:0!important;max-height:100%!important;
+ margin:0!important;padding:clamp(3px,0.8vw,8px) 7px!important;
+ gap:5px!important;border-radius:9px!important;overflow:hidden!important;
+}
+#widgetGrid .ut-menu-widget .ut-menu-trigger-icon,.widget-grid .ut-menu-widget .ut-menu-trigger-icon{
+ width:clamp(18px,5vw,25px)!important;height:clamp(18px,5vw,25px)!important;
+ min-width:0!important;
+}
+#widgetGrid .ut-menu-widget .ut-menu-trigger-label,.widget-grid .ut-menu-widget .ut-menu-trigger-label{
+ min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ font-size:clamp(10px,2.8vw,13px)!important;
+}
+/* Controls remain accessible when arranging and do not consume card-face height. */
+#widgetGrid.sort-mode .ut-menu-widget .ut-menu-face-title{pointer-events:none!important;}

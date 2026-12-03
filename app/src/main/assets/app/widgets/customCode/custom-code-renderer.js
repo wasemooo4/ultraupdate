@@ -1,0 +1,2 @@
+window.UTWidgetRenderers=window.UTWidgetRenderers||Object.create(null);
+window.UTWidgetRenderers.customCode=function(w,c){return `<article class="card widget-card ut-custom-card" data-widget-id="${c.id}" data-slot="${c.slot}" data-grid-size="${c.size}" style="${c.position}"><div class="card-top"><div class="card-title">${c.title}</div>${c.handles}${c.actions}</div><div class="ut-custom-host" data-ut-custom-host="${c.id}"></div></article>`;};

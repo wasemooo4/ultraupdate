@@ -1,0 +1,31 @@
+
+/* ULTRA TECH / independent clone: deliberate dark navy and mint identity. */
+#utCloneTemplateDialog{max-width:min(530px,calc(100vw - 20px));width:100%;box-sizing:border-box;color:#edfdf7;background:linear-gradient(152deg,#142c3d,#091b2b);border:1px solid #318b78;border-radius:18px;padding:19px;box-shadow:0 20px 75px #000b;direction:rtl}
+#utCloneTemplateDialog::backdrop{background:#020d17cb}
+#utCloneTemplateDialog .ut-clone-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid #29575b;padding-bottom:12px;margin-bottom:12px}
+#utCloneTemplateDialog .ut-clone-head img{width:45px;height:45px;object-fit:cover;border-radius:11px;border:1px solid #3cb69d}
+#utCloneTemplateDialog h3{margin:0;color:#8cf4d0;font-size:18px}
+#utCloneTemplateDialog p{line-height:1.65;color:#bbd8de;font-size:13px}
+#utCloneTemplateDialog label{display:block;margin:12px 0 5px;font-weight:700;font-size:13px;color:#d6fff1}
+#utCloneTemplateDialog input{width:100%;box-sizing:border-box;direction:ltr;text-align:center;background:#0a1927;color:#f2fffa;border:1px solid #3a7372;border-radius:9px;padding:12px;font:600 14px ui-monospace,monospace;letter-spacing:.5px}
+#utCloneTemplateDialog .ut-clone-qr{display:grid;place-items:center;background:#fff;border-radius:13px;padding:10px;width:min(275px,100%);box-sizing:border-box;margin:14px auto}
+#utCloneTemplateDialog canvas{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated}
+#utCloneTemplateDialog .ut-clone-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+#utCloneTemplateDialog button{border-radius:10px;padding:10px 13px;cursor:pointer;background:#165949;color:#eafff9;border:1px solid #3a9c7c;font:700 13px system-ui,Tahoma,sans-serif}
+#utCloneTemplateDialog button:disabled{opacity:.55;cursor:wait}
+#utCloneTemplateDialog .ut-clone-close{background:#293a4b;border-color:#536b77}
+#utCloneTemplateDialog .ut-clone-status{min-height:20px;color:#a8f0d3;overflow-wrap:anywhere}
+#utCloneTemplateDialog .ut-clone-reader{margin:12px 0;border:1px solid #397e75;border-radius:12px;overflow:hidden;background:#071621}
+#utCloneTemplateDialog .ut-clone-reader video{display:block;width:100%;max-height:320px;object-fit:contain}
+#utCloneTemplateDialog [hidden],#utProjectAddDialog [hidden]{display:none!important}
+/* Choice menu reuses the existing addBtn: no duplicate addition control. */
+#utProjectAddDialog{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-width:440px;padding:20px;background:linear-gradient(150deg,#142d3d,#091b2b);color:#e9fff5;border:1px solid #399e83;border-radius:18px;box-shadow:0 20px 70px #000b;direction:rtl}
+#utProjectAddDialog::backdrop{background:#010d18c9}
+#utProjectAddDialog .ut-add-head{display:flex;gap:12px;align-items:center;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid #36675e}
+#utProjectAddDialog .ut-add-head img{width:47px;height:47px;object-fit:cover;border-radius:11px;border:1px solid #3ba98e}
+#utProjectAddDialog h3{color:#a1fbdc;font-size:18px;margin:0}
+#utProjectAddDialog .ut-add-list{display:grid;gap:10px}
+#utProjectAddDialog .ut-add-list button{display:flex;align-items:center;gap:12px;text-align:right;width:100%;padding:14px;border-radius:12px;border:1px solid #377e72;background:#103b40;color:#edfff8;font:700 14px system-ui,Tahoma,sans-serif;cursor:pointer}
+#utProjectAddDialog .ut-add-list button:hover,#utProjectAddDialog .ut-add-list button:focus-visible{background:#1c615b;border-color:#6ce3bd;outline:0}
+#utProjectAddDialog .ut-add-list svg{width:22px;height:22px;flex:0 0 22px;stroke:#8cf4d0;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#utProjectAddDialog .ut-add-cancel{margin-top:15px;padding:9px 16px;border-radius:9px;background:#293b49;color:#fff;border:1px solid #516977;cursor:pointer}

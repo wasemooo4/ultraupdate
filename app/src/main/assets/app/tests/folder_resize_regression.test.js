@@ -1,0 +1,17 @@
+const fs=require('fs'),assert=require('assert'),vm=require('vm');
+const src=fs.readFileSync('widgets/folder/folder-resize-events.js','utf8');
+assert(src.includes('content.clientWidth<=430'));
+assert(!src.includes('innerWidth<=430'));
+const listeners={};
+const content={clientWidth:390,getBoundingClientRect:()=>({}),};
+const card={dataset:{widgetId:'widget1'},classList:{contains:()=>true}};
+const handle={closest:s=>s==='.widget-card'?card:content,classList:{contains:()=>false}};
+const event={button:0,isPrimary:true,pointerId:1,target:{closest:sel=>sel.includes('grid-resize')?handle:null},clientX:12,clientY:9,preventDefault(){},stopPropagation(){}};
+const win={};
+const project={widgets:[{id:'widget1',folderId:'f1',gridX:0,gridY:0,gridW:4,gridH:4}]};
+const sandbox={sortMode:true,document:{addEventListener:(key,fn)=>{(listeners[key]??=[]).push(fn)}},getComputedStyle:()=>({columnGap:'4px',rowGap:'4px',paddingLeft:'0px',paddingRight:'0px',gridAutoRows:'minmax(0px, 28px)'}),utFolderProject:()=>project,utFolderRectangle:()=>({x:0,y:0,width:4,height:4}),utFolderFits:()=>true,save() {},window:win};
+vm.createContext(sandbox);vm.runInContext(src,sandbox);
+const down=listeners.pointerdown[0];assert(down,'missing resize handler');
+down(event);const state=vm.runInContext('utFolderResizeState',sandbox);assert(state,'resize must initialize without ReferenceError');
+assert.strictEqual(state.stepY,32,'must use positive row size 28px + gap 4px');
+console.log('PASS: folder resize pointer event and minmax row sizing');

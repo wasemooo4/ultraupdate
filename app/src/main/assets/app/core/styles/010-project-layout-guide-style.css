@@ -1,0 +1,8 @@
+
+.project-layout-guide{grid-column:1/-1;padding:14px 16px;border:1px solid #31536a;border-radius:13px;background:linear-gradient(145deg,#172b42,#112238);color:#d9e7f6;text-align:right;line-height:1.85;font-size:12px}
+.project-layout-guide h3{margin:0 0 9px;color:#6ee7d2;font-size:14px;font-weight:750}
+.project-layout-guide p{margin:7px 0}
+.project-layout-guide strong{color:#fff}
+.project-guide-grip{display:inline-grid;place-items:center;min-width:23px;height:23px;margin:0 3px;padding:0 4px;border:1px solid #47718a;border-radius:6px;color:#6ee7d2;font-size:16px;vertical-align:middle}
+.project-layout-guide .project-guide-note{margin-top:10px;padding-top:8px;border-top:1px solid #304a62;color:#9fb4ca;font-size:11px}
+@media(max-width:480px){.project-layout-guide{padding:12px;font-size:11px}.project-layout-guide h3{font-size:13px}}

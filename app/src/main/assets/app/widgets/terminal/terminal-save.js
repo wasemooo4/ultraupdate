@@ -1,0 +1,5 @@
+function utSaveTerminalWidget(ctx){
+const {p,id,old,type,titleValue,token,virtualNumber,sourceSettings,targetSlot,gpioControl,gpioNumber}=ctx;
+ if(type==="terminal"){const terminalTheme=document.querySelector('input[name="utTerminalTheme"]:checked')?.value||"black";const item={id:id||("term"+Date.now()),type:"terminal",terminalTheme,terminalOpaque:document.getElementById('utTerminalOpaque').checked,slot:targetSlot,title:titleValue,token,virtualNumber,terminalLines:Array.isArray(old?.terminalLines)?old.terminalLines:[],lastRemoteValue:old?.lastRemoteValue??null,connected:old?.connected??null,updated:old?.updated??"Terminal ready"};Object.assign(item,sourceSettings);preserveGridGeometry(item,old,p);if(old?.utMultiValues)item.utMultiValues=JSON.parse(JSON.stringify(old.utMultiValues));if(old){item.ultraHidden=old.ultraHidden;item.ultraColor=old.ultraColor;}if(old){p.widgets=p.widgets.map(w=>w.id===id?item:w);clearTimeout(refreshTimers[id]);delete refreshTimers[id]}else p.widgets.push(item);save();widgetEditor.close();render();return;}
+
+}

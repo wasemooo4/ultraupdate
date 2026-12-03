@@ -1,0 +1,4 @@
+
+/* v117: independent numeric control for the center button label. */
+.flower-widget .flower-core{font-size:var(--flower-core-font-size,12px)!important;line-height:1.12!important;white-space:normal;overflow-wrap:anywhere;text-align:center;}
+.flower-widget .card-top .card-title{display:none!important;}

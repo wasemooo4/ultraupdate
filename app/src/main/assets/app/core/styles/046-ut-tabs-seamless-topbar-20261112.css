@@ -1,0 +1,58 @@
+
+/* Join the tab rail directly to the existing header. No DOM movement or event changes. */
+body:has(#projectTabs:not([hidden])) > header {
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+  border-bottom:0!important;
+  border-radius:0!important;
+  background:#132136!important;
+  box-shadow:none!important;
+}
+body:has(#projectTabs:not([hidden])) > header > .section-head[hidden]{display:none!important;}
+body:has(#projectTabs:not([hidden])) > main {
+  padding-top:0!important;
+  margin-top:0!important;
+}
+#projectTabs:not([hidden]) {
+  margin-top:-1px!important;
+  margin-bottom:0!important;
+  padding-top:3px!important;
+  padding-bottom:7px!important;
+  border:0!important;
+  border-top:0!important;
+  border-bottom:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:#132136!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+#projectTabs .project-tab {
+  border:1px solid rgba(101,137,163,.27)!important;
+  border-radius:10px!important;
+  background:#1a2e45!important;
+  color:#cbdcec!important;
+  box-shadow:none!important;
+}
+#projectTabs .project-tab.active {
+  border-color:#35d0ba!important;
+  border-radius:10px!important;
+  background:#175149!important;
+  color:#d5fff5!important;
+  box-shadow:inset 0 0 0 1px rgba(53,208,186,.13)!important;
+}
+#projectTabs .project-tab.active::after,
+#projectTabs .project-tab.active::before {
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#projectTabs .project-tab-add {background:#1b3c46!important;}
+#widgetGrid:not([hidden]) {padding-top:8px!important;}
+@media(max-width:600px){
+ #projectTabs:not([hidden]){padding-top:3px!important;padding-bottom:6px!important;}
+ #widgetGrid:not([hidden]){padding-top:7px!important;}
+}

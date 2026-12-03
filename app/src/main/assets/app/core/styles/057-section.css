@@ -1,0 +1,8 @@
+
+/* Hardware token management — owner only; scoped to the project editor. */
+#utHardwareTokenSection[hidden]{display:none!important}
+.ut-hardware-token-line{display:flex;align-items:stretch;gap:8px;direction:ltr}
+.ut-hardware-token-line input{min-width:0;flex:1;font-family:monospace;font-size:12px;text-align:left;user-select:text!important;-webkit-user-select:text!important}
+.ut-hardware-token-line button{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:9px}
+.ut-rotate-token-warning{font-size:12px;line-height:1.9;color:#e6f1fa}
+.ut-rotate-token-warning strong{color:#ffb87d}

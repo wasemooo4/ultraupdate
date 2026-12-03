@@ -1,0 +1,5 @@
+
+/* Every project advanced metric owns its own display suffix; keep it outside the live number node. */
+#projectGrid .ut-project-value-reading{display:flex;align-items:baseline;justify-content:center;gap:3px;max-width:100%;min-width:0;overflow:hidden;direction:ltr}
+#projectGrid .ut-project-value-reading .project-value-number{min-width:0;flex:0 1 auto}
+#projectGrid .ut-project-value-suffix{flex:0 1 auto;min-width:0;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(9px,2.1vw,13px);line-height:1.15;color:#b8e9e4;font-weight:650;unicode-bidi:isolate}

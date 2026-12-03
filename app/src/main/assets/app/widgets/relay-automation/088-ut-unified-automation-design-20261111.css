@@ -1,0 +1,35 @@
+
+/* Shared visual language derived from Notification Automation; scoped to the two other automation dialogs. */
+#utRelayDialog,#utInputAutomationDialog{width:min(640px,calc(100vw - 24px));max-height:min(90dvh,920px);padding:0;overflow:auto;direction:rtl;border:1px solid #31576b;border-radius:22px;background:linear-gradient(165deg,#172f42 0%,#101e30 75%);box-shadow:0 28px 90px #000b;color:#f0f9fc;scrollbar-width:thin;font:14px system-ui,Tahoma,sans-serif}
+#utRelayDialog::backdrop,#utInputAutomationDialog::backdrop{background:#000a;backdrop-filter:blur(5px)}
+#utRelayDialog .ut-auto-header,#utInputAutomationDialog .ut-auto-header{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px 16px;margin:0;background:linear-gradient(110deg,#193f4b,#122638);border-bottom:1px solid #2f5965}
+#utRelayDialog .ut-auto-header h3,#utInputAutomationDialog .ut-auto-header h3{font-size:18px;margin:0;color:#eafdf9}
+#utRelayDialog .ut-auto-subtitle,#utInputAutomationDialog .ut-auto-subtitle{display:block;margin-top:3px;font-size:11px;font-weight:500;color:#a7c4d0}
+#utRelayDialog .ut-auto-header button,#utInputAutomationDialog #utInputHeaderClose{width:36px;height:36px;min-height:36px;padding:0;border-radius:11px;background:#ffffff10;border:1px solid #396272;color:#e1fcf7;cursor:pointer}
+#utRelayDialog .ut-auto-content,#utInputAutomationDialog .ut-auto-content{padding:18px 20px 22px}
+#utRelayDialog section,#utInputAutomationDialog .ut-auto-section{padding:15px 15px 13px;border:1px solid #294b61;background:#12283b;border-radius:16px;margin:0 0 14px}
+#utRelayDialog h4,#utInputAutomationDialog .ut-auto-section-title{font-size:13px;font-weight:800;color:#c9f5ef;margin:0 0 9px}
+#utRelayDialog .ut-auto-head-actions,#utInputAutomationDialog .ut-auto-head-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#utRelayDialog .ut-auto-head-actions h4,#utInputAutomationDialog .ut-auto-head-actions h4{margin:0}
+#utRelayDialog button,#utInputAutomationDialog button{border:1px solid #396272;border-radius:10px;background:#21455a;color:#e1fcf7;padding:9px 12px;font-weight:700;cursor:pointer;min-height:36px;transition:border-color .15s,background .15s,box-shadow .15s}
+#utRelayDialog button:hover,#utInputAutomationDialog button:hover{border-color:#39d7be}
+#utRelayDialog button:focus-visible,#utInputAutomationDialog button:focus-visible{outline:2px solid #5de6d0;outline-offset:2px}
+#utRelayDialog .ut-r-primary,#utRelayDialog #utRelayNew,#utInputAutomationDialog #utInputAddRow,#utInputAutomationDialog button[type=submit]{background:linear-gradient(120deg,#118d85,#166e78);border-color:#39d7be;color:#fff;box-shadow:0 2px 12px #0b7a6c24}
+#utRelayDialog .ut-r-rule,#utInputRows .ut-input-row{border:1px solid #385467;border-radius:13px;padding:11px 12px;margin:8px 0;background:#102338;transition:border-color .15s,box-shadow .15s}
+#utRelayDialog .ut-r-rule{flex-wrap:wrap;gap:10px}
+#utRelayDialog .ut-r-rule strong,#utInputRows .ut-input-row-head strong{font-size:13px;color:#e8fff9;overflow-wrap:anywhere}
+#utRelayDialog .ut-r-rule>div{display:flex;gap:7px;flex-wrap:wrap}
+#utRelayDialog .ut-r-rule button,#utInputRows .ut-input-row-head button{padding:7px 10px;min-height:34px;font-size:12px}
+#utRelayDialog .ut-r-rule button[aria-pressed=true]{color:#9df2d7;border-color:#37cba5;background:linear-gradient(120deg,#13524e,#123b4c);box-shadow:inset 0 0 0 1px #34d9bb55,0 0 12px #34d9bb25}
+#utRelayDialog .ut-r-rule button[aria-pressed=false]{color:#ecb4ba;border-color:#a07484;background:#3b2837}
+#utRelayDialog .ut-r-option,#utInputRows .ut-input-columns{background:#0c2033;border-color:#36556b;border-radius:13px}
+#utRelayDialog .ut-r-option:has(input:checked){border-color:#34d9bb;background:linear-gradient(125deg,#13524e,#123b4c);box-shadow:inset 0 0 0 1px #34d9bb55,0 0 12px #34d9bb22}
+#utInputRows .ut-input-row:has(.ut-input-columns:not([hidden])){border-color:#34d9bb;box-shadow:inset 0 0 0 1px #34d9bb33}
+#utRelayDialog input:not([type=checkbox]):not([type=radio]),#utRelayDialog select,#utRelayDialog textarea,#utInputAutomationDialog input:not([type=checkbox]),#utInputAutomationDialog select{border:1px solid #37536a;background:#0e1f31;color:#fff;border-radius:9px;padding:10px;min-height:41px;font:14px system-ui,Tahoma,sans-serif}
+#utRelayDialog textarea{resize:vertical}
+#utRelayDialog input:focus,#utRelayDialog textarea:focus,#utInputAutomationDialog input:focus{border-color:#29bda9;outline:2px solid #2ad8bb;outline-offset:1px}
+#utInputAutomationDialog label{font-size:12px;font-weight:650;color:#b9cfdf}
+#utInputAutomationDialog .ut-in-actions{margin:6px 0 12px}
+#utInputAutomationDialog .ut-in-actions button[type=submit]{flex:2}
+#utInputAutomationDialog .ut-in-actions #utInputAutomationClose{flex:1}
+@media(max-width:480px){#utRelayDialog .ut-auto-header,#utInputAutomationDialog .ut-auto-header{padding:14px}#utRelayDialog .ut-auto-content,#utInputAutomationDialog .ut-auto-content{padding:12px}#utRelayDialog section,#utInputAutomationDialog .ut-auto-section{padding:12px}#utRelayDialog .ut-r-rule{align-items:stretch}#utRelayDialog .ut-r-rule>div{width:100%}}

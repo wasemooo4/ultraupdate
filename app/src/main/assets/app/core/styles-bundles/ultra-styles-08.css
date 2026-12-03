@@ -1,0 +1,70 @@
+
+.ut-relay-widget-face{width:100%;height:calc(100% - 44px);min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:#66e5d2;cursor:pointer;font:700 14px system-ui,Tahoma,sans-serif}
+.ut-relay-widget-face span{font-size:clamp(30px,5vw,53px);filter:drop-shadow(0 0 12px #22d5b366)}.ut-relay-widget-face small{color:#a3c2d4;font-size:10px;letter-spacing:1.2px}
+#utRelayDialog{width:min(660px,calc(100vw - 20px));max-height:90dvh;border:1px solid #315b6c;border-radius:22px;padding:0;color:#eefcff;background:linear-gradient(160deg,#173c4a,#101c2c 75%);box-shadow:0 25px 100px #000b;overflow:auto;direction:rtl;font:14px system-ui,Tahoma,sans-serif}
+#utRelayDialog::backdrop{background:#031422ca;backdrop-filter:blur(5px)}
+#utRelayDialog *{box-sizing:border-box}#utRelayDialog [hidden]{display:none!important}
+#utRelayDialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:linear-gradient(95deg,#194a51,#102638);border-bottom:1px solid #2c5665;position:sticky;top:0;z-index:2}
+#utRelayDialog h3,#utRelayDialog h4{margin:0;color:#e7fff9}#utRelayDialog header small{color:#93c4ce;font-size:10px;letter-spacing:1px}
+#utRelayDialog .ut-relay-body{padding:18px}#utRelayDialog section{background:#102a3b;border:1px solid #2c5061;border-radius:15px;padding:15px;margin-bottom:13px}
+#utRelayDialog h4{font-size:13px;margin-bottom:12px}#utRelayDialog .ut-r-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#utRelayDialog label:not(.ut-r-option){display:flex;flex-direction:column;gap:6px;color:#c1e0e8;font-size:12px;margin-bottom:10px;font-weight:650}
+#utRelayDialog input:not([type=checkbox]):not([type=radio]),#utRelayDialog select,#utRelayDialog textarea{background:#0b1c2e;border:1px solid #35586c;color:#fff;border-radius:10px;padding:10px;width:100%;min-height:42px;font:14px system-ui,Tahoma,sans-serif;outline:0}
+#utRelayDialog input:focus-visible,#utRelayDialog select:focus-visible,#utRelayDialog textarea:focus-visible{border-color:#50e4cf;outline:2px solid #2baf9c}
+#utRelayDialog button{border:1px solid #416475;border-radius:10px;padding:10px 13px;background:#24495a;color:#f2fffd;font-weight:750;cursor:pointer}
+#utRelayDialog button:disabled{opacity:.5;cursor:default}#utRelayDialog button.ut-r-primary{background:linear-gradient(100deg,#169d89,#106d78);border-color:#40dcc3}
+#utRelayDialog .ut-r-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#utRelayDialog .ut-r-option{display:flex;align-items:center;gap:8px;border:1px solid #416174;border-radius:12px;padding:12px;background:#0b2335;cursor:pointer;font-weight:700;min-height:60px}
+#utRelayDialog .ut-r-option:has(input:checked){border-color:#48e3c5;background:#164c4b;box-shadow:inset 0 0 0 1px #48e3c55c}
+#utRelayDialog input[type=checkbox],#utRelayDialog input[type=radio]{accent-color:#37d9ba;width:18px;height:18px;flex:none}
+#utRelayDialog .ut-r-help{color:#a5c3d0;font-size:11px;line-height:1.7;margin:4px 0 12px}
+#utRelayDialog .ut-r-switch{display:flex;flex-direction:row!important;align-items:center;justify-content:space-between;gap:10px;background:#103444;border:1px solid #315968;border-radius:11px;padding:12px;margin:10px 0!important}
+#utRelayDialog .ut-r-rule{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0d2b3b;border:1px solid #2e5566;border-radius:12px;padding:10px;margin:7px 0}
+#utRelayDialog .ut-r-rule>div{display:flex;gap:6px}#utRelayDialog .ut-r-rule button{padding:7px 9px}#utRelayDialog .ut-r-danger{border-color:#a15c70!important;color:#ffc1c7!important}
+#utRelayDialog #utRelayStatus{font-size:12px;color:#9df1d8;white-space:pre-wrap;min-height:16px}
+#utRelayDialog .ut-r-actions{display:flex;gap:8px;flex-wrap:wrap}#utRelayDialog .ut-r-actions button{flex:1}
+@media(max-width:430px){#utRelayDialog .ut-r-row{grid-template-columns:1fr}#utRelayDialog .ut-r-options{gap:6px}#utRelayDialog .ut-r-option{padding:9px}#utRelayDialog .ut-relay-body{padding:12px}}
+
+/* ULTRA TECH: keyboard/touch accessible modal controls and custom choice sheets */
+#utRelayDialog .ut-r-switch{position:relative;cursor:pointer;touch-action:manipulation;user-select:none}
+#utRelayDialog .ut-r-switch input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;opacity:1!important;visibility:visible!important;position:relative!important;pointer-events:auto!important;width:22px!important;height:22px!important;min-width:22px;z-index:1;cursor:pointer}
+#utRelayDialog .ut-r-native-choice{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;min-height:1px!important;padding:0!important}
+#utRelayDialog .ut-r-open-choice{display:block;width:100%;text-align:right;border:1px solid #3e9b99;background:linear-gradient(120deg,#173c4d,#103743);color:#eafffb;border-radius:12px;padding:12px 15px;min-height:44px}
+#utRelayChoiceDialog,#utRelayConfirm{width:min(440px,calc(100vw - 28px));border:1px solid #3e9b99;border-radius:20px;padding:0;background:linear-gradient(150deg,#143b4e,#0a1e30);color:#ecfffd;box-shadow:0 24px 70px #000b;direction:rtl}
+#utRelayChoiceDialog::backdrop,#utRelayConfirm::backdrop{background:#01111dd0;backdrop-filter:blur(4px)}
+.ut-r-confirm-card{padding:24px;text-align:center;font:14px system-ui,Tahoma,sans-serif}.ut-r-confirm-card h3{margin:0 0 13px;color:#eafffa;font-size:18px}.ut-r-confirm-card p{line-height:1.8;color:#bed6e1}.ut-r-confirm-symbol{display:grid;place-items:center;margin:0 auto 15px;width:50px;height:50px;border:1px solid #d87079;border-radius:14px;color:#ffbac3;font-size:27px}
+.ut-r-confirm-actions{display:flex;gap:10px}.ut-r-confirm-card button{min-height:44px;border:1px solid #37717e;border-radius:11px;background:#20455a;color:#fff;padding:9px 15px;cursor:pointer;font-weight:750}.ut-r-confirm-actions button{flex:1}.ut-r-confirm-card button.ut-r-danger{background:#753748;border-color:#d26d78}
+.ut-r-choice-options{display:grid;gap:9px;max-height:55vh;overflow:auto;margin:14px 0}.ut-r-confirm-card .ut-r-choice-item{text-align:right;background:#143548;border:1px solid #416b7a;width:100%}.ut-r-confirm-card .ut-r-choice-item[aria-pressed=true]{border-color:#56e6cb;background:#1d5756;color:#bdfaf2}
+
+/* Relay terminal destination: show the pin selector beside its channel only when selected. */
+#utRelayDialog .ut-relay-terminal-choice{display:flex;align-items:stretch;gap:8px;min-width:0;width:100%}
+#utRelayDialog .ut-relay-terminal-choice>.ut-r-option{flex:0 0 auto;width:100%;min-width:0;margin:0;box-sizing:border-box}
+#utRelayDialog .ut-relay-terminal-choice:has(#utRelayTerminal:checked){grid-column:span 2}
+#utRelayDialog .ut-relay-terminal-choice:has(#utRelayTerminal:checked)>.ut-r-option{width:calc((100% - 8px)/2);flex:none}
+#utRelayDialog #utRelayTerminalFields:not([hidden]){display:flex;align-items:center;flex:0 0 84px;width:84px;min-width:84px;max-width:84px}
+#utRelayDialog #utRelayTerminalFields .ut-pin-field{display:flex;min-width:0;width:100%}
+#utRelayDialog #utRelayTerminalFields .ut-pin-open{width:100%;min-width:0;min-height:42px;padding:6px;color:#eaffff}
+#utRelayDialog #utRelayTerminalFields[hidden]{display:none!important}
+@media(max-width:480px){#utRelayDialog .ut-relay-terminal-choice{grid-column:1/-1}#utRelayDialog .ut-relay-terminal-choice:has(#utRelayTerminal:checked)>.ut-r-option{width:calc((100% - 8px)/2)}#utRelayDialog #utRelayTerminalFields:not([hidden]){flex-basis:84px}}
+#utRelayDialog .ut-relay-channel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#utRelayDialog .ut-r-option{min-width:0}#utInputAutomationDialog .ut-input-row-edit{border-color:#41c9b4}#utInputAutomationDialog .ut-input-toggle{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #2f9d91;border-radius:10px;background:#103e48;color:#b9ffec;cursor:pointer}#utInputAutomationDialog .ut-input-toggle input{accent-color:#27d3b3;width:17px;height:17px}#utInputAutomationDialog .ut-input-summary{overflow-wrap:anywhere}.ut-compact-flags{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.ut-compact-flags label{display:inline-flex!important;align-items:center!important;flex-direction:row!important;gap:6px!important;margin:0!important;padding:7px 10px!important;background:#12374a;border:1px solid #397c85;border-radius:9px;font-size:12px!important;cursor:pointer}.ut-compact-flags input{width:16px!important;height:16px!important;min-height:0!important;accent-color:#39dabf}#utAutomationDialog .ut-pin-open,#utInputAutomationDialog .ut-pin-open{width:100%;min-height:44px;text-align:center;color:#eaffff;cursor:pointer}#utRelayDialog textarea{resize:vertical;min-height:78px}@media(max-width:480px){#utRelayDialog .ut-relay-channel-grid{grid-template-columns:1fr 1fr}}
+
+
+#utRelayDialog .ut-relay-name-row{display:flex;align-items:stretch;gap:8px;min-width:0;margin:5px 0 2px}
+#utRelayDialog .ut-relay-name-row #utRelayWidgetTitle{flex:1 1 auto;min-width:0;width:auto}
+#utRelayDialog .ut-relay-name-row #utRelayRenameWidget{flex:0 0 78px;min-height:42px;padding:8px 12px;text-align:center}
+#utRelayDialog .ut-relay-direction-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option{display:flex;flex:1;min-width:0;width:100%;justify-content:center;text-align:center;white-space:normal;gap:7px;padding-inline:6px;line-height:1.5}
+#utRelayDialog .ut-relay-direction-options>.ut-r-option input{flex:0 0 auto}
+#utRelayDialog .ut-relay-choice-source{position:absolute!important;width:1px!important;height:1px!important;min-height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;padding:0!important}
+#utRelayDialog .ut-relay-inline-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:7px 0 12px}
+#utRelayDialog .ut-relay-inline-choices label{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0;margin:0!important;padding:10px 6px!important;min-height:46px;border:1px solid #416174;border-radius:11px;background:#0b2335;color:#d3e7ed!important;text-align:center;cursor:pointer;line-height:1.4}
+#utRelayDialog .ut-relay-inline-choices label:has(input:checked){border-color:#48e3c5;background:#164c4b;color:#eafff8!important;box-shadow:inset 0 0 0 1px #48e3c55c}
+#utRelayDialog .ut-relay-inline-choices label input{flex:none;width:17px;height:17px;accent-color:#37d9ba}
+#utRelayDialog .ut-relay-inline-choices label span{min-width:0;overflow-wrap:anywhere}
+#utRelayDialog .ut-relay-attach-flags{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;flex-wrap:nowrap!important;width:100%}
+#utRelayDialog .ut-relay-attach-flags label{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;text-align:center!important;gap:5px!important;min-width:0;min-height:45px;margin:0!important;padding:8px 3px!important;font-size:clamp(10px,2.8vw,12px)!important;white-space:normal}
+#utRelayDialog .ut-relay-attach-flags label input{flex:0 0 16px;width:16px;height:16px}
+#utRelayDialog .ut-r-rule{flex-wrap:wrap;gap:9px}
+#utRelayDialog .ut-r-rule>strong{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
+#utRelayDialog .ut-r-rule>div{flex:0 0 auto;justify-content:flex-end}
+#utRelayDialog #utRelayCommandGroup[hidden]{display:none!important}

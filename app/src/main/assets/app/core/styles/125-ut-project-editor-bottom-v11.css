@@ -1,0 +1,10 @@
+/* ULTRA TECH V11: anchor the existing submit footer to the bottom of the project dialog. */
+#projectEditor[open] {position:fixed!important;display:flex!important;flex-direction:column!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;height:min(92dvh,920px)!important;max-height:92dvh!important;overflow:hidden!important;box-sizing:border-box!important;}
+#projectEditor > .modal-head {flex:0 0 auto!important;}
+#projectEditor #projectForm {position:static!important;display:block!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding-bottom:84px!important;overscroll-behavior:contain!important;}
+#projectEditor #projectForm > .form-actions {position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;transform:none!important;margin:0!important;padding:12px max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))!important;display:flex!important;z-index:100!important;background:var(--panel,var(--card-bg,#15232c))!important;box-shadow:0 -6px 20px rgba(0,0,0,.2)!important;box-sizing:border-box!important;}
+#projectEditor #projectForm > .form-actions #cancelProject {display:none!important;}
+#projectEditor #projectForm > .form-actions button[type=submit] {display:block!important;width:100%!important;min-height:46px!important;}
+/* The metric suffix field has exactly one label, without generated duplicates. */
+#projectEditor #projectExtraMetrics .ut-metric-suffix > label::before,
+#projectEditor #projectExtraMetrics .ut-metric-suffix > label::after {content:none!important;display:none!important;}

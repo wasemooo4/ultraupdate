@@ -1,0 +1,8 @@
+
+.ut-confirm-mask{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:18px;background:rgba(3,9,20,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);direction:rtl}
+.ut-confirm-panel{width:min(390px,100%);padding:28px 22px 22px;border:1px solid #3b6074;border-radius:23px;background:linear-gradient(155deg,#1b3047 0%,#0f1b2e 100%);color:#edf6ff;text-align:center;box-shadow:0 24px 65px #000a,inset 0 1px #ffffff16;animation:ut-confirm-in .17s ease-out}
+.ut-confirm-emblem{margin:0 auto 14px;width:55px;height:55px;display:grid;place-items:center;border:1px solid #9c5864;border-radius:17px;background:#492b36;color:#ffacb4;font-size:31px;font-weight:bold}
+.ut-confirm-heading{font-size:19px;font-weight:850;margin:0 0 12px}.ut-confirm-message{font-size:13px;line-height:1.9;color:#b8cce0;white-space:pre-line;overflow-wrap:anywhere;margin:0 0 23px}
+.ut-confirm-buttons{display:grid;grid-template-columns:1fr 1fr;gap:11px}.ut-confirm-buttons button{height:45px;border-radius:12px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:filter .16s,transform .16s}.ut-confirm-buttons button:active{transform:scale(.97)}
+.ut-confirm-yes{background:linear-gradient(135deg,#df5362,#a93149);color:#fff;border:1px solid #fa7985;box-shadow:0 6px 17px #ce30442e}.ut-confirm-no{background:linear-gradient(135deg,#29455c,#20354c);color:#ebf7ff;border:1px solid #47647d}
+@keyframes ut-confirm-in{from{opacity:.4;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}

@@ -1,0 +1,26 @@
+
+/* Widget titles are edited with the pencil while arranging, not rendered on widget faces. */
+#widgetGrid .widget-card .card-top > .card-title,
+.widget-grid .widget-card .card-top > .card-title {display:none!important}
+/* ULTRA TECH V2 input automation: matching 3 compact action buttons. */
+#utInputAutomationDialog #utInputRows .ut-input-row-head {
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;align-items:stretch!important;
+}
+#utInputAutomationDialog #utInputRows .ut-input-row-head > strong {grid-column:1/-1!important;color:#dcfaf6!important;font-weight:800!important;min-width:0!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-toggle,
+#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-row-edit,
+#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-row-delete {
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:32px!important;height:32px!important;
+ margin:0!important;padding:4px 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+ border-radius:8px!important;font-size:10px!important;line-height:1.2!important;font-weight:750!important;white-space:nowrap!important;
+}
+#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-toggle {position:relative!important;cursor:pointer!important;overflow:hidden!important;background:#137d51!important;border:1px solid #37d891!important;color:#fff!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-toggle:has(input:not(:checked)) {background:#a33342!important;border-color:#f26d80!important;color:#fff!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-toggle::before {content:none!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-toggle input {position:absolute!important;inset:0!important;opacity:0!important;width:100%!important;height:100%!important;margin:0!important;cursor:pointer!important;pointer-events:auto!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-row-edit {background:#153c48!important;border:1px solid #3aaca8!important;color:#e2fffb!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-row-delete {background:#3e2935!important;border:1px solid #b55e70!important;color:#ffdce0!important}
+#utInputAutomationDialog #utInputRows > .ut-input-row {background:#0d2436!important;border-color:#33586a!important}
+#utInputAutomationDialog #utInputRows > .ut-input-row:has(.ut-input-columns:not([hidden])) {border-color:#37cdbb!important}
+@media(max-width:370px){#utInputAutomationDialog #utInputRows .ut-input-row-head{gap:2px!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-toggle,#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-row-edit,#utInputAutomationDialog #utInputRows .ut-input-row-head > .ut-input-row-delete{font-size:9px!important;padding:3px 1px!important}}

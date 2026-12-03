@@ -1,0 +1,8 @@
+
+/* Button widget: keep the name inside the upper part of the button, with ON/OFF centered. */
+#widgetGrid .control-widget .card-top{min-height:0!important;height:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;overflow:visible!important;z-index:2;}
+#widgetGrid .control-widget .control-toggle{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:18px 6px 5px!important;gap:0!important;}
+#widgetGrid .control-widget .ut-button-inner-title{position:absolute;top:5px;left:8px;right:8px;max-width:calc(100% - 16px);display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:#fff;font:700 11px/1.2 system-ui,Tahoma,sans-serif!important;letter-spacing:0!important;text-shadow:0 1px 2px #0005;pointer-events:none;}
+#widgetGrid .control-widget .ut-button-state{display:block;max-width:100%;min-width:0;overflow-wrap:anywhere;text-align:center;font:inherit;letter-spacing:inherit;line-height:inherit;pointer-events:none;}
+#widgetGrid.grid-layout .control-widget .control-toggle{padding:17px 4px 3px!important;min-height:0!important;}
+#widgetGrid.sort-mode .control-widget .card-top{z-index:4;}

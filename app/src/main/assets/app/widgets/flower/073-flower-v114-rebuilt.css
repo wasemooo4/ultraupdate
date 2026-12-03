@@ -1,0 +1,15 @@
+
+.flower-widget{position:relative;box-sizing:border-box;overflow:hidden;isolation:isolate;min-width:0;min-height:0}
+.flower-widget .card-top{position:relative;z-index:10}
+.flower-widget .flower-stage{position:absolute;inset:34px 7px 7px;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.flower-widget .flower-orbit{position:relative;flex:none;aspect-ratio:1/1;max-width:none;max-height:none;display:grid;place-items:center;overflow:visible;contain:layout style;pointer-events:none}
+.flower-widget .flower-core{position:absolute;left:50%;top:50%;z-index:5;width:var(--flower-core-size,19%);height:var(--flower-core-size,19%);transform:translate(-50%,-50%);box-sizing:border-box;display:grid;place-items:center;padding:2px;border-radius:50%;font-size:clamp(7px,calc(var(--flower-size,100px)*.035),12px);line-height:1.05;text-align:center;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;pointer-events:auto}
+.flower-widget .flower-petal,.flower-widget.is-open .flower-petal{position:absolute;left:50%;top:50%;z-index:2;width:var(--flower-petal-size,22%);height:var(--flower-petal-size,22%);box-sizing:border-box;min-width:0;min-height:0;padding:4px;gap:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translate(-50%,-50%) scale(1);transform-origin:center;border-radius:46% 54% 52% 48%/52% 44% 56% 48%;overflow:hidden;opacity:1;pointer-events:auto;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .25s;}
+.flower-widget:not(.is-open) .flower-petal{transform:translate(-50%,-50%) scale(.12);opacity:0;pointer-events:none}
+.flower-widget.is-open .flower-petal{opacity:1;pointer-events:auto}
+.flower-widget .flower-petal small{order:0;display:block;width:100%;max-width:100%;font-size:clamp(7px,calc(var(--flower-size,100px)*.052),11px);font-weight:750;line-height:1.05;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9f5ff}
+.flower-widget .flower-petal strong{order:1;display:block;width:100%;max-width:100%;font-size:clamp(8px,calc(var(--flower-size,100px)*.068),14px);font-weight:900;line-height:1.08;text-align:center;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){.flower-widget .flower-stage{inset:33px 5px 5px}.flower-widget .flower-petal{padding:2px;gap:2px}}
+@media(prefers-reduced-motion:reduce){.flower-widget .flower-petal{transition:none}}
+/* v115: center-button size is an independent saved control; orbit geometry preserves the safety gap. */
+.flower-widget .flower-core{width:var(--flower-core-size,19%);height:var(--flower-core-size,19%);}

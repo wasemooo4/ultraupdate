@@ -1,0 +1,34 @@
+
+/* GPIO list layout matches the ULTRA TECH notification automation cards. */
+#utInputAutomationDialog .ut-auto-section:has(#utInputRows){padding:18px 18px 20px;border:1px solid #355468;border-radius:19px;background:#15283b}
+#utInputAutomationDialog .ut-auto-head-actions:has(#utInputAddRow){display:flex;direction:rtl;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;margin:0 0 17px}
+#utInputAutomationDialog .ut-auto-head-actions .ut-auto-section-title{margin:0;min-width:0;color:#d6f4ef;font-size:14px;font-weight:800;text-align:right}
+#utInputAutomationDialog #utInputAddRow{flex:none;min-height:43px;padding:9px 15px;border-radius:12px;border:1px solid #6ad7c5;background:linear-gradient(125deg,#328e88,#286b76);color:#f3fffc;white-space:nowrap;font-size:13px;box-shadow:0 5px 15px #0002}
+#utInputAutomationDialog #utInputRows{display:grid;gap:12px;margin:0}
+#utInputAutomationDialog #utInputRows .ut-input-row{margin:0;padding:15px 16px;border-radius:15px;border:1px solid #3b566b;background:#102137;box-shadow:none;min-width:0}
+#utInputAutomationDialog #utInputRows .ut-input-row-head{display:flex;direction:rtl;align-items:center;flex-wrap:nowrap;gap:9px;width:100%;min-width:0}
+#utInputAutomationDialog #utInputRows .ut-input-row-head strong{order:0;flex:1 1 auto;min-width:0;margin:0;color:#edf9fb;font-size:14px;font-weight:800;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#utInputAutomationDialog #utInputRows .ut-input-row-head .ut-input-toggle{order:1;flex:0 0 auto;min-height:39px;margin:0;padding:8px 11px;display:inline-flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:6px;border-radius:11px;background:#183b46;border:1px solid #4eab9e;color:#a4f2dc;cursor:pointer;white-space:nowrap;font-size:12px;font-weight:800}
+#utInputAutomationDialog #utInputRows .ut-input-toggle input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#utInputAutomationDialog #utInputRows .ut-input-toggle:before{content:'●';font-size:14px;color:#7ee5bf}
+#utInputAutomationDialog #utInputRows .ut-input-toggle:has(input:not(:checked)){border-color:#657386;background:#263447;color:#c2cedc}
+#utInputAutomationDialog #utInputRows .ut-input-toggle:has(input:not(:checked)):before{color:#9ba9ba}
+#utInputAutomationDialog #utInputRows .ut-input-row-edit{order:2;flex:0 0 auto;min-height:39px;padding:8px 12px;background:#29485b;border:1px solid #46677c;border-radius:11px;color:#eaf6ff;font-size:12px;white-space:nowrap}
+#utInputAutomationDialog #utInputRows .ut-input-row-delete{order:3;flex:0 0 auto;min-height:39px;padding:8px 12px;background:#4b2c3b;border:1px solid #855062;border-radius:11px;color:#ffdbe3;font-size:12px;white-space:nowrap}
+#utInputAutomationDialog #utInputRows .ut-input-summary{display:none!important}
+#utInputAutomationDialog #utInputRows .ut-input-columns{margin-top:14px}
+#utInputAutomationDialog #utInputRows .ut-input-row:has(.ut-input-columns:not([hidden])){border-color:#43b5a6}
+#utInputAutomationDialog #utInputRows .ut-input-toggle:focus-within{outline:2px solid #75efdc;outline-offset:2px}
+@media(max-width:480px){#utInputAutomationDialog .ut-auto-section:has(#utInputRows){padding:12px}#utInputAutomationDialog #utInputRows .ut-input-row{padding:12px 10px}#utInputAutomationDialog #utInputRows .ut-input-row-head{gap:5px}#utInputAutomationDialog #utInputRows .ut-input-row-head strong{font-size:12px}#utInputAutomationDialog #utInputRows .ut-input-row-head .ut-input-toggle,#utInputAutomationDialog #utInputRows .ut-input-row-edit,#utInputAutomationDialog #utInputRows .ut-input-row-delete{min-height:35px;padding:7px 8px;font-size:11px}#utInputAutomationDialog #utInputAddRow{font-size:12px;padding:8px 10px}#utInputAutomationDialog .ut-auto-head-actions .ut-auto-section-title{font-size:12px}}
+@media(max-width:350px){#utInputAutomationDialog #utInputRows .ut-input-row-head{flex-wrap:wrap}#utInputAutomationDialog #utInputRows .ut-input-row-head strong{flex-basis:100%}#utInputAutomationDialog #utInputRows .ut-input-row-head .ut-input-toggle{margin-inline-start:auto}}
+/* GPIO compact action row: prevent inherited full-width delete button. */
+#utInputAutomationDialog #utInputRows .ut-input-row-head{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head>strong{flex:1 1 0!important;min-width:0!important;margin:0!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head>.ut-input-toggle,
+#utInputAutomationDialog #utInputRows .ut-input-row-head>.ut-input-row-edit,
+#utInputAutomationDialog #utInputRows .ut-input-row-head>.ut-input-row-delete{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;max-width:max-content!important;min-width:0!important;margin:0!important;padding:8px 11px!important;line-height:1.35!important;white-space:nowrap!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head>.ut-input-row-delete{background:#512d3a!important;color:#ffe1e5!important;border:1px solid #99556a!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head>.ut-input-toggle:has(input:not(:checked)){background:#542b39!important;border-color:#a4566b!important;color:#ffd5dc!important}
+#utInputAutomationDialog #utInputRows .ut-input-row-head>.ut-input-toggle:has(input:not(:checked))::before{color:#ff758e!important}
+@media(max-width:480px){#utInputAutomationDialog #utInputRows .ut-input-row-head{gap:5px!important}#utInputAutomationDialog #utInputRows .ut-input-row-head>.ut-input-toggle,#utInputAutomationDialog #utInputRows .ut-input-row-head>.ut-input-row-edit,#utInputAutomationDialog #utInputRows .ut-input-row-head>.ut-input-row-delete{padding:7px 8px!important;font-size:11px!important}}
+@media(max-width:350px){#utInputAutomationDialog #utInputRows .ut-input-row-head{flex-wrap:wrap!important}#utInputAutomationDialog #utInputRows .ut-input-row-head>strong{flex-basis:100%!important}}

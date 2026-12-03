@@ -1,0 +1,18 @@
+
+#utAutoEventLogFields[hidden]{display:none!important}
+.ut-auto-toggle[aria-pressed="true"]{border-color:#37cba5!important;color:#9df2d7!important}.ut-auto-toggle[aria-pressed="false"]{border-color:#a07484!important;color:#ecb4ba!important}
+#utInputAutomationDialog{width:min(600px,calc(100vw - 20px));max-height:90dvh;overflow:auto;background:linear-gradient(145deg,#143a4b,#0b1e30);color:#e9fffb;border:1px solid #43afad;border-radius:20px;padding:20px;direction:rtl;font:14px system-ui,Tahoma}
+#utInputAutomationDialog::backdrop{background:#001320ce;backdrop-filter:blur(5px)}
+#utInputAutomationDialog h3{color:#81f1db;margin:0 0 14px}
+#utInputAutomationDialog label{display:flex;flex-direction:column;gap:6px;margin:8px 0;color:#c4e5e7}
+#utInputAutomationDialog input,#utInputAutomationDialog select{width:100%;padding:11px;background:#091c2e;color:white;border:1px solid #376776;border-radius:10px;box-sizing:border-box}
+#utInputAutomationDialog .ut-in-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+#utInputAutomationDialog button{border:1px solid #47cbb3;border-radius:11px;background:#174d53;color:#edfffa;padding:11px;cursor:pointer}
+#utInputAutomationDialog button[type=submit]{background:#168f82}
+#utInputRows{display:grid;gap:10px;margin:14px 0}
+#utInputRows .ut-input-row{padding:12px;border-radius:13px;border:1px solid #296f78;background:#09263b}
+#utInputRows .ut-input-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#utInputRows .ut-input-row-head strong{color:#9af2df}
+#utInputRows .ut-input-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#utInputRows .ut-input-columns[hidden]{display:none!important}#utInputRows .ut-input-row-head button{padding:7px 10px}#utInputRows .ut-input-row-head{flex-wrap:wrap}#utInputRows .ut-input-summary{color:#accfd1;font-size:12px;margin:7px 0}#utInputRows .ut-input-row-delete{background:#512838;border-color:#a05c72;padding:7px 10px}
+@media(max-width:470px){#utInputRows .ut-input-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}

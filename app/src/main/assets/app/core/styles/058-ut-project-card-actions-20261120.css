@@ -1,0 +1,20 @@
+
+#projectGrid.project-actions-visible .project-card:not([data-ut-shared="true"]) .project-meta .actions{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;width:100%!important;
+}
+#projectGrid.project-actions-visible .project-card:not([data-ut-shared="true"]) .project-meta .actions>.iconbtn{
+ grid-area:auto!important;grid-row:auto!important;grid-column:auto!important;min-width:0!important;
+ width:100%!important;height:38px!important;min-height:38px!important;display:grid!important;
+ place-items:center!important;padding:0!important;position:relative;z-index:3;
+ touch-action:manipulation;cursor:pointer;border-radius:10px!important;font-size:20px!important;
+}
+#projectGrid .project-card .project-meta .actions .project-edit-btn{order:1}
+#projectGrid .project-card .project-meta .actions .ut-template-share-btn{order:2}
+#projectGrid .project-card .project-meta .actions .project-duplicate-btn{order:3}
+#projectGrid .project-card .project-meta .actions .project-delete-btn{order:4}
+#projectGrid .project-card .project-meta .actions .iconbtn svg{width:23px;height:23px;display:block}
+@container (max-width:125px){
+ #projectGrid.project-actions-visible .project-card:not([data-ut-shared="true"]) .project-meta .actions{gap:3px!important}
+ #projectGrid.project-actions-visible .project-card:not([data-ut-shared="true"]) .project-meta .actions>.iconbtn{height:29px!important;min-height:29px!important;font-size:16px!important;border-radius:7px!important}
+ #projectGrid .project-card .project-meta .actions .iconbtn svg{width:19px;height:19px}
+}

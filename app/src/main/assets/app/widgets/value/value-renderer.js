@@ -1,0 +1,10 @@
+/* ULTRA TECH V5: legacy value markup preserved byte-for-byte. */
+window.UTWidgetRenderers=window.UTWidgetRenderers||Object.create(null);
+window.UTWidgetRenderers.value=function(w,context){
+const {id,title,slot,x,y,gw,gh,position,size,common,gaugeCommon,handles,actions}=context;
+const valueImage=w.valueImageEnabled===true?utValueImageUrl(w.valueImageUrl):'';
+ const imageFit=['contain','cover','fill'].includes(w.valueImageFit)?w.valueImageFit:'contain';
+ const imagePosition=['center','top','bottom','left','right'].includes(w.valueImagePosition)?w.valueImagePosition:'center';
+ const valueTextPosition=['top-left','top-center','top-right','middle-left','middle-center','middle-right','bottom-left','bottom-center','bottom-right'].includes(w.valueTextPosition)?w.valueTextPosition:'middle-center';
+ return `<article class="card widget-card value-widget-card ut-value-text-positioned${valueImage?' ut-value-image-enabled':''}${w.dataSource==="other"?" ut-external-source"+(w.connected===true?" ut-status-online":w.connected===false?" ut-status-offline":""):""}" data-widget-id="${id}" data-slot="${slot}" data-grid-size="${size}" data-value-text-position="${valueTextPosition}" style="--c:${widgetStatusColor(w)};--value-size:${Math.max(12,Math.min(48,Number(w.valueFontSize)||24))}px;--grid-scale:${Math.max(.35,Math.min(2.5,Math.min(gw/4,gh/4))).toFixed(2)};--ut-value-img-fit:${imageFit};--ut-value-img-position:${imagePosition};${position}">${valueImage?`<img class="ut-value-image" alt="" aria-hidden="true" loading="eager" decoding="async" src="${esc(valueImage)}"><span class="ut-value-image-error">تعذّر تحميل الصورة — تحقق من الرابط</span>`:''}<div class="card-top"><div class="card-title">${title}</div>${handles}${w.ledIndicatorEnabled?`<span class="dot value-led-dot" id="led-${id}" style="--led-c:${w.ledState===true?"#22c55e":w.ledState===false?"#ef4444":"#64748b"}"></span>`:""}${actions}</div><div class="value-line"><div class="value" id="val-${id}">${esc(w.value??"—")}</div><div class="unit">${esc(w.unit??"")}</div></div><div class="grid-card-spacer"></div></article>`;
+};

@@ -1,0 +1,21 @@
+
+/* Reuse ULTRA TECH's existing Virtual Pin wheel in optional relay conditions. */
+#utRelayDialog .ut-r-extra{display:grid!important;grid-template-columns:minmax(105px,1.15fr) minmax(94px,1fr) minmax(74px,.9fr) auto;gap:7px!important;align-items:center!important;flex-wrap:nowrap!important;width:100%;min-width:0}
+#utRelayDialog .ut-r-extra>.ut-relay-extra-pin{display:flex;min-width:0;width:100%;margin:0}
+#utRelayDialog .ut-r-extra .ut-relay-extra-pin input[type=hidden]{display:none!important}
+#utRelayDialog .ut-r-extra .ut-pin-open{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:42px;padding:8px 5px;text-align:center;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#utRelayDialog .ut-r-extra>select,#utRelayDialog .ut-r-extra>input[type=number]{min-width:0;width:100%;text-align:center!important;direction:auto;padding:8px 4px!important}
+#utRelayDialog .ut-r-extra>button{min-height:42px;padding:8px!important}
+/* Target relay command and execution choices: equal-width cards, centered content, consistent borders. */
+#utRelayDialog #utRelayCommandGroup .ut-relay-inline-choices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;width:100%}
+#utRelayDialog #utRelayCommandGroup .ut-relay-inline-choices>label{position:relative;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0;min-height:48px;text-align:center!important;padding:10px 9px!important;border:1px solid #416174;border-radius:11px;box-sizing:border-box}
+#utRelayDialog #utRelayCommandGroup .ut-relay-inline-choices>label>input{position:absolute;right:9px;top:50%;transform:translateY(-50%);margin:0}
+#utRelayDialog #utRelayCommandGroup .ut-relay-inline-choices>label>span{display:block;width:100%;min-width:0;text-align:center!important;padding-inline:16px;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+#utRelayDialog #utRelayCommandGroup+ .ut-r-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#utRelayDialog #utRelayCommandGroup+ .ut-r-options>.ut-r-option{width:100%;min-width:0;min-height:52px;justify-content:center;text-align:center;border:1px solid #416174;overflow-wrap:anywhere}
+/* Notification attachment buttons keep one row and allow full-width text flow. */
+#utRelayDialog .ut-relay-attach-flags{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;width:100%;min-width:0}
+#utRelayDialog .ut-relay-attach-flags>label{position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;width:100%;min-width:0;min-height:48px;padding:8px 5px!important;margin:0!important;text-align:center!important;overflow-wrap:anywhere;box-sizing:border-box}
+#utRelayDialog .ut-relay-attach-flags>label>input{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:16px!important;height:16px!important;margin:0}
+#utRelayDialog .ut-relay-attach-flags>label>span{display:block;flex:1;min-width:0;width:100%;padding-inline:13px 2px;text-align:center!important;font-size:clamp(10px,2.7vw,12px);line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:440px){#utRelayDialog .ut-r-extra{grid-template-columns:minmax(95px,1.15fr) minmax(78px,1fr) minmax(60px,.75fr) auto;gap:4px!important}#utRelayDialog .ut-r-extra>button{padding:7px 5px!important;font-size:11px}#utRelayDialog .ut-relay-attach-flags>label>span{padding-inline:15px 0;font-size:10px}}

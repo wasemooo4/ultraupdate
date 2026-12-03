@@ -1,0 +1,19 @@
+
+/* Keep the original SELECT and its change handler as the state owner; replace only native popup UI. */
+#utAdvDialog .ut-v2-quickbar .ut-board-global{position:relative!important;overflow:visible!important}
+#utAdvDialog .ut-v2-quickbar #utAdvBoard{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important;overflow:hidden!important;padding:0!important;border:0!important}
+#utAdvDialog .ut-board-picker{position:relative;flex:0 0 auto;z-index:5}
+#utAdvDialog .ut-board-trigger{display:flex;align-items:center;justify-content:center;gap:8px;width:116px;min-height:32px;padding:5px 8px;background:linear-gradient(145deg,#092536,#124954)!important;border:1px solid #3caeaf!important;border-radius:8px;color:#e4fffa!important;font-size:12px;font-weight:800;direction:ltr;box-shadow:inset 0 1px 0 #ffffff17;cursor:pointer}
+#utAdvDialog .ut-board-trigger[aria-expanded="true"]{border-color:#6bf5da!important;box-shadow:0 0 0 2px #39e5ce30,0 6px 20px #0005!important}
+#utAdvDialog .ut-board-chevron{width:7px;height:7px;border-right:2px solid #66e4d4;border-bottom:2px solid #66e4d4;transform:rotate(45deg) translateY(-2px);margin-left:auto}
+#utAdvDialog .ut-board-trigger[aria-expanded="true"] .ut-board-chevron{transform:rotate(225deg) translate(-2px,-2px)}
+#utAdvDialog .ut-board-menu{position:absolute;top:calc(100% + 8px);right:0;width:170px;padding:6px;border:1px solid #39b7b5;border-radius:13px;background:linear-gradient(155deg,#123b4b,#081e2d)!important;box-shadow:0 15px 34px #0009,0 0 0 1px #5fe4d321;z-index:9999;direction:ltr}
+#utAdvDialog .ut-board-menu[hidden]{display:none!important}
+#utAdvDialog .ut-board-option{display:flex;align-items:center;gap:9px;width:100%;padding:8px!important;margin:0!important;border:1px solid transparent!important;border-radius:9px;background:transparent!important;color:#d4e9ef!important;text-align:left;font-size:12px;font-weight:700;cursor:pointer}
+#utAdvDialog .ut-board-option:hover,#utAdvDialog .ut-board-option:focus-visible{background:#1b5762!important;outline:none;border-color:#348e9b!important}
+#utAdvDialog .ut-board-option[aria-selected="true"]{background:linear-gradient(100deg,#145b64,#116353)!important;border-color:#3ad4b9!important;color:#fff!important}
+#utAdvDialog .ut-board-option-chip{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:25px;padding:2px 3px;border-radius:6px;background:#1f7180;border:1px solid #45c2c2;color:#defff7;font-size:10px;font-weight:800}
+#utAdvDialog .ut-board-check{margin-left:auto;color:#6af5d6;visibility:hidden}
+#utAdvDialog .ut-board-option[aria-selected="true"] .ut-board-check{visibility:visible}
+@media(max-width:440px){#utAdvDialog .ut-board-trigger{width:92px;font-size:10px;gap:4px;padding:5px 5px}#utAdvDialog .ut-board-menu{width:148px}}
+@media(max-width:355px){#utAdvDialog .ut-board-trigger{width:85px}}

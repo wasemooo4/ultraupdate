@@ -1,0 +1,10 @@
+
+/* Suppress ornamental top stripe only on the named widgets, never project status. */
+#widgetGrid .widget-card:is(.ut-system-widget,.ut-wa-widget,.ut-tg-widget,.ut-automation-widget,.ut-ota-widget,.ut-input-automation-widget,.ut-relay-widget):not(.ut-external-source)::before{display:none!important;content:none!important}
+/* Unified optical icon size and ULTRA TECH palette, Telegram preserved as supplied. */
+#widgetGrid .ut-system-widget .ut-system-symbol,#widgetGrid .ut-wa-face span,#widgetGrid .ut-automation-face span,#widgetGrid .ut-relay-widget-face span{font-size:clamp(26px,5vw,44px)!important;line-height:1!important}
+#widgetGrid .ut-system-symbol svg,#widgetGrid .ut-ota-face svg{width:clamp(28px,5vw,48px)!important;height:clamp(28px,5vw,48px)!important;min-height:0!important;max-height:none!important}
+#widgetGrid .ut-wa-face,#widgetGrid .ut-wa-face span,#widgetGrid .ut-automation-face,#widgetGrid .ut-automation-face span,#widgetGrid .ut-relay-widget-face,#widgetGrid .ut-relay-widget-face span,#widgetGrid .ut-ota-face{color:#35d0ba!important}
+#widgetGrid .ut-tg-face,#widgetGrid .ut-tg-face svg{color:#5ac6fb!important}
+#widgetGrid .ut-automation-face,#widgetGrid .ut-relay-widget-face,#widgetGrid .ut-wa-face{gap:6px!important;align-items:center;justify-content:center}
+/* Preserve visual feedback of enabled and disabled rules inside dialogs. */

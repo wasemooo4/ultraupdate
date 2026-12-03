@@ -1,0 +1,13 @@
+
+/* Unified ULTRA TECH identity on dialogs. Preserve each feature's own sizing and interaction. */
+:root{--ut-popup-border:#318b78;--ut-popup-mint:#8cf4d0;--ut-popup-ink:#edfdf7;--ut-popup-ring:#52e6c5}
+dialog:not(.ut-raw-browser):not(#utAdvDialog){color:var(--ut-popup-ink);border-color:var(--ut-popup-border);border-radius:16px;box-shadow:0 22px 74px rgba(0,0,0,.68)}
+dialog:not(.ut-raw-browser)::backdrop{background:rgba(2,9,19,.82);backdrop-filter:blur(5px)}
+dialog:not(#utAdvDialog) :is(button,input,select,textarea):focus-visible,.ut-share-overlay :is(button,input,select,textarea):focus-visible{outline:2px solid var(--ut-popup-ring);outline-offset:2px}
+dialog:not(#utAdvDialog) :is(h2,h3){text-wrap:balance}
+.ut-share-panel{border-color:var(--ut-popup-border)!important;box-shadow:0 22px 74px rgba(0,0,0,.68)!important}
+.ut-share-head{border-bottom-color:rgba(75,215,184,.32)!important}
+.ut-share-head h2{color:var(--ut-popup-mint)!important}
+.ut-share-btn:not(.danger){border-color:#289b8b}
+.ut-confirm-panel,.ut-r-confirm-card{border-color:var(--ut-popup-border)}
+@media(max-width:580px){dialog:not(#utAdvDialog){max-width:calc(100vw - 16px)}}

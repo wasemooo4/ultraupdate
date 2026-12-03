@@ -1,0 +1,19 @@
+
+/* ULTRA TECH unified confirmations and choices. Scoped; no legacy widget CSS altered. */
+#utUnifiedDialog{direction:rtl;width:min(460px,calc(100vw - 26px));max-height:85dvh;overflow:auto;background:linear-gradient(145deg,#143849 0%,#091b2c 80%);color:#e8fbff;border:1px solid #36b7b5;border-radius:19px;padding:0;box-shadow:0 24px 76px #0009;font:inherit}
+#utUnifiedDialog::backdrop{background:#001020bb;backdrop-filter:blur(5px)}
+#utUnifiedDialog .ut-unified-head{padding:18px 20px 12px;border-bottom:1px solid #245369;display:flex;align-items:center;gap:12px}
+#utUnifiedDialog .ut-unified-brand{display:inline-flex;padding:8px 10px;background:#113d4b;border:1px solid #2e898d;border-radius:10px;color:#86efdf;font-weight:850;letter-spacing:1px;font-size:12px;direction:ltr;white-space:nowrap}
+#utUnifiedDialog h3{font-size:17px;margin:0;color:#eafcff}
+#utUnifiedDialog .ut-unified-message{white-space:pre-wrap;line-height:1.8;padding:17px 20px;color:#c9e9eb;font-size:14px;overflow-wrap:anywhere}
+#utUnifiedDialog .ut-unified-input{margin:0 20px 14px;width:calc(100% - 40px);min-height:44px;background:#071c2e;color:#fff;border:1px solid #3b8791;border-radius:10px;padding:10px;font:inherit;box-sizing:border-box}
+#utUnifiedDialog .ut-unified-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:13px 20px 19px}
+#utUnifiedDialog button{min-width:94px;min-height:42px;border-radius:11px;border:1px solid #367c88;background:#193f50;color:#f2ffff;cursor:pointer;font:inherit;font-weight:700;padding:9px 15px}
+#utUnifiedDialog button.ut-accept{background:linear-gradient(130deg,#0c988d,#11717c);border-color:#48d6bb;color:#fff}
+#utUnifiedDialog button.ut-danger{background:linear-gradient(130deg,#963a50,#622638);border-color:#e2768d}
+#utUnifiedDialog button:focus-visible{outline:3px solid #82f8e5;outline-offset:2px}
+#utUnifiedDialog .ut-choice-list{padding:7px 16px 16px;display:grid;gap:6px;max-height:45dvh;overflow:auto}
+#utUnifiedDialog .ut-choice-list button{text-align:right;width:100%;display:flex;gap:12px;justify-content:space-between;align-items:center;background:#103447;min-height:44px}
+#utUnifiedDialog .ut-choice-list button[aria-selected="true"]{border-color:#64f5d6;background:#16535b;color:#adffef}
+/* Match all native selects too, including keyboard-only and assistive-technology usage. */
+select{color-scheme:dark;accent-color:#25c8b4}select option{background:#113044;color:#e9ffff}

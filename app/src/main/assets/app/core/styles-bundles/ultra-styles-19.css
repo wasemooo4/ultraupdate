@@ -1,0 +1,93 @@
+
+/* Unified ULTRA TECH identity on dialogs. Preserve each feature's own sizing and interaction. */
+:root{--ut-popup-border:#318b78;--ut-popup-mint:#8cf4d0;--ut-popup-ink:#edfdf7;--ut-popup-ring:#52e6c5}
+dialog:not(.ut-raw-browser):not(#utAdvDialog){color:var(--ut-popup-ink);border-color:var(--ut-popup-border);border-radius:16px;box-shadow:0 22px 74px rgba(0,0,0,.68)}
+dialog:not(.ut-raw-browser)::backdrop{background:rgba(2,9,19,.82);backdrop-filter:blur(5px)}
+dialog:not(#utAdvDialog) :is(button,input,select,textarea):focus-visible,.ut-share-overlay :is(button,input,select,textarea):focus-visible{outline:2px solid var(--ut-popup-ring);outline-offset:2px}
+dialog:not(#utAdvDialog) :is(h2,h3){text-wrap:balance}
+.ut-share-panel{border-color:var(--ut-popup-border)!important;box-shadow:0 22px 74px rgba(0,0,0,.68)!important}
+.ut-share-head{border-bottom-color:rgba(75,215,184,.32)!important}
+.ut-share-head h2{color:var(--ut-popup-mint)!important}
+.ut-share-btn:not(.danger){border-color:#289b8b}
+.ut-confirm-panel,.ut-r-confirm-card{border-color:var(--ut-popup-border)}
+@media(max-width:580px){dialog:not(#utAdvDialog){max-width:calc(100vw - 16px)}}
+
+
+#utParentDialog{direction:rtl;width:min(660px,calc(100vw - 22px));max-height:92dvh;overflow:auto;background:linear-gradient(150deg,#102a34,#081724);color:#eafffa;border:1px solid #35b9a2;border-radius:20px;padding:0;font-family:inherit}
+#utParentDialog::backdrop{background:#02090fe0;backdrop-filter:blur(7px)}
+#utParentDialog .ut-parent-head{display:flex;align-items:center;justify-content:space-between;padding:17px;border-bottom:1px solid #32675f}
+#utParentDialog h2{margin:0;font-size:19px;color:#8af0d1}
+#utParentDialog .ut-parent-body{padding:18px;display:grid;gap:14px}
+#utParentDialog .ut-parent-section{padding:14px;background:#112d3b;border:1px solid #286b68;border-radius:14px;display:grid;gap:10px}
+#utParentDialog input,#utParentDialog select{font:inherit;color:#e8fff8;background:#071a26;border:1px solid #329c94;border-radius:10px;padding:10px;min-width:0;width:100%;box-sizing:border-box}
+#utParentDialog button{font:inherit;border-radius:10px;padding:10px;background:#155e5b;color:#effffb;border:1px solid #329d8f;cursor:pointer}
+#utParentDialog button:disabled{opacity:.5;cursor:wait}
+#utParentDialog button:focus-visible{outline:2px solid #7be9c6}
+#utParentDialog .ut-parent-note{font-size:12px;color:#b0c9c9;line-height:1.6}
+#utParentDialog #utParentStatus{white-space:pre-wrap;color:#a4f4dc;font-size:13px;min-height:18px}
+#utParentDialog #utParentQr{margin:0 auto;max-width:100%;image-rendering:pixelated;background:white;border:7px solid white;border-radius:12px}
+#utParentDialog [hidden]{display:none!important}
+#utParentDialog .ut-parent-danger{background:#762a36;border-color:#cf5460;color:#fff}
+#utParentDialog .ut-parent-paused{background:#842a36;border-color:#e15a6b;color:#fff}
+#utParentDialog .ut-parent-active{background:#146854;border-color:#39c7a6;color:#f1fff9}
+#utParentDialog .ut-parent-share-view{display:grid;gap:11px;padding:13px;background:#091c2b;border:1px solid #329c94;border-radius:12px}
+#utParentDialog .ut-parent-share-actions{display:flex;gap:8px;flex-wrap:wrap}
+#utParentDialog .ut-parent-share-actions button{flex:1 1 140px}
+#utParentDialog .ut-share-select-trigger{width:100%;min-height:43px;background:#0b2731;border-color:#329c94}
+#utParentDialog .ut-share-select-options{z-index:100;background:#0b2431}
+
+body.ut-parent-child-active #widgetGrid .edit-widget-btn,
+body.ut-parent-child-active #widgetGrid .delete-widget-btn,
+body.ut-parent-child-active #widgetGrid .duplicate-widget-btn,
+body.ut-parent-child-active #widgetGrid .drag-handle,
+body.ut-parent-child-active #projectTabs .tab-delete-btn,
+body.ut-parent-child-active #projectTabs .project-tab-add,
+body.ut-parent-child-active #projectTabs .project-tabs-widget-delete{display:none!important}
+
+/* Parent share management: same compact cards and one-row actions as relay automation. */
+#utParentDialog .ut-parent-header-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#utParentDialog .ut-parent-header-row strong{font-size:15px}
+#utParentDialog .ut-parent-card-list{display:grid;gap:9px}
+#utParentDialog .ut-parent-rule{display:flex;align-items:center;justify-content:space-between;gap:9px;background:#102338;border:1px solid #385467;border-radius:11px;padding:10px 9px;min-width:0}
+#utParentDialog .ut-parent-rule-main{flex:1;min-width:0;display:grid;gap:3px}
+#utParentDialog .ut-parent-rule-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e5f8f6}
+#utParentDialog .ut-parent-rule-main small{color:#a4c4cc;font-size:10px;line-height:1.4}
+#utParentDialog .ut-parent-rule-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:0 0 min(59%,260px);min-width:0}
+#utParentDialog .ut-parent-rule-buttons button{min-width:0;white-space:normal;min-height:35px;padding:6px 3px;font-size:11px;line-height:1.25;background:#21455a;border-color:#396272}
+#utParentDialog .ut-parent-rule-buttons button.ut-parent-danger{background:#762a36;border-color:#cf5460}
+#utParentDialog .ut-parent-rule-buttons button.ut-parent-paused{background:#945216;border-color:#f2a744;color:#fff6e7}
+#utParentDialog .ut-parent-rule-buttons button.ut-parent-active{background:#146854;border-color:#39c7a6}
+#utParentDialog .ut-parent-empty{color:#a7c2ce;font-size:12px;padding:13px;border:1px dashed #365d6b;border-radius:11px;text-align:center}
+#utParentDialog .ut-parent-inline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+#utParentDialog .ut-parent-inline button{white-space:nowrap;min-width:95px}
+#utParentDialog #utParentFirmwarePin{font:inherit;color:#e8fff8;background:#071a26;border:1px solid #329c94;border-radius:10px;padding:10px;width:100%;box-sizing:border-box;direction:ltr;text-align:left}
+#utParentDialog .ut-parent-firmware-progress{color:#7ee4cc;font-weight:650}
+#utParentDialog textarea{font:inherit;color:#e8fff8;background:#071a26;border:1px solid #329c94;border-radius:10px;padding:10px;width:100%;box-sizing:border-box;resize:vertical}
+#utParentDialog .ut-parent-firmware-editor{display:grid;gap:8px;background:#0a2331;border:1px solid #276e6a;padding:12px;border-radius:12px}
+#utParentDialog .ut-parent-edit-actions{display:flex;gap:8px}
+#utParentDialog .ut-parent-edit-actions button{flex:1}
+#utParentDialog .ut-parent-firmware-list .ut-parent-rule-buttons{flex-basis:min(57%,245px)}
+#utParentCodeDialog{direction:rtl;width:min(420px,calc(100vw - 24px));max-height:88dvh;overflow:auto;color:#eafffa;background:linear-gradient(150deg,#102a34,#081724);border:1px solid #35b9a2;border-radius:20px;padding:18px}
+#utParentCodeDialog::backdrop{background:#02090fe0;backdrop-filter:blur(6px)}
+#utParentCodeDialog .ut-code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+#utParentDialog .ut-parent-firmware-file{display:grid;gap:6px;background:#0b2432;border:1px solid #2b746b;border-radius:10px;padding:10px;color:#b7e6de;font-size:12px}
+#utParentDialog .ut-parent-firmware-file input[type=file]{width:100%;max-width:100%;color:#e4fff7;font:inherit}
+#utParentDialog .ut-parent-firmware-file label{font-weight:650}
+#utParentDialog #utParentFirmwareKey{font:inherit;background:#071a26;border:1px solid #329c94;color:#e8fff8;border-radius:9px;padding:10px;direction:ltr;width:100%;box-sizing:border-box}
+#utParentFirmwareBanner{display:none;align-items:center;gap:12px;direction:rtl;background:#103c45;border:1px solid #3ab9a3;border-radius:11px;padding:7px 11px;margin:7px 12px;color:#edfff9;font-size:13px;box-shadow:0 4px 18px #001c2640;z-index:22}
+#utParentFirmwareBanner .ut-parent-banner-text{flex:1;min-width:0;text-align:right;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#utParentFirmwareBanner .ut-parent-banner-x{flex:none;border:1px solid #5c9291;color:#fff;background:#164a52;border-radius:7px;min-width:29px;min-height:29px;cursor:pointer}
+#utParentFirmwareDetails{direction:rtl;background:linear-gradient(150deg,#10303a,#091b2a);color:#f0fffb;border:1px solid #36b8a0;border-radius:16px;width:min(480px,calc(100vw - 26px));padding:19px;max-height:85dvh;overflow:auto}
+#utParentFirmwareDetails::backdrop{background:#020a12df;backdrop-filter:blur(5px)}
+#utParentFirmwareDetails h3{color:#8af0d1;margin:0 0 12px}
+#utParentFirmwareDetails .ut-parent-release-notes{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;max-height:44dvh;overflow:auto}
+#utParentFirmwareDetails .ut-parent-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+#utParentFirmwareDetails button{background:#166658;border:1px solid #329d8f;color:#fff;padding:11px;border-radius:10px;font:inherit;cursor:pointer}
+#utParentFirmwareDetails button.ut-cancel{background:#273f4a;border-color:#607b82}
+#utParentCodeDialog .ut-code-head strong{color:#8af0d1}
+#utParentCodeDialog button{color:#f0fffb;border:1px solid #329d8f;background:#155e5b;border-radius:9px;padding:10px;cursor:pointer;font:inherit}
+#utParentCodeDialog input{width:100%;box-sizing:border-box;background:#071a26;color:#e8fff8;border:1px solid #329c94;border-radius:10px;padding:11px;font:inherit;direction:ltr;text-align:center}
+#utParentCodeDialog canvas{display:block;width:min(100%,300px);height:auto;aspect-ratio:1;margin:12px auto;background:#fff;border:6px solid #fff;border-radius:12px}
+#utParentCodeDialog .ut-code-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#utParentCodeDialog [hidden]{display:none!important}
+@media(max-width:480px){#utParentDialog .ut-parent-rule-buttons{flex-basis:61%}#utParentDialog .ut-parent-rule-buttons button{font-size:10px;padding:5px 2px}#utParentDialog .ut-parent-rule-main strong{font-size:12px}#utParentDialog .ut-parent-rule-main small{font-size:9px}}

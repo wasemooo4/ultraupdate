@@ -1,0 +1,46 @@
+
+body>header{gap:0!important}
+body>header>.ultra-topbar{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:9px!important;width:100%;min-width:0;min-height:54px;padding:5px 8px!important}
+body>header .brand-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1 1 auto;gap:1px}
+body>header .brand-copy h1{margin:0!important;white-space:nowrap;line-height:1.15!important}
+body>header .project-top-title{display:none;margin:0!important;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9feadd;font-size:12px!important;font-weight:750;line-height:1.2!important}
+body>header .topbar-project-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+body>header .section-head{min-height:0!important;margin:0 auto 2px!important;padding:0 8px 2px!important;justify-content:flex-end!important}
+body>header .section-head .head-actions{justify-content:flex-end!important}
+@media(max-width:430px){body>header>.ultra-topbar{min-height:49px;padding:3px 7px!important;gap:7px!important}body>header .brand-copy h1{font-size:15px!important}body>header .project-top-title{font-size:11px!important}body>header .logo{width:36px!important;height:36px!important;flex-basis:36px!important}}
+
+/* v105: modern unified top bar controls; project creation sits beside project layout. */
+body>header>.ultra-topbar{min-height:58px!important;padding:6px 9px!important;gap:12px!important}
+body>header .topbar-project-actions{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;flex:0 0 auto!important;white-space:nowrap}
+body>header .topbar-project-actions .sortbtn,
+body>header .topbar-project-actions .backbtn,
+body>header .topbar-project-actions .tools-trigger,
+body>header .topbar-project-actions .topbar-add-btn{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;border-radius:12px!important;display:inline-grid;place-items:center;box-shadow:0 3px 10px #0003,inset 0 1px #ffffff0d!important;transition:transform .15s ease,filter .15s ease,border-color .15s ease}
+body>header .topbar-project-actions .sortbtn{background:linear-gradient(145deg,#153f45,#12343f)!important;border-color:#286b68!important;color:#7ce9d9!important}
+body>header .topbar-project-actions .sortbtn[aria-label="إنهاء ترتيب المشاريع"]{background:linear-gradient(145deg,#176b48,#124638)!important;border-color:#2e9b68!important;color:#b7ffd2!important}
+body>header .topbar-project-actions .topbar-add-btn{position:relative!important;inset:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;width:40px!important;min-width:40px!important;height:40px!important;border:1px solid #286b68!important;border-radius:12px!important;background:linear-gradient(145deg,#153f45,#12343f)!important;color:#7ce9d9!important;font-size:22px!important;line-height:1!important;font-weight:700!important;padding:0!important;display:inline-grid!important;place-items:center!important;box-shadow:0 3px 10px #0003,inset 0 1px #ffffff0d!important;z-index:auto!important}
+body>header .topbar-project-actions .topbar-add-btn[hidden]{display:none!important}
+body>header .topbar-project-actions .topbar-add-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body>header .topbar-project-actions .tools-trigger{background:#1b2a40!important;border-color:#30415e!important;color:#e7f0ff!important;font-size:22px!important}
+body>header .topbar-project-actions .backbtn{background:#1b2a40!important;border-color:#30415e!important;color:#d9e4f5!important;padding:0!important}
+body>header .topbar-project-actions .backbtn svg{width:20px;height:20px}
+body>header .topbar-project-actions button:active{transform:scale(.94)!important;filter:brightness(1.15)}
+body>header .topbar-project-actions .header-tools{position:relative;display:flex;align-items:center}
+body>header .section-head{display:none!important}
+@media(max-width:430px){body>header>.ultra-topbar{min-height:52px!important;padding:4px 6px!important;gap:7px!important}body>header .topbar-project-actions{gap:5px!important}body>header .topbar-project-actions .sortbtn,body>header .topbar-project-actions .backbtn,body>header .topbar-project-actions .tools-trigger,body>header .topbar-project-actions .topbar-add-btn{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;border-radius:10px!important}body>header .topbar-project-actions .sortbtn svg{width:18px;height:18px}body>header .brand-copy h1{font-size:14px!important}}
+@media(max-width:360px){body>header .topbar-project-actions{gap:4px!important}body>header .topbar-project-actions .sortbtn,body>header .topbar-project-actions .backbtn,body>header .topbar-project-actions .tools-trigger,body>header .topbar-project-actions .topbar-add-btn{width:33px!important;min-width:33px!important;height:34px!important;min-height:34px!important}}
+
+/* v109 — add clear breathing room between Flower petals and center button */
+.flower-widget{box-sizing:border-box;min-width:0;min-height:0}
+.flower-widget .card-top{position:relative;z-index:5;min-width:0}
+.flower-stage{inset:32px 8px 8px;}
+/* Slightly smaller orbit leaves a safe perimeter inside compact cards. */
+.flower-orbit{width:92%;height:92%;max-width:100%;max-height:100%;}
+.flower-core{width:30%;height:30%;padding:2px;font-size:clamp(7px,calc(var(--flower-size,100px)*.027),12px);line-height:1.05;letter-spacing:-.2px;}
+/* Smaller petals + wider radial offset create a visible gap around the center button. */
+.flower-petal{width:24%;height:24%;padding:2px;gap:1px;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(var(--flower-size,100px)*-.40)) rotate(calc(-1 * var(--angle))) scale(.22);}
+.flower-widget.is-open .flower-petal{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(var(--flower-size,100px)*-.40)) rotate(calc(-1 * var(--angle))) scale(1);}
+.flower-petal strong{font-size:clamp(7px,calc(var(--flower-size,100px)*.060),13px);line-height:1.02;}
+.flower-petal small{font-size:clamp(6px,calc(var(--flower-size,100px)*.044),9px);line-height:1.02;}
+@media(max-width:480px){.flower-stage{inset:31px 6px 7px}.flower-petal{padding:1px}.flower-core{padding:1px}}
+

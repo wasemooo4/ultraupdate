@@ -1,0 +1,5 @@
+
+/* Keep the supplied original logo image intact; only soften its outer corners. */
+body>header .brand>.logo{border-radius:7px !important;overflow:hidden !important;}
+/* Draw the missing far-right boundary of the 12-column project grid. */
+#projectGrid.grid-layout.sort-mode{box-sizing:border-box;border-right:1px solid rgba(91,132,167,.24);border-bottom:1px solid rgba(91,132,167,.18);}

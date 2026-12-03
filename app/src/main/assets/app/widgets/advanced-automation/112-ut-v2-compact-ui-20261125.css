@@ -1,0 +1,45 @@
+
+/* UI-only, scoped to V2 automation; preserve IDs and all event handlers. */
+#utAdvDialog{width:min(780px,calc(100vw - 12px));max-height:94dvh;border-radius:16px}
+#utAdvDialog .adv-head{padding:10px 14px;min-height:48px}
+#utAdvDialog .adv-head strong{font-size:15px;letter-spacing:0}
+#utAdvDialog .adv-body{padding:12px}
+#utAdvDialog .ut-automation-overview{gap:10px!important}
+#utAdvDialog .ut-board-global{padding:8px 11px!important;gap:12px!important;margin:0!important;flex-direction:row!important;align-items:center!important;min-height:44px!important}
+#utAdvDialog .ut-board-global label{font-size:12px!important;flex:0 0 auto!important}
+#utAdvDialog .ut-board-global select{width:auto!important;min-height:34px!important;max-width:170px!important;margin:0 0 0 auto!important;padding:5px 9px!important;font-size:13px!important}
+#utAdvDialog .ut-overview-header{gap:8px;flex-wrap:nowrap}
+#utAdvDialog .ut-overview-header strong{font-size:15px}
+#utAdvDialog #utAdvAdd{min-height:36px!important;padding:7px 12px!important;font-size:12px!important;white-space:nowrap}
+#utAdvDialog .ut-automation-list{gap:7px!important}
+#utAdvDialog .ut-auto-rule-card{padding:9px 10px!important;gap:8px!important;flex-wrap:nowrap!important;align-items:center!important;min-height:54px!important;border-radius:10px!important}
+#utAdvDialog .ut-auto-rule-label{flex:1 1 auto;min-width:0;gap:4px;flex-wrap:nowrap}
+#utAdvDialog .ut-auto-rule-label strong{font-size:13px!important;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+#utAdvDialog .ut-auto-rule-actions{display:flex!important;flex:0 0 auto;gap:5px!important;flex-wrap:nowrap!important}
+#utAdvDialog .ut-auto-rule-actions button{min-width:0!important;min-height:34px!important;padding:6px 9px!important;font-size:11px!important;border-radius:7px!important;white-space:nowrap}
+#utAdvDialog .ut-automation-empty{padding:14px;font-size:13px;margin:0}
+#utAdvDialog .ut-v2-monitor{margin:0!important;padding:9px 11px!important;gap:6px!important;border-radius:10px!important}
+#utAdvDialog .ut-v2-monitor-head{flex-wrap:nowrap;gap:10px}
+#utAdvDialog .ut-v2-monitor-head strong{font-size:12px}
+#utAdvDialog .ut-v2-monitor-head span{font-size:11px;overflow-wrap:anywhere;text-align:left}
+#utAdvDialog .ut-v2-monitor-details summary{cursor:pointer;color:#61dfd0;font-size:11px;padding:4px 0;list-style-position:inside}
+#utAdvDialog .ut-v2-monitor-grid{margin-top:7px;gap:6px}
+#utAdvDialog .ut-v2-monitor-grid>div{padding:7px}
+#utAdvDialog .ut-v2-monitor-grid small{font-size:10px}
+#utAdvDialog .ut-v2-monitor-grid strong{font-size:14px}
+#utAdvDialog #utV2MonitorWarning:not([data-severity]):is(:empty){display:none}
+#utAdvDialog #utV2MonitorWarning{font-size:11px;margin:0!important}
+#utAdvDialog .adv-actions{gap:6px!important;margin:6px 0!important}
+#utAdvDialog .adv-actions button{min-height:39px!important;padding:7px 6px!important;font-size:11px!important}
+#utAdvDialog .ut-editor-heading{margin:5px 0!important}
+@media(max-width:540px){
+ #utAdvDialog{width:calc(100vw - 8px);max-height:96dvh;border-radius:12px}
+ #utAdvDialog .adv-body{padding:9px}
+ #utAdvDialog .ut-auto-rule-card{padding:8px!important;gap:5px!important}
+ #utAdvDialog .ut-auto-rule-actions{gap:3px!important}
+ #utAdvDialog .ut-auto-rule-actions button{padding:6px!important;font-size:10px!important;min-height:33px!important}
+ #utAdvDialog .ut-auto-rule-label strong{font-size:12px!important}
+ #utAdvDialog .adv-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #utAdvDialog .ut-board-global select{max-width:136px!important}
+}
+@media(max-width:360px){#utAdvDialog .ut-auto-rule-card{flex-wrap:wrap!important}#utAdvDialog .ut-auto-rule-actions{width:100%;justify-content:flex-end}}

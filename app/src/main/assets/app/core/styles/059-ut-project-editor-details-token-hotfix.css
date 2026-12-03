@@ -1,0 +1,15 @@
+
+/* Project editor: readable values on narrow screens without changing stored metrics. */
+#projectEditor #utHardwareTokenSection:not([hidden]){display:block!important;min-width:0}
+#projectEditor .ut-hardware-token-line{display:flex;flex-wrap:wrap;direction:ltr;gap:8px;width:100%}
+#projectEditor .ut-hardware-token-line input{flex:1 1 190px;width:100%;max-width:100%;box-sizing:border-box;min-width:0}
+#projectEditor .ut-hardware-token-line button{flex:1 1 auto;min-height:42px;max-width:100%}
+#projectEditor #projectExtraMetrics{min-width:0;width:100%}
+#projectEditor details.ut-project-metric-row{max-width:100%;min-width:0}
+#projectEditor details.ut-project-metric-row[open]>.ut-project-metric-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0;overflow:visible}
+#projectEditor details.ut-project-metric-row>.ut-project-metric-fields>.field{min-width:0;overflow-wrap:anywhere}
+#projectEditor details.ut-project-metric-row>.ut-project-metric-fields input,
+#projectEditor details.ut-project-metric-row>.ut-project-metric-fields select,
+#projectEditor details.ut-project-metric-row>.ut-project-metric-fields button{max-width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:420px){#projectEditor details.ut-project-metric-row[open]>.ut-project-metric-fields{grid-template-columns:minmax(0,1fr)}}
+#projectEditor>.ut-confirm-mask{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center}

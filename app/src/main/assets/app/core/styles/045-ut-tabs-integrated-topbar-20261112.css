@@ -1,0 +1,84 @@
+
+/* Tabs is the lower tier of the existing sticky project header: CSS-only, no tab state changes. */
+body:has(#projectTabs:not([hidden])) > header {
+  background:linear-gradient(180deg,#132136 0%,#102036 70%,#10283a 100%)!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
+#projectTabs:not([hidden]) {
+  width:100vw!important;
+  max-width:none!important;
+  min-width:0!important;
+  position:sticky!important;
+  top:var(--ut-sticky-header-height,72px)!important;
+  z-index:995!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+  box-sizing:border-box!important;
+  padding:8px max(12px,calc((100vw - 950px)/2 + 16px)) 10px!important;
+  margin:0 calc(50% - 50vw)!important;
+  border:0!important;
+  border-top:1px solid rgba(99,151,166,.13)!important;
+  border-bottom:1px solid rgba(53,208,186,.32)!important;
+  border-radius:0!important;
+  background:linear-gradient(180deg,#10283a 0%,#10273a 100%)!important;
+  box-shadow:0 7px 16px rgba(2,10,22,.24)!important;
+  backdrop-filter:blur(15px) saturate(1.15)!important;
+  -webkit-backdrop-filter:blur(15px) saturate(1.15)!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch;
+  scroll-padding-inline:16px;
+}
+#projectTabs:not([hidden])::-webkit-scrollbar {display:none}
+#projectTabs .project-tab-wrap{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;min-width:0}
+#projectTabs .project-tab {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-height:35px;
+  max-width:min(45vw,210px);
+  padding:8px 15px;
+  border:1px solid rgba(111,147,174,.22);
+  border-radius:11px;
+  background:rgba(24,47,68,.68);
+  color:#c5d8ea;
+  font-size:12px;
+  font-weight:750;
+  line-height:1.3;
+  text-align:center;
+  text-overflow:ellipsis;
+  overflow:hidden;
+  white-space:nowrap;
+  box-shadow:inset 0 1px rgba(255,255,255,.035);
+  transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+#projectTabs .project-tab.active {
+  color:#c7fff4;
+  border-color:rgba(53,208,186,.85);
+  background:linear-gradient(145deg,#165449,#174e57 75%,#1b5064);
+  box-shadow:inset 0 1px rgba(209,255,248,.12),0 0 0 1px rgba(53,208,186,.11),0 3px 10px rgba(9,36,47,.33);
+  position:relative;
+}
+#projectTabs .project-tab.active::after{
+  content:"";position:absolute;bottom:0;inset-inline:19% 19%;height:2px;
+  background:#61edd6;border-radius:3px 3px 0 0;pointer-events:none;
+}
+#projectTabs .project-tab:focus-visible {outline:2px solid #71f4df;outline-offset:2px}
+#projectTabs .project-tab.tab-drop-target {outline:2px dashed #61edd6;outline-offset:2px}
+#projectTabs .project-tab-add,#projectTabs .project-tabs-widget-delete{
+  flex:0 0 35px;min-width:35px;max-width:35px;width:35px;height:35px;min-height:35px;
+  padding:0;border-radius:10px;font-size:20px;
+}
+#projectTabs .project-tab-add{color:#8ffce8;border:1px dashed rgba(53,208,186,.65);background:#143d47}
+#projectTabs .project-tabs-widget-delete{color:#ffb7c0;border:1px solid #895263;background:#412b39}
+#projectTabs .tab-delete-btn{min-width:25px;flex:0 0 25px;height:29px;border-radius:8px}
+#widgetGrid:not([hidden]){padding-top:12px!important}
+@media(max-width:600px){
+ #projectTabs:not([hidden]){padding:7px 12px 9px!important;gap:5px!important}
+ #projectTabs .project-tab{min-height:33px;padding:7px 11px;font-size:11px;max-width:46vw}
+ #projectTabs .project-tab-add,#projectTabs .project-tabs-widget-delete{min-height:33px;height:33px;width:33px;min-width:33px;flex-basis:33px}
+ #widgetGrid:not([hidden]){padding-top:9px!important}
+}

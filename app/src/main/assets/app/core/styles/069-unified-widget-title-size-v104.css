@@ -1,0 +1,7 @@
+
+/* v104: One consistent title font size across every widget type. */
+.widget-grid.grid-layout .widget-card .card-title,
+.widget-grid.grid-layout .widget-card .gauge-title{
+  font-size:11px !important;
+  line-height:1.15 !important;
+}

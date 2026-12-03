@@ -1,0 +1,18 @@
+
+#utAdvDialog .ut-code-shell{position:relative;direction:ltr;display:flex;width:100%;height:310px;min-height:210px;max-height:65dvh;background:#091827;border:1px solid #345b70;border-radius:12px;overflow:hidden;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;--ut-line:21.45px}
+#utAdvDialog .ut-code-shell:focus-within{border-color:#39c6d3;box-shadow:0 0 0 2px #39c6d31c}
+#utAdvDialog .ut-code-gutter{flex:none;min-width:44px;padding:12px 7px 12px 4px;color:#6b879d;white-space:pre;text-align:right;overflow:hidden;user-select:none;background:#102235;border-right:1px solid #274459;line-height:1.65;font:inherit;pointer-events:none}
+#utAdvDialog .ut-code-viewport{position:relative;flex:1;min-width:0;overflow:hidden}
+#utAdvDialog .ut-code-colors,#utAdvDialog textarea#utAdvCode{position:absolute!important;inset:0!important;box-sizing:border-box!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;padding:12px!important;font:inherit!important;line-height:1.65!important;letter-spacing:0!important;tab-size:2!important;white-space:pre!important;overflow:auto!important;direction:ltr!important;text-align:left!important;word-wrap:normal!important;overflow-wrap:normal!important}
+#utAdvDialog .ut-code-colors{pointer-events:none!important;background:transparent!important;color:#d9e8fa!important;z-index:1;scrollbar-width:none}
+#utAdvDialog .ut-code-colors::-webkit-scrollbar{display:none}
+#utAdvDialog textarea#utAdvCode{resize:none!important;z-index:2;background:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:#f5f9ff!important;text-shadow:none!important}
+#utAdvDialog textarea#utAdvCode::selection{background:#2e698d80;-webkit-text-fill-color:transparent}
+#utAdvDialog .ut-code-token-key{color:#be91ff}.ut-code-token-type{color:#56c9f8}.ut-code-token-fn{color:#f5cc72}.ut-code-token-action{color:#ffae75}.ut-code-token-logic{color:#f38fca}.ut-code-token-num{color:#8fe5b1}.ut-code-token-str{color:#a3eaaa}.ut-code-token-comment{color:#718da0;font-style:italic}.ut-code-token-pin{color:#70d5df}.ut-code-token-boolean{color:#e6a4ee}.ut-code-bracket-match{background:#4fb5d842;border-radius:2px;outline:1px solid #76d6eb55}
+#utAdvDialog .ut-code-gutter .err{color:#ff889b;background:#672e423c;border-radius:3px}
+#utAdvDialog .ut-code-help{font:11px/1.8 system-ui;color:#9fc0cd;padding:5px 3px}
+#utAdvDialog .ut-code-diagnostics{color:#f9c98e;font:11px/1.6 system-ui;min-height:18px;white-space:pre-wrap}
+#utAdvDialog .ut-code-complete{position:absolute;z-index:8;display:none;top:42px;left:80px;max-height:155px;overflow:auto;max-width:calc(100% - 70px);min-width:135px;background:#142d42;border:1px solid #44889a;border-radius:8px;box-shadow:0 12px 30px #0009;padding:4px;direction:ltr}
+#utAdvDialog .ut-code-complete button{display:block;text-align:left;min-width:120px;width:100%;border:0;background:transparent;padding:6px 10px;font:12px ui-monospace,monospace;color:#e4f5ff}
+#utAdvDialog .ut-code-complete button:focus,#utAdvDialog .ut-code-complete button:hover{background:#286177}
+@media(max-width:600px){#utAdvDialog .ut-code-shell{height:42dvh;min-height:240px;font-size:12px}#utAdvDialog .ut-code-gutter{min-width:37px;padding-right:5px}}

@@ -1,0 +1,12 @@
+
+#utAdvDialog .ut-v2-monitor{margin:12px 0;padding:14px;border:1px solid #38677b;border-radius:12px;background:#102838;color:#e7fffa;display:grid;gap:10px}
+#utAdvDialog .ut-v2-monitor-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#utAdvDialog .ut-v2-monitor-head span{font-size:12px;color:#b6e3df}
+#utAdvDialog .ut-v2-monitor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#utAdvDialog .ut-v2-monitor-grid>div{padding:10px;border:1px solid #345366;border-radius:9px;display:grid;gap:5px;min-width:0}
+#utAdvDialog .ut-v2-monitor-grid small{color:#b4d9d6}
+#utAdvDialog .ut-v2-monitor-grid strong{font-size:19px;direction:ltr;text-align:right}
+#utAdvDialog #utV2MonitorWarning{margin:0;line-height:1.6;font-size:13px}
+#utAdvDialog #utV2MonitorWarning[data-severity="critical"]{color:#ffadb7}
+#utAdvDialog #utV2MonitorWarning[data-severity="warning"]{color:#ffd58c}
+@media(max-width:400px){#utAdvDialog .ut-v2-monitor-grid strong{font-size:16px}}

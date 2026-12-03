@@ -1,0 +1,13 @@
+
+#utAdvDialog .ut-confirm-overlay[hidden]{display:none!important}
+#utAdvDialog .ut-confirm-overlay{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:16px;background:rgba(1,13,24,.82);backdrop-filter:blur(4px);direction:rtl}
+#utAdvDialog .ut-confirm-card{width:min(430px,100%);padding:25px;border:1px solid #34c7bd;border-radius:20px;background:linear-gradient(145deg,#183e4b,#092231);box-shadow:0 24px 65px #0009;color:#eafffb;text-align:right;outline:none}
+#utAdvDialog .ut-confirm-brand{display:flex;align-items:center;gap:10px;color:#44e4d4;font-size:14px;font-weight:800;letter-spacing:.8px}
+#utAdvDialog .ut-confirm-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#1e777a;color:#eafffc;font-size:22px}
+#utAdvDialog .ut-confirm-card h3{font-size:21px;margin:18px 0 9px;color:#fff}
+#utAdvDialog .ut-confirm-card p{font-size:15px;line-height:1.8;color:#c4e5e8;margin:0 0 22px;overflow-wrap:anywhere}
+#utAdvDialog .ut-confirm-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#utAdvDialog .ut-confirm-buttons button{width:100%;min-height:48px;font-size:15px;font-weight:750;border-radius:11px;border:1px solid #397c81;background:#1d4050;color:#eafffb;cursor:pointer}
+#utAdvDialog #utAdvConfirmOk{background:#21bdae;color:#052c32;border-color:#21bdae}
+#utAdvDialog #utAdvConfirmOk.ut-confirm-danger{background:#b84759;color:white;border-color:#d46e7a}
+#utAdvDialog .ut-confirm-buttons button:focus-visible{outline:2px solid #6cf3e3;outline-offset:3px}

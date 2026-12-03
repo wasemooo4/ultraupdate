@@ -1,0 +1,4 @@
+
+#restoreQRBtn,#pasteRestoreBtn,#remoteRestoreBtn,#backupBtn,
+.project-backup-btn,.project-qr-btn,.project-restore-btn,
+#backupChoiceEditor,#remoteUrlEditor,#transferPage{display:none!important}

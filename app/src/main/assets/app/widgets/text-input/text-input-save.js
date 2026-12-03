@@ -1,0 +1,5 @@
+function utSaveTextInputWidget(ctx){
+const {p,id,old,type,titleValue,token,virtualNumber,sourceSettings,targetSlot,gpioControl,gpioNumber}=ctx;
+ if(type==="textInput"){const maxLength=Math.max(1,Math.min(512,parseInt(document.getElementById("textInputMaxLength").value,10)||120)),placeholder=(document.getElementById("textInputPlaceholder").value.trim()||"أدخل نص هنا").slice(0,80),initialValue=document.getElementById("textInputInitial").value.slice(0,maxLength),current=String(old?.value??initialValue).slice(0,maxLength);const item={id:id||("ti"+Date.now()),type:"textInput",slot:targetSlot,title:titleValue,token,virtualNumber,placeholder,maxLength,initialValue,value:current,updated:old?.updated??"جاهز للإدخال"};Object.assign(item,sourceSettings);preserveGridGeometry(item,old,p);if(old?.utMultiValues)item.utMultiValues=JSON.parse(JSON.stringify(old.utMultiValues));if(old){item.ultraHidden=old.ultraHidden;item.ultraColor=old.ultraColor;}if(old){p.widgets=p.widgets.map(w=>w.id===id?item:w);clearTimeout(refreshTimers[id]);delete refreshTimers[id]}else p.widgets.push(item);save();widgetEditor.close();render();return;}
+
+}

@@ -1,0 +1,14 @@
+
+/* v112: user-adjustable Flower layout; geometry is calculated from the real widget size. */
+.flower-widget{box-sizing:border-box;min-width:0;min-height:0;overflow:hidden}
+.flower-widget .card-top{position:relative;z-index:5;min-width:0}
+.flower-widget .flower-stage{position:absolute;inset:32px 8px 8px;display:grid;place-items:center;overflow:visible;pointer-events:none}
+.flower-widget .flower-orbit{position:relative;width:90%;height:90%;max-width:90%;max-height:90%;aspect-ratio:1/1;display:grid;place-items:center;flex:none;overflow:visible;pointer-events:none;contain:layout}
+.flower-widget .flower-core{z-index:5;width:20%;height:20%;max-width:100%;box-sizing:border-box;padding:2px;font-size:clamp(7px,calc(var(--flower-size,100px)*.030),12px);line-height:1.05;letter-spacing:-.2px;overflow:hidden;overflow-wrap:anywhere}
+.flower-widget .flower-petal,.flower-widget.is-open .flower-petal{position:absolute;left:50%;top:50%;width:var(--flower-petal-size,28%);height:var(--flower-petal-size,28%);min-width:0;min-height:0;box-sizing:border-box;padding:3px;gap:2px;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--flower-offset,-40px)) rotate(calc(-1 * var(--angle))) scale(1);opacity:1;pointer-events:auto;border-radius:44% 56% 52% 48%/52% 42% 58% 48%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.flower-widget:not(.is-open) .flower-petal{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--flower-offset,-40px)) rotate(calc(-1 * var(--angle))) scale(.18);opacity:0;pointer-events:none}
+.flower-widget.is-open .flower-petal{opacity:1;pointer-events:auto}
+.flower-widget .flower-petal strong{order:2;font-size:clamp(8px,calc(var(--flower-size,100px)*.060),14px);line-height:1.05;max-width:100%;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.flower-widget .flower-petal small{order:1;font-size:clamp(7px,calc(var(--flower-size,100px)*.045),10px);line-height:1.05;max-width:100%;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+@media(max-width:480px){.flower-widget .flower-stage{inset:31px 6px 7px}.flower-widget .flower-petal{padding:2px;gap:1px}}
+@media(prefers-reduced-motion:reduce){.flower-widget .flower-petal{transition:none}}

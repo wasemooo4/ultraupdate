@@ -1,0 +1,12 @@
+
+#utRelayForm > details.ut-relay-fold{border:1px solid #355468;border-radius:14px;background:#12283b;margin:0 0 12px;overflow:hidden}
+#utRelayForm > details.ut-relay-fold > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:14px 15px;color:#c9f5ef;font-weight:800;font-size:13px;list-style:none;user-select:none}
+#utRelayForm > details.ut-relay-fold > summary::-webkit-details-marker{display:none}
+#utRelayForm > details.ut-relay-fold > summary:after{content:'⌄';color:#35d0ba;font-size:19px;transition:transform .2s}
+#utRelayForm > details.ut-relay-fold[open] > summary:after{transform:rotate(180deg)}
+#utRelayForm > details.ut-relay-fold > .ut-relay-fold-body{padding:4px 14px 15px;border-top:1px solid #294b61}
+#utRelayForm > details.ut-relay-fold > .ut-relay-fold-body > section{border:0!important;background:transparent!important;padding:8px 0 0!important;margin:0!important}
+#projectForm .ut-project-name-save{display:flex;direction:rtl;align-items:center;gap:12px}
+#projectForm .ut-project-name-save #projectName{flex:1;min-width:0}
+#projectForm .ut-project-name-save > button{flex:0 0 auto;white-space:nowrap;min-height:40px}
+@media(max-width:420px){#projectForm .ut-project-name-save{gap:8px}#projectForm .ut-project-name-save > button{padding:9px;font-size:12px}}

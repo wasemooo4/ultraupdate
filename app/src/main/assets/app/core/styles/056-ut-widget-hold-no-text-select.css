@@ -1,0 +1,18 @@
+
+/* Disable the browser's text selection and copy callout on indicator surfaces only.
+   Actual form inputs and editable content remain selectable. */
+#widgetGrid .widget-card,
+#widgetGrid .widget-card *:not(input):not(textarea):not(select):not(option):not([contenteditable]):not([contenteditable] *) {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+#widgetGrid .widget-card input,
+#widgetGrid .widget-card textarea,
+#widgetGrid .widget-card select,
+#widgetGrid .widget-card [contenteditable],
+#widgetGrid .widget-card [contenteditable] * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}

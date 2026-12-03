@@ -1,0 +1,156 @@
+
+/* Header back control matches the compact sort control; icon-only. */
+body>header #backBtn{box-sizing:border-box;width:44px;min-width:44px;height:40px;min-height:40px;padding:0;gap:0;display:inline-grid;place-items:center;border-radius:13px}
+body>header #backBtn svg{width:20px;height:20px}
+body>header #sortModeBtn svg{width:21px;height:21px;stroke-width:1.9}
+
+/* v63: Minimize top whitespace in Numeric Input and Text Input without changing control sizing. */
+.widget-grid.grid-layout .numeric-input-widget,
+.widget-grid.grid-layout .text-input-widget{padding-top:2px!important;}
+.widget-grid.grid-layout .numeric-input-widget>.numeric-input-controls,
+.widget-grid.grid-layout .text-input-widget>.text-input-field{margin-top:2px!important;}
+
+/* v95: preserve native vertical page scrolling while widget sort mode is active.
+   Dragging/resizing is reserved for its explicit handles; the rest of each card pans vertically. */
+.widget-grid.grid-layout.sort-mode{touch-action:pan-y pinch-zoom!important;overscroll-behavior-y:auto!important;}
+.widget-grid.grid-layout.sort-mode .widget-card,
+.widget-grid.grid-layout.sort-mode .widget-card *{touch-action:pan-y pinch-zoom!important;}
+.widget-grid.grid-layout.sort-mode .widget-card .drag-handle,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-handle,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-x,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-y,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-left,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-right,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-top,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-bottom{touch-action:none!important;}
+
+/* v96: resize controls are hidden until a deliberate long-press on a widget. */
+.widget-grid.grid-layout.sort-mode{touch-action:pan-y pinch-zoom!important;overscroll-behavior-y:auto!important;}
+.widget-grid.grid-layout.sort-mode .widget-card,
+.widget-grid.grid-layout.sort-mode .widget-card *{touch-action:pan-y pinch-zoom!important;}
+.widget-grid.grid-layout.sort-mode .widget-card .card-top{touch-action:pan-y pinch-zoom!important;}
+.widget-grid.grid-layout.sort-mode .widget-card .drag-handle{touch-action:none!important;}
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-handle,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-x,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-y,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-left,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-right,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-top,
+.widget-grid.grid-layout.sort-mode .widget-card .grid-resize-bottom{
+ display:none!important;pointer-events:none!important;touch-action:none!important;
+}
+.widget-grid.grid-layout.sort-mode .widget-card.resize-active .grid-resize-handle,
+.widget-grid.grid-layout.sort-mode .widget-card.resize-active .grid-resize-x,
+.widget-grid.grid-layout.sort-mode .widget-card.resize-active .grid-resize-y,
+.widget-grid.grid-layout.sort-mode .widget-card.resize-active .grid-resize-left,
+.widget-grid.grid-layout.sort-mode .widget-card.resize-active .grid-resize-right,
+.widget-grid.grid-layout.sort-mode .widget-card.resize-active .grid-resize-top,
+.widget-grid.grid-layout.sort-mode .widget-card.resize-active .grid-resize-bottom{
+ display:grid!important;pointer-events:auto!important;touch-action:none!important;
+}
+.widget-grid.grid-layout.sort-mode .widget-card.resize-active{outline:1px solid rgba(114,238,224,.55);}
+.widget-grid.grid-layout.sort-mode .widget-card.resize-pressing{transition:outline-color .15s ease;}
+/* v99: Rebalanced Numeric Input card layout. Keep the control row compact and centered instead of stretching it to fill the widget. */
+.widget-grid.grid-layout .numeric-input-widget{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+  box-sizing:border-box!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  padding:9px 10px 8px!important;gap:0!important;overflow:hidden!important;
+}
+.widget-grid.grid-layout .numeric-input-widget>.card-top{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;min-width:0!important;min-height:20px!important;margin:0!important;padding:0!important;gap:6px!important;
+}
+.widget-grid.grid-layout .numeric-input-widget .card-title{
+  min-width:0!important;max-width:100%!important;font-size:clamp(10px,calc(11px * var(--grid-scale,1)),14px)!important;
+  line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.widget-grid.grid-layout .numeric-input-widget>.numeric-input-controls{
+  display:grid!important;grid-template-columns:clamp(34px,15%,44px) minmax(0,1fr) clamp(34px,15%,44px)!important;
+  flex:0 0 clamp(38px,30%,48px)!important;align-self:stretch!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;min-height:38px!important;height:clamp(38px,30%,48px)!important;max-height:48px!important;
+  margin:8px 0 0!important;padding:0!important;gap:clamp(5px,2%,8px)!important;box-sizing:border-box!important;
+}
+.widget-grid.grid-layout .numeric-input-widget .numeric-step-btn{
+  display:grid!important;place-items:center!important;width:100%!important;min-width:0!important;height:100%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;border:1px solid #3b5874!important;border-radius:11px!important;
+  background:linear-gradient(145deg,#263d59,#1b2c43)!important;color:#eaf5ff!important;
+  font-size:clamp(19px,calc(21px * var(--grid-scale,1)),25px)!important;font-weight:600!important;line-height:1!important;
+}
+.widget-grid.grid-layout .numeric-input-widget .numeric-current{
+  display:block!important;width:100%!important;min-width:0!important;height:100%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:3px 5px!important;box-sizing:border-box!important;border:1px solid #2c4863!important;border-radius:10px!important;
+  background:#0b1728!important;color:#f3f8ff!important;text-align:center!important;direction:ltr!important;
+  font-family:inherit!important;font-size:clamp(17px,calc(20px * var(--grid-scale,1)),27px)!important;font-weight:800!important;
+  line-height:1!important;font-variant-numeric:lining-nums tabular-nums!important;letter-spacing:0!important;
+}
+.widget-grid.grid-layout .numeric-input-widget>.grid-card-spacer{display:block!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;}
+@media(max-width:390px){
+ .widget-grid.grid-layout .numeric-input-widget{padding:7px 8px 6px!important}
+ .widget-grid.grid-layout .numeric-input-widget>.numeric-input-controls{grid-template-columns:32px minmax(0,1fr) 32px!important;gap:5px!important;margin-top:6px!important;flex-basis:38px!important;height:38px!important}
+ .widget-grid.grid-layout .numeric-input-widget .numeric-step-btn{border-radius:9px!important;font-size:19px!important}
+ .widget-grid.grid-layout .numeric-input-widget .numeric-current{font-size:18px!important;padding:2px!important}
+}
+/* v100: Keep Numeric Input controls strictly inside the card at every grid size.
+   Use shrinkable grid tracks and border-box sizing instead of fixed-width controls. */
+.widget-grid.grid-layout .numeric-input-widget{
+  box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;
+  padding:6px clamp(4px,2.2%,9px) 5px!important;overflow:hidden!important;
+}
+.widget-grid.grid-layout .numeric-input-widget>.card-top{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+}
+.widget-grid.grid-layout .numeric-input-widget>.card-top .card-title{
+  min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.widget-grid.grid-layout .numeric-input-widget>.numeric-input-controls{
+  display:grid!important;
+  grid-template-columns:minmax(22px,22%) minmax(0,1fr) minmax(22px,22%)!important;
+  column-gap:clamp(3px,1.5%,6px)!important;
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  align-self:stretch!important;margin:5px 0 0!important;padding:0!important;
+  flex:0 1 auto!important;height:clamp(30px,34%,42px)!important;min-height:30px!important;max-height:42px!important;
+}
+.widget-grid.grid-layout .numeric-input-widget>.numeric-input-controls>*{
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;
+  margin:0!important;
+}
+.widget-grid.grid-layout .numeric-input-widget .numeric-step-btn{
+  height:100%!important;min-height:0!important;max-height:100%!important;padding:0!important;
+  overflow:hidden!important;font-size:clamp(15px,4.5cqw,21px)!important;
+}
+.widget-grid.grid-layout .numeric-input-widget .numeric-current{
+  height:100%!important;min-height:0!important;max-height:100%!important;padding:2px 1px!important;
+  overflow:hidden!important;text-overflow:clip!important;font-size:clamp(13px,5cqw,21px)!important;
+}
+.widget-grid.grid-layout .numeric-input-widget>.grid-card-spacer{min-width:0!important;width:100%!important;flex:1 1 0!important;}
+@media(max-width:390px){
+ .widget-grid.grid-layout .numeric-input-widget{padding:5px 5px 4px!important}
+ .widget-grid.grid-layout .numeric-input-widget>.numeric-input-controls{
+   grid-template-columns:minmax(20px,21%) minmax(0,1fr) minmax(20px,21%)!important;
+   column-gap:3px!important;height:30px!important;min-height:30px!important;margin-top:4px!important;
+ }
+}
+/* v103: Match Text Input spacing to Numeric Input: equal top inset, title gap, and bottom inset. */
+.widget-grid.grid-layout .text-input-widget{
+  box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;
+  padding:6px clamp(4px,2.2%,9px) 5px!important;overflow:hidden!important;
+}
+.widget-grid.grid-layout .text-input-widget>.card-top{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  min-height:20px!important;margin:0!important;padding:0!important;
+}
+.widget-grid.grid-layout .text-input-widget>.text-input-field{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  height:clamp(30px,34%,42px)!important;min-height:30px!important;max-height:42px!important;
+  flex:0 1 auto!important;align-self:stretch!important;margin:5px 0 0!important;
+  padding:2px clamp(5px,1.5%,8px)!important;line-height:1.2!important;
+}
+.widget-grid.grid-layout .text-input-widget>.grid-card-spacer{
+  display:block!important;flex:1 1 0!important;min-height:0!important;min-width:0!important;width:100%!important;
+}
+@media(max-width:390px){
+ .widget-grid.grid-layout .text-input-widget{padding:5px 5px 4px!important}
+ .widget-grid.grid-layout .text-input-widget>.text-input-field{
+   height:30px!important;min-height:30px!important;max-height:30px!important;margin-top:4px!important;
+ }
+}

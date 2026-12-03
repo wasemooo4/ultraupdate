@@ -1,0 +1,22 @@
+
+/* Presentation-only refinements: no event handlers, IDs, data models or pin logic changed. */
+.ut-pin-option .ut-pin-state.ut-pin-used,.ut-pin-option .ut-pin-state.ut-pin-free{font-size:11px!important;font-weight:600!important;letter-spacing:0!important;line-height:1.5!important}
+/* Relay destinations: retain native input for keyboard and screen-reader access, replace only its visual. */
+#utRelayDialog .ut-r-options .ut-r-option{position:relative;min-width:0;box-sizing:border-box;justify-content:center;text-align:center;gap:7px;padding:12px 10px;line-height:1.5;transition:background .15s,border-color .15s}
+#utRelayDialog .ut-r-options .ut-r-option input[type="checkbox"]{position:absolute!important;inline-size:1px!important;block-size:1px!important;opacity:0!important;overflow:hidden!important;margin:0!important;padding:0!important;pointer-events:none!important}
+#utRelayDialog .ut-r-options .ut-r-option:has(input:checked)::after{content:'✓';display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:6px;background:#32cdb1;color:#082c34;font:800 13px system-ui}
+#utRelayDialog .ut-r-options .ut-r-option:has(input:focus-visible){outline:2px solid #8ff4e4;outline-offset:3px}
+/* GPIO editor: aligned compact rows and predictable controls. */
+#utInputAutomationDialog{box-sizing:border-box;width:min(620px,calc(100vw - 24px));max-height:min(90dvh,900px);padding:clamp(12px,3vw,20px);border-color:#386979;background:linear-gradient(155deg,#163345,#0d1d30)}
+#utInputRows{gap:12px}
+#utInputRows .ut-input-row{min-width:0;box-sizing:border-box;padding:clamp(10px,2.5vw,16px);border-radius:17px;border-color:#315969;background:#10283b}
+#utInputRows .ut-input-row-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+#utInputRows .ut-input-row-head>*{min-width:0}
+#utInputAutomationDialog input:not([type="checkbox"]),#utInputAutomationDialog select{min-width:0;max-width:100%;min-height:43px;font:inherit}
+#utInputAutomationDialog .ut-in-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#utInputAutomationDialog .ut-in-actions button{min-width:0;min-height:46px}
+/* Project cards: status stays in the available width and cannot paint across adjacent values. */
+#projectGrid .ut-project-offline-at{position:relative;box-sizing:border-box;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.45;isolation:isolate}
+/* Reduce unpredictable scaling of decorative icons without changing logos or icon semantics. */
+#widgetGrid .ut-system-widget svg{max-width:100%;flex-shrink:0}
+@media(max-width:390px){#utInputAutomationDialog{padding:12px}#utInputRows .ut-input-row{padding:10px}#utRelayDialog .ut-r-options{gap:7px}}

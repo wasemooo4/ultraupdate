@@ -1,0 +1,17 @@
+
+/* Keep the stored input and relay widget titles for persistence, not in rule editors. */
+#utInputAutomationDialog .ut-input-private-title,
+#utRelayDialog .ut-relay-private-title {display:none!important}
+/* Advanced Automation: show the saved widget name on its face. */
+#widgetGrid .ut-advanced-widget-face{display:flex!important;flex-direction:column!important;gap:3px!important}
+#widgetGrid .ut-advanced-widget-face .ut-advanced-face-name{display:block!important;max-width:100%;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;font-size:clamp(9px,2.4vw,13px);font-weight:750;color:#c5fff3;text-align:center}
+#utAutomationWidgetNameDialog{direction:rtl;width:min(380px,calc(100vw - 28px));background:linear-gradient(145deg,#113e4a,#081d30);border:1px solid #35cdbd;border-radius:16px;color:#e5fffa;padding:20px;box-shadow:0 20px 60px #0009}
+#utAutomationWidgetNameDialog::backdrop{background:#00131eb3;backdrop-filter:blur(4px)}
+#utAutomationWidgetNameDialog .ut-widget-rename-form{display:grid;gap:12px}
+#utAutomationWidgetNameDialog h3{margin:0;color:#afffec}
+#utAutomationWidgetNameDialog label{font-size:13px}
+#utAutomationWidgetNameDialog input{box-sizing:border-box;width:100%;border:1px solid #338f92;border-radius:10px;background:#082936;color:white;padding:11px;font:inherit}
+#utAutomationWidgetNameDialog .ut-widget-rename-actions{display:flex;gap:8px;justify-content:flex-end}
+#utAutomationWidgetNameDialog button{border:1px solid #2c8e96;border-radius:10px;background:#163e4d;color:#e3fff8;padding:9px 18px;font:inherit;cursor:pointer}
+#utAutomationWidgetNameDialog button[data-save]{background:#19bba9;color:#062e32;border-color:#49ead6;font-weight:800}
+#utAutomationWidgetNameStatus{margin:0;color:#ffd3d7}#utAutomationWidgetNameStatus:empty{display:none}

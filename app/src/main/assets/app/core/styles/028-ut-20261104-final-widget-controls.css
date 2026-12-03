@@ -1,0 +1,35 @@
+
+/* Final arrange-mode control placement: edit/delete/duplicate at corners, drag grip at center. */
+#widgetGrid.sort-mode .widget-card{position:relative!important}
+#widgetGrid.sort-mode .widget-card .card-top,
+#widgetGrid.sort-mode .widget-card .gauge-tools{position:static!important}
+#widgetGrid.sort-mode .widget-card .actions{display:contents!important;position:static!important;pointer-events:none!important}
+#widgetGrid.sort-mode .widget-card .edit-widget-btn,
+#widgetGrid.sort-mode .widget-card .delete-widget-btn,
+#widgetGrid.sort-mode .widget-card .duplicate-widget-btn{
+ display:grid!important;position:absolute!important;z-index:60!important;
+ width:29px!important;height:29px!important;min-width:29px!important;padding:0!important;
+ top:6px!important;bottom:auto!important;border-radius:9px!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+#widgetGrid.sort-mode .widget-card .edit-widget-btn{right:6px!important;left:auto!important;background:#17283e!important;color:#e9f5ff!important;border:1px solid #49617b!important}
+#widgetGrid.sort-mode .widget-card .delete-widget-btn{left:6px!important;right:auto!important;background:#512632!important;color:#ffdce2!important;border:1px solid #a44b5d!important;font-size:20px!important}
+#widgetGrid.sort-mode .widget-card .duplicate-widget-btn{right:6px!important;left:auto!important;top:auto!important;bottom:6px!important;background:#173d45!important;color:#8df2df!important;border:1px solid #2d827b!important;font-size:16px!important}
+#widgetGrid.sort-mode .widget-card .drag-handle{
+ display:grid!important;position:absolute!important;z-index:58!important;
+ top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;width:38px!important;height:36px!important;min-width:38px!important;
+ margin:0!important;border:1px solid #4d8990!important;border-radius:11px!important;
+ background:#153b49ee!important;color:#a8fff0!important;box-shadow:0 4px 14px #0008!important;
+}
+#widgetGrid.sort-mode .widget-card::after,
+#widgetGrid.grid-layout.sort-mode .widget-card::after{display:none!important;content:none!important}
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget){padding-bottom:40px!important}
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .terminal-compose,
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .text-input-field,
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .numeric-input-controls{margin-bottom:0!important}
+#widgetGrid.sort-mode .widget-card:is(.text-input-widget,.numeric-input-widget,.terminal-widget) .grid-card-spacer{min-height:24px}
+#widgetGrid.sort-mode .widget-card .terminal-compose{padding-bottom:0}
+#widgetGrid.sort-mode .widget-card .duplicate-widget-btn{opacity:.98}
+.project-tab.tab-drop-target{outline:2px solid #35d0ba!important;outline-offset:2px!important;filter:brightness(1.16)}
+.field input.field-invalid{border-color:#ef5350!important;box-shadow:0 0 0 2px #ef535033!important}

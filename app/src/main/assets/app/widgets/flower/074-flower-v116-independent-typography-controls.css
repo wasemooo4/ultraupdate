@@ -1,0 +1,8 @@
+
+.flower-control-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.flower-control-row .field{min-width:0;}
+.flower-control-row input[type=number]{width:100%;box-sizing:border-box;direction:ltr;text-align:center;font-variant-numeric:tabular-nums;}
+.flower-widget .flower-petal strong{font-size:var(--flower-value-font-size,14px)!important;line-height:1.05!important;}
+.flower-widget .flower-petal small{order:0!important;font-size:var(--flower-name-font-size,11px)!important;line-height:1.05!important;}
+.flower-widget .flower-petal strong{order:1!important;}
+@media(max-width:380px){.flower-control-row{grid-template-columns:1fr 1fr;gap:7px;}}

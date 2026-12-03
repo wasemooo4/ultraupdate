@@ -1,0 +1,17 @@
+
+/* Identical three-column alignment in the existing shared Virtual Pin wheel. */
+.ut-pin-option{display:grid!important;grid-template-columns:minmax(62px,1fr) minmax(75px,auto) minmax(62px,1fr)!important;align-items:center!important;column-gap:6px!important;direction:ltr!important;text-align:center!important}
+.ut-pin-option .ut-pin-state{grid-column:1;justify-self:start;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:800}
+.ut-pin-option .ut-pin-number{grid-column:2;justify-self:center;white-space:nowrap}
+.ut-pin-option .ut-pin-owner{grid-column:3;justify-self:end;text-align:right;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bcdfe7;font-size:11px}
+/* Offline text stays on the lower RIGHT at an equal offset on every project card. */
+#projectGrid .project-card{position:relative}
+#projectGrid .ut-project-offline-at{position:absolute;right:8px;bottom:35px;left:8px;align-self:auto;text-align:right;direction:rtl;font-size:clamp(12px,1.75vw,14px);font-weight:700;line-height:1.5;padding:0;pointer-events:none;z-index:1;font-variant-numeric:tabular-nums}
+#projectGrid.grid-layout .ut-project-offline-at{right:6px;left:6px;bottom:clamp(26px,4vw,35px)}
+/* Full-bleed sticky tabs under the top bar, with breathing room below. */
+#projectTabs:not([hidden]){width:100vw!important;max-width:none!important;box-sizing:border-box!important;margin-inline:calc(50% - 50vw)!important;margin-top:0!important;margin-bottom:15px!important;border-radius:0!important;padding:7px max(12px,env(safe-area-inset-right)) 9px max(12px,env(safe-area-inset-left))!important}
+#widgetGrid:not([hidden]){padding-top:3px}
+/* Multi-value editor: same wheel-picker button, not a free-text Virtual Pin. */
+.ut-multi-entry{grid-template-columns:minmax(0,1fr) minmax(100px,132px) 36px!important;align-items:center}
+.ut-multi-entry .ut-pin-field{margin:0!important;min-width:0}
+.ut-multi-entry .ut-pin-open{width:100%;box-sizing:border-box;min-height:39px}

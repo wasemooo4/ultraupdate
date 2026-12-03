@@ -1,0 +1,29 @@
+
+#widgetEditor .ut-size-picker{display:block;position:relative;width:100%;}
+#widgetEditor .ut-size-picker .ut-size-native{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important;}
+#widgetEditor .ut-size-trigger{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:9px;background:linear-gradient(130deg,#0e283a,#143f47);border:1px solid #318b87;border-radius:12px;padding:10px 13px;color:#a9fff1;font:700 13px system-ui,Tahoma,sans-serif;box-shadow:inset 0 1px #ffffff10,0 4px 12px #0002;cursor:pointer;}
+#widgetEditor .ut-size-trigger:focus-visible{outline:2px solid #35d0ba;outline-offset:2px;}
+#widgetEditor .ut-size-trigger svg{height:16px;width:16px;stroke:currentColor;fill:none;stroke-width:2;flex:none;}
+#widgetEditor .ut-size-options{background:#102439;border:1px solid #35d0ba88;border-radius:13px;box-shadow:0 15px 40px #000a;margin-top:5px;padding:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-height:200px;overflow:auto;}
+#widgetEditor .ut-size-options[hidden]{display:none!important;}
+#widgetEditor .ut-size-choice{font:700 12px system-ui,Tahoma,sans-serif;color:#cfe2f1;background:#1b3149;border:1px solid #34536d;border-radius:9px;padding:10px 3px;min-height:39px;cursor:pointer;}
+#widgetEditor .ut-size-choice[aria-selected="true"]{background:#145c56;border-color:#35d0ba;color:#a9ffec;box-shadow:inset 0 0 0 1px #35d0ba44;}
+#widgetEditor .ut-size-choice:focus-visible{outline:2px solid #35d0ba;outline-offset:2px;}
+body>header{z-index:1000!important;}
+#projectTabs:not([hidden]){position:sticky;top:var(--ut-sticky-header-height,72px);z-index:995;max-width:950px;width:100%;border:1px solid #35d0ba24;border-radius:11px;padding:7px 8px 9px;margin:0 auto 9px;background:linear-gradient(160deg,#11293b 0%,#102132f8 100%);box-shadow:0 8px 25px #0008;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overscroll-behavior-x:contain;}
+#projectTabs:not([hidden]){margin-top:-1px!important;margin-bottom:0!important;border-radius:0 0 13px 13px!important;border-top:0!important;background:linear-gradient(180deg,#101b2d,#112a3b)!important;box-shadow:0 12px 22px #0006!important;}
+#projectTabs.project-tabs[hidden]{display:none!important;}
+#widgetGrid.sort-mode .widget-card .ut-tg-face,#widgetGrid.sort-mode .widget-card .ut-ota-face{touch-action:pan-y;}
+.ut-ota-widget{display:flex;flex-direction:column;align-items:center;overflow:hidden;justify-content:space-between;}
+.ut-ota-widget .card-top{width:100%;}
+.ut-ota-face{flex:1;min-height:30px;width:100%;display:grid;place-items:center;border:0;background:transparent;color:#35d0ba;cursor:pointer;padding:5px;}
+.ut-ota-face svg{width:min(70%,82px);height:min(70%,82px);max-height:82px;min-height:30px;filter:drop-shadow(0 7px 12px #35d0ba4a);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;}
+#utOtaSettings,#utOtaConfirm{width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;background:linear-gradient(150deg,#172c40,#0e1b30);border:1px solid #367778;border-radius:19px;padding:19px;color:#e9f8ff;direction:rtl;box-shadow:0 14px 50px #000a;}
+#utOtaSettings::backdrop,#utOtaConfirm::backdrop{background:#000b;}
+#utOtaSettings input{width:100%;min-height:44px;direction:ltr;text-align:left;border-radius:10px;background:#0c1c2e;border:1px solid #376e80;padding:11px;color:#f5fbff;box-sizing:border-box;font:13px system-ui,Tahoma;}
+.ut-ota-dialog-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.ut-ota-dialog-actions button{flex:1 1 130px;min-height:44px;padding:10px;border:1px solid #327872;border-radius:11px;background:#12554e;color:#dffff8;font-weight:800;cursor:pointer;}
+.ut-ota-dialog-actions button.ut-ota-cancel{border-color:#495b70;background:#1b2a40;color:#dae7f3;}
+.ut-ota-info{color:#a3c6d7;font:12px/1.8 system-ui,Tahoma,sans-serif;margin:12px 0;overflow-wrap:anywhere;}
+.ut-ota-state{border:1px solid #2a5664;background:#0c2334;padding:12px;border-radius:11px;color:#8ef8e5;line-height:1.8;min-height:22px;white-space:pre-wrap;overflow-wrap:anywhere;}
+.ut-ota-icon-header{width:54px;height:54px;display:grid;place-items:center;color:#35d0ba;background:#134247;border:1px solid #2a817a;border-radius:15px;margin:4px auto 12px;font-size:28px;}

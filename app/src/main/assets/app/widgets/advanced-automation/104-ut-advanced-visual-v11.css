@@ -1,0 +1,42 @@
+
+/* UI-only adjustments: preserve editor, compiler and persistence hooks. */
+#utAdvDialog .ut-edit-heading[hidden],#utAdvDialog .adv-activation-panel[hidden]{display:none!important}
+#utAdvDialog{--ut-code-font-size:16px;--ut-code-line-height:26.4px;--ut-accent:#25d7c5;--ut-accent-dark:#0f9b92}
+#utAdvDialog .ut-code-shell{font-size:var(--ut-code-font-size)!important;--ut-line:var(--ut-code-line-height)!important}
+#utAdvDialog .ut-code-shell .ut-code-colors,#utAdvDialog .ut-code-shell textarea#utAdvCode,#utAdvDialog .ut-code-shell .ut-code-gutter{font-size:var(--ut-code-font-size)!important;line-height:1.65!important}
+#utAdvDialog.ut-editor-expanded .ut-code-shell{font-size:var(--ut-code-font-size)!important}
+#utAdvDialog .ut-font-size-control{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;font-weight:650;color:#c7f9f1}
+#utAdvDialog .ut-font-size-control input{width:65px;min-height:39px;box-sizing:border-box;border:1px solid #39aaab;border-radius:8px;padding:5px;color:#ecffff;background:#0d3543;text-align:center;font-size:15px;direction:ltr}
+#utAdvDialog .ut-editor-heading{flex-wrap:wrap;gap:10px}
+#utAdvDialog .ut-editor-controls{flex-wrap:wrap;gap:8px}
+#utAdvDialog .ut-board-global{border-color:#228e8f;background:linear-gradient(120deg,#103a47,#0b303b);box-shadow:inset 0 1px 0 #49c8c324}
+#utAdvDialog .ut-auto-rule-card{border-color:#267f85;background:linear-gradient(120deg,#0e3541,#102b37);box-shadow:0 5px 14px #0000001c}
+#utAdvDialog .ut-auto-rule-label strong{color:#e3fffb}
+#utAdvDialog .ut-automation-overview #utAdvAdd{background:#16b7a8;color:#092c30;border:1px solid #34dece}
+#utAdvDialog .ut-auto-rule-actions button{font-weight:750;border:1px solid #3aaca8;background:#153c48;color:#e2fffb}
+#utAdvDialog .ut-auto-rule-actions .ut-auto-toggle-enabled{background:#137d51!important;border-color:#37d891!important;color:#fff!important}
+#utAdvDialog .ut-auto-rule-actions .ut-auto-toggle-disabled{background:#a33342!important;border-color:#f26d80!important;color:#fff!important}
+#utAdvDialog .ut-auto-rule-actions .ut-auto-delete{border-color:#b55e70!important;color:#ffdce0!important}
+#utAdvDialog .adv-actions button,#utAdvDialog .ut-editor-controls button{border-color:#277f87}
+#utAdvDialog .adv-actions button:hover,#utAdvDialog .ut-editor-controls button:hover{border-color:#37dec9}
+@media(max-width:600px){#utAdvDialog .ut-font-size-control{font-size:12px}#utAdvDialog .ut-font-size-control input{width:58px}#utAdvDialog .ut-editor-controls{width:100%;justify-content:flex-start}#utAdvDialog.ut-editor-expanded .ut-editor-heading{min-height:unset;padding:8px}#utAdvDialog.ut-editor-expanded .ut-code-shell{top:115px;height:calc(100dvh - 115px)}}
+
+/* V15 compact full-screen toolbar: UI-only, preserving existing element IDs and handlers. */
+#utAdvDialog .ut-editor-heading{margin:5px 0 4px;gap:4px}
+#utAdvDialog .ut-editor-controls{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;max-width:100%}
+#utAdvDialog .ut-editor-controls>button{min-height:30px;height:30px;padding:3px 9px;font-size:12px;line-height:1.1}
+#utAdvDialog .ut-font-size-control{gap:4px;flex:0 0 auto}
+#utAdvDialog .ut-font-size-control input{width:48px;min-height:30px;height:30px;padding:2px 3px;font-size:13px}
+#utAdvDialog .ut-editor-controls .ut-font-size-steps button{min-width:28px;width:28px;min-height:30px;height:30px;font-size:17px}
+#utAdvDialog.ut-editor-expanded .ut-editor-heading{position:fixed;inset:0 0 auto 0;height:43px;min-height:43px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin:0;padding:4px 10px;overflow-x:auto;overflow-y:hidden;z-index:1005;background:#173e4c}
+#utAdvDialog.ut-editor-expanded .ut-editor-controls{width:max-content;max-width:none;flex-wrap:nowrap;justify-content:space-between;gap:clamp(5px,1.4vw,20px);margin:0 auto;direction:rtl}
+#utAdvDialog.ut-editor-expanded .ut-editor-controls>button{flex-shrink:0}
+#utAdvDialog.ut-editor-expanded .ut-code-shell{inset:43px 0 0 0;top:43px;height:calc(100dvh - 43px);min-height:0}
+@media(max-width:600px){
+ #utAdvDialog.ut-editor-expanded .ut-editor-heading{height:43px;min-height:43px;padding:4px 6px;justify-content:flex-start}
+ #utAdvDialog.ut-editor-expanded .ut-editor-controls{width:max-content;flex-wrap:nowrap;justify-content:flex-start;gap:5px;margin:0}
+ #utAdvDialog.ut-editor-expanded .ut-editor-controls>button{padding:3px 6px;font-size:11px;min-height:30px;height:30px}
+ #utAdvDialog.ut-editor-expanded .ut-font-size-control label{font-size:11px}
+ #utAdvDialog.ut-editor-expanded .ut-font-size-control input{width:42px}
+ #utAdvDialog.ut-editor-expanded .ut-code-shell{inset:43px 0 0 0;top:43px;height:calc(100dvh - 43px)}
+}

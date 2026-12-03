@@ -1,0 +1,22 @@
+
+#utAdvDialog [hidden]{display:none!important}
+#utAdvDialog .ut-automation-overview{display:grid;gap:18px}
+#utAdvDialog .ut-board-global{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border:1px solid #426779;border-radius:12px;background:#112c3d}
+#utAdvDialog .ut-board-global label{font-weight:750;font-size:16px}
+#utAdvDialog .ut-board-global select{width:min(250px,48%);min-height:48px;font-size:16px}
+#utAdvDialog .ut-overview-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#utAdvDialog .ut-overview-header strong{font-size:17px}
+#utAdvDialog #utAdvAdd{min-height:48px;padding:10px 17px;border-radius:10px;font-weight:750}
+#utAdvDialog .ut-automation-list{display:grid;gap:12px}
+#utAdvDialog .ut-auto-rule-card{padding:15px;border:1px solid #406477;border-radius:12px;background:#102a3b;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#utAdvDialog .ut-auto-rule-label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#utAdvDialog .ut-auto-rule-label strong{font-size:16px;overflow-wrap:anywhere}
+#utAdvDialog .ut-auto-state-on{color:#82e5bd}#utAdvDialog .ut-auto-state-off{color:#efc38c}
+#utAdvDialog .ut-auto-rule-actions{display:flex;gap:8px;flex-wrap:wrap}
+#utAdvDialog .ut-auto-rule-actions button,#utAdvDialog #utAdvBack{min-height:44px;min-width:75px;padding:9px 13px;border-radius:9px;font-size:14px}
+#utAdvDialog .ut-auto-rule-actions .ut-auto-delete{color:#ffc0c8;border-color:#a95768}
+#utAdvDialog .ut-automation-empty{padding:20px;text-align:center;border:1px dashed #547385;border-radius:12px}
+#utAdvDialog .ut-edit-heading{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+#utAdvDialog .ut-edit-heading strong{font-size:17px}
+#utAdvDialog .ut-automation-edit{display:grid;gap:14px}
+@media(max-width:540px){#utAdvDialog .ut-board-global{align-items:stretch;flex-direction:column}#utAdvDialog .ut-board-global select{width:100%}#utAdvDialog .ut-auto-rule-card{align-items:stretch;flex-direction:column}#utAdvDialog .ut-auto-rule-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#utAdvDialog .ut-auto-rule-actions button{min-width:0}}

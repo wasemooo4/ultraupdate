@@ -1,0 +1,29 @@
+
+/* Value image must never clip or intercept arrange-mode controls.
+   In normal display mode the image remains clipped to the card. */
+#widgetGrid.sort-mode .value-widget-card.ut-value-image-enabled {
+  clip-path:none!important;
+  overflow:visible!important;
+}
+#widgetGrid.sort-mode .value-widget-card .ut-value-image,
+#widgetGrid.sort-mode .value-widget-card .ut-value-image-error {
+  display:none!important;pointer-events:none!important;
+}
+#widgetGrid.sort-mode .value-widget-card .card-top {
+  position:relative!important;z-index:110!important;
+  pointer-events:none!important;
+}
+#widgetGrid.sort-mode .value-widget-card .actions {
+  pointer-events:none!important;
+}
+#widgetGrid.sort-mode .value-widget-card .edit-widget-btn,
+#widgetGrid.sort-mode .value-widget-card .delete-widget-btn,
+#widgetGrid.sort-mode .value-widget-card .duplicate-widget-btn {
+  display:grid!important;z-index:120!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+}
+#widgetGrid.sort-mode .value-widget-card .value-line,
+#widgetGrid.sort-mode .value-widget-card .grid-card-spacer,
+#widgetGrid.sort-mode .value-widget-card .card-title {
+  pointer-events:none!important;
+}
